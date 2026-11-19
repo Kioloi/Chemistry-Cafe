@@ -1,0 +1,1866 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f5" />
+    <title>Chemistry Study Space</title>
+    <style>
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #23312d;
+  background: #f5f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #23312d;
+  --muted: #62706b;
+  --quiet: #7d8984;
+  --accent: #28775d;
+  --accent-dark: #1d5e49;
+  --accent-soft: #e8f2ed;
+  --violet: #655b99;
+  --panel: #fff;
+  --line: #dce4df;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7f5;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .65; }
+:focus-visible { outline: 3px solid #9bc9b5; outline-offset: 2px; }
+.app-shell { width: min(1040px, calc(100% - 48px)); margin: 0 auto; }
+
+.topbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b8d5c7;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 17px;
+  font-weight: 700;
+}
+.brand-dot, .heading-period { color: var(--accent); }
+.main-nav { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+.nav-link:hover, .nav-link.active {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--accent-dark);
+}
+.account-controls, .user-panel { display: flex; align-items: center; gap: 10px; }
+.topbar-note { display: flex; align-items: center; gap: 7px; color: var(--quiet); font-size: 9px; font-weight: 600; }
+.status-dot, .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.user-identity { display: grid; gap: 2px; max-width: 150px; }
+.user-identity strong { overflow: hidden; color: var(--ink); font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.user-identity small { color: var(--accent); font-size: 9px; font-weight: 650; }
+
+.button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background .15s, border-color .15s;
+}
+.button:hover { border-color: #9dbdac; }
+.button-primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.button-primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+.button-secondary { border-color: var(--line); background: #fff; color: var(--ink); }
+.button-secondary:hover, .button-outline:hover { background: var(--accent-soft); }
+.button-outline { border-color: var(--line); background: transparent; color: var(--ink); }
+.button-challenge { border-color: #d9d4eb; background: #f2f0f8; color: var(--violet); }
+.button-challenge:hover { background: #e8e4f3; }
+.button-small { min-height: 33px; padding: 0 11px; font-size: 11px; }
+.button-symbol { color: var(--accent-dark); font-size: 15px; }
+
+.connection-banner {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid #e8d7b4;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #725b2f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+main { min-height: calc(100vh - 135px); }
+.page { padding: 35px 0 38px; }
+.hero {
+  min-height: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 42px 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.hero-grid, .hero-art, .hero-index { display: none; }
+.hero-copy { position: relative; z-index: 1; width: min(650px, 100%); }
+.eyebrow {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+.hero .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--accent-dark); }
+.hero h1, .workspace-heading h1 {
+  margin: 18px 0 0;
+  color: var(--ink);
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.6px;
+}
+.hero h1 span { color: var(--accent); }
+.hero-description { max-width: 520px; margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
+.hero-caption { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--quiet); font-size: 9px; font-weight: 600; letter-spacing: .8px; }
+.caption-line { width: 20px; height: 1px; background: var(--accent); }
+
+.section-heading { display: flex; justify-content: space-between; align-items: end; margin: 32px 2px 14px; }
+.section-heading h2, .saved-heading h2 { margin: 7px 0 0; color: var(--ink); font-size: 20px; font-weight: 650; }
+.section-heading > p { padding-bottom: 2px; color: var(--muted); font-size: 12px; }
+.tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tool-card {
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+}
+.tool-card:hover { border-color: #a9c7b7; background: #fbfdfb; }
+.card-icon, .form-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #cfe0d5;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 17px;
+}
+.questions-card .card-icon { border-color: #d9d4eb; background: #f2f0f8; color: var(--violet); }
+.challenge-card .card-icon, .challenge-emblem { border-color: #d9d4eb; background: #f2f0f8; color: var(--violet); }
+.card-copy { display: grid; gap: 5px; }
+.card-copy strong { color: var(--ink); font-size: 12px; font-weight: 650; }
+.card-copy > span { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.card-arrow { margin-left: auto; color: var(--quiet); font-size: 15px; }
+.privacy-note { margin: 15px 2px 0; color: var(--muted); font-size: 11px; }
+.privacy-note span { margin-right: 5px; color: var(--accent); }
+
+.workspace-page { padding-top: 27px; }
+.back-link { padding: 4px 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
+.back-link:hover { color: var(--accent-dark); text-decoration: underline; }
+.workspace-heading { margin: 20px 0 23px; }
+.workspace-heading h1 { margin-top: 8px; font-size: clamp(30px, 4vw, 40px); letter-spacing: -1px; }
+.workspace-heading > p, .workspace-heading div > p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.question-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.question-heading .button { flex: 0 0 auto; margin-bottom: 2px; }
+.resource-layout { display: grid; grid-template-columns: 1fr; align-items: start; gap: 14px; }
+.teacher-view .resource-layout { grid-template-columns: minmax(260px, .7fr) minmax(0, 1fr); }
+.editor-card, .saved-section, .challenge-panel, .challenge-results {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.editor-card { padding: 20px; }
+.resource-list-section { min-width: 0; }
+.form-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.form-heading h2 { color: var(--ink); font-size: 16px; font-weight: 650; }
+.form-heading p { margin-top: 4px; color: var(--muted); font-size: 11px; }
+.form-icon { width: 34px; height: 34px; font-size: 16px; }
+.question-icon { border-color: #d9d4eb; background: #f2f0f8; color: var(--violet); }
+.editor-card > label:not(.file-picker), .auth-form > label, .question-fields > label, .answer-fields > label, .field-label {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.field-label { margin-top: 0; }
+.optional { color: var(--quiet); font-size: 10px; font-weight: 400; }
+.editor-card input:not([type="file"]), .editor-card textarea, .editor-card select, .auth-form input, .choice-editor input {
+  width: 100%;
+  border: 1px solid #cfd9d3;
+  border-radius: 5px;
+  outline: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+}
+.editor-card input:not([type="file"]), .auth-form input, .choice-editor input { height: 38px; padding: 0 10px; }
+.editor-card textarea { min-height: 82px; padding: 9px 10px; line-height: 1.5; resize: vertical; }
+.editor-card select { height: 38px; padding: 0 10px; }
+.editor-card select option { background: #fff; color: var(--ink); }
+.editor-card input:focus, .editor-card textarea:focus, .editor-card select:focus, .auth-form input:focus, .choice-editor input:focus {
+  border-color: #6ea78b;
+  box-shadow: 0 0 0 2px #e0eee6;
+}
+.editor-card input::placeholder, .editor-card textarea::placeholder, .auth-form input::placeholder, .choice-editor input::placeholder { color: #929e98; }
+.form-footer { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.form-footer .button { min-height: 36px; }
+.form-actions { display: flex; gap: 7px; margin-left: auto; }
+.form-message { color: #a74338; font-size: 11px; line-height: 1.5; }
+.form-message:empty { display: none; }
+.status-error { margin: 12px 0 0; padding: 8px 10px; border: 1px solid #efd0cb; border-radius: 5px; background: #fff5f3; }
+.page-status { margin: -4px 0 13px; }
+.saved-section { padding: 18px; }
+.saved-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.saved-heading h2 { font-size: 17px; }
+.count-badge { min-width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid #cfe0d5; border-radius: 6px; background: var(--accent-soft); color: var(--accent-dark); font-size: 11px; font-weight: 650; }
+.resource-list, .question-list { display: grid; gap: 10px; padding-top: 13px; }
+.empty-state { min-height: 155px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); text-align: center; }
+.empty-state > span { margin-bottom: 8px; color: var(--accent); font-size: 22px; }
+.empty-state strong { color: var(--ink); font-size: 12px; font-weight: 650; }
+.empty-state p { margin-top: 5px; color: var(--muted); font-size: 11px; }
+.resource-card { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.resource-icon { width: 37px; height: 39px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #cfe0d5; border-radius: 5px; background: var(--accent-soft); color: var(--accent-dark); font-size: 9px; font-weight: 700; }
+.resource-details { min-width: 0; flex: 1; }
+.resource-title { color: var(--ink); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.resource-meta { margin-top: 4px; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+.resource-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; }
+
+.question-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.question-fields, .answer-fields { min-width: 0; }
+.choice-editor { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.choice-editor > span { width: 25px; height: 25px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #cfe0d5; border-radius: 5px; background: var(--accent-soft); color: var(--accent-dark); font-size: 10px; font-weight: 650; }
+.choice-editor input { flex: 1; min-width: 0; }
+.file-picker { min-height: 60px; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px dashed #b5c9bd; border-radius: 6px; background: #fbfdfb; cursor: pointer; }
+.file-picker:hover { border-color: #6ea78b; background: #f5faf6; }
+.upload-icon { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid #cfe0d5; border-radius: 5px; background: var(--accent-soft); color: var(--accent-dark); font-size: 14px; }
+.file-picker strong, .file-picker small { display: block; }
+.file-picker strong { color: var(--ink); font-size: 11px; }
+.file-picker small { margin-top: 3px; color: var(--muted); font-size: 9px; }
+.file-name { max-width: 130px; margin-left: auto; overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.form-hint { margin-top: 6px; color: var(--muted); font-size: 10px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+.visually-hidden:focus + .file-picker { outline: 3px solid #d5e8dc; }
+.question-list-intro { display: flex; align-items: center; justify-content: space-between; margin: 20px 1px 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.question-card { padding: 16px; }
+.entry-card-top { display: flex; align-items: start; gap: 10px; }
+.entry-title { flex: 1; color: var(--ink); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.entry-meta { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.entry-actions { display: flex; align-items: center; gap: 3px; }
+.entry-action { padding: 6px 7px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); font-size: 10px; }
+.entry-action:hover { border-color: var(--line); background: #f4f7f5; color: var(--accent-dark); }
+.entry-action.delete-action:hover { border-color: #efd0cb; background: #fff5f3; color: #a74338; }
+.question-prompt { margin-top: 13px; color: var(--ink); font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.legacy-warning { margin-top: 11px; color: #805c1e; font-size: 11px; line-height: 1.5; }
+.question-image { display: block; max-width: 100%; max-height: 350px; margin: 12px 0; border: 1px solid var(--line); border-radius: 5px; object-fit: contain; object-position: left; }
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.mcq-choice { min-height: 43px; position: relative; display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: #fff; cursor: pointer; }
+.mcq-choice:hover { border-color: #9dbdac; background: #fbfdfb; }
+.mcq-choice:has(input:checked) { border-color: #6ea78b; background: #f0f7f2; }
+.mcq-choice input { width: 13px; height: 13px; flex: 0 0 auto; margin: 0; accent-color: var(--accent); }
+.choice-letter { width: 22px; height: 22px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #cfe0d5; border-radius: 5px; color: var(--accent-dark); font-size: 10px; font-weight: 650; }
+.choice-text { color: var(--ink); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.mcq-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.text-button { display: block; margin: 9px auto 0; padding: 4px; border: 0; background: transparent; color: var(--accent-dark); font-size: 11px; }
+.text-button:hover { text-decoration: underline; }
+.skip-button { margin: 0; color: var(--muted); }
+.answer-feedback { margin-top: 14px; padding: 13px; border: 1px solid #cfe0d5; border-radius: 6px; background: #f5faf6; }
+.answer-incorrect .answer-feedback { border-color: #e8d7b4; background: #fffaf0; }
+.feedback-title { display: block; font-size: 12px; font-weight: 700; }
+.feedback-good { color: var(--accent-dark); }
+.feedback-review { color: #805c1e; }
+.correct-answer, .explanation-copy { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
+.explanation-video { display: block; width: min(100%, 560px); max-height: 330px; margin-top: 12px; border-radius: 5px; background: #222; }
+.video-link { display: inline-block; margin-top: 11px; color: var(--accent-dark); font-size: 12px; }
+.video-link:hover { text-decoration: underline; }
+.skipped-message { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding: 10px 12px; border-radius: 5px; background: #f2f0f8; color: #514878; font-size: 11px; }
+.skipped-message .text-button { margin: 0; }
+.is-skipped { opacity: .8; }
+.next-challenge { margin-top: 12px; }
+
+.challenge-panel, .challenge-results { max-width: 650px; margin: 8px auto 40px; padding: 34px 25px; text-align: center; }
+.challenge-emblem { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 15px; border: 1px solid #d9d4eb; border-radius: 8px; background: #f2f0f8; color: var(--violet); font-size: 22px; }
+.challenge-panel .eyebrow, .challenge-results .eyebrow { color: var(--violet); }
+.challenge-panel h2, .challenge-results h2 { margin-top: 9px; color: var(--ink); font-size: 22px; font-weight: 650; }
+.challenge-panel > p, .challenge-results > p { max-width: 410px; margin: 10px auto 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.challenge-panel .challenge-empty-message:empty { display: none; }
+.challenge-panel .challenge-empty-message { margin-bottom: 0; color: #a74338; }
+.challenge-session { max-width: 780px; margin: 0 auto; }
+.challenge-progress { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+.challenge-progress-track { height: 5px; overflow: hidden; margin: 9px 0 14px; border-radius: 5px; background: #e3e9e5; }
+.challenge-progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); }
+
+.auth-dialog { width: min(410px, calc(100% - 30px)); max-width: none; padding: 23px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); }
+.auth-dialog::backdrop { background: rgba(26, 38, 32, .35); }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; }
+.dialog-close { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--muted); font-size: 18px; }
+.dialog-close:hover { background: #f3f6f4; color: var(--ink); }
+.dialog-copy { margin: 21px 0 18px; }
+.dialog-copy h2 { margin: 8px 0 0; color: var(--ink); font-size: 25px; font-weight: 700; }
+.dialog-copy p { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.auth-form > label { margin-top: 12px; }
+.auth-form input { height: 40px; }
+.auth-form .form-message { margin-top: 10px; }
+.auth-submit { width: 100%; margin-top: 15px; }
+.auth-hint { margin-top: 13px; color: var(--muted); font-size: 10px; line-height: 1.5; text-align: center; }
+.footer { min-height: 56px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .6px; }
+.footer > span:first-child { color: var(--ink); font-size: 13px; font-weight: 700; }
+
+@media (max-width: 820px) {
+  .app-shell { width: min(100% - 34px, 700px); }
+  .topbar { flex-wrap: wrap; min-height: 68px; padding: 10px 0; }
+  .topbar-note { display: none; }
+  .main-nav { order: 2; width: 100%; justify-content: center; }
+  .hero { min-height: 270px; padding: 34px; }
+  .tool-grid { grid-template-columns: 1fr 1fr; }
+  .teacher-view .resource-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .app-shell { width: calc(100% - 24px); }
+  .topbar { gap: 8px; }
+  .brand { font-size: 17px; }
+  .brand-mark { width: 27px; height: 27px; }
+  .account-controls { margin-left: auto; }
+  .main-nav { justify-content: space-between; }
+  .nav-link { padding: 7px 5px; font-size: 10px; }
+  .page { padding-top: 22px; }
+  .hero { min-height: 0; padding: 27px 20px; }
+  .hero h1 { font-size: 39px; }
+  .hero-description { font-size: 13px; }
+  .hero-actions { align-items: stretch; flex-direction: column; width: min(100%, 270px); }
+  .hero-actions .button { justify-content: space-between; }
+  .section-heading { align-items: start; flex-direction: column; gap: 7px; margin-top: 27px; }
+  .tool-grid { grid-template-columns: 1fr; gap: 8px; }
+  .tool-card { min-height: 78px; padding: 12px; }
+  .workspace-heading { margin-top: 16px; }
+  .workspace-heading h1 { font-size: 32px; }
+  .question-heading { align-items: start; flex-direction: column; }
+  .question-heading .button { margin: 0; }
+  .editor-card, .saved-section { padding: 15px; }
+  .form-footer { align-items: end; flex-wrap: wrap; }
+  .form-footer .form-actions { width: 100%; justify-content: end; }
+  .question-form-grid, .choice-grid { grid-template-columns: 1fr; gap: 4px; }
+  .resource-card { align-items: start; flex-wrap: wrap; }
+  .resource-actions { width: 100%; justify-content: end; }
+  .file-name { max-width: 90px; }
+  .challenge-panel, .challenge-results { padding: 25px 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+    </style>
+
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" data-page="home" aria-label="Chemistry home">
+          <span class="brand-mark" aria-hidden="true"><span>C</span></span>
+          <span>Chemistry</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-page="home">Home</button>
+          <button class="nav-link" type="button" data-page="units">Unit review</button>
+          <button class="nav-link" type="button" data-page="questions">Regents review</button>
+          <button class="nav-link" type="button" data-page="challenge">Challenge</button>
+        </nav>
+        <div class="account-controls">
+          <span class="topbar-note"><span class="status-dot"></span> STUDENT REVIEW</span>
+          <button class="button button-outline button-small" id="login-open" type="button">Teacher sign in</button>
+          <div class="user-panel" id="user-panel" hidden>
+            <span class="user-identity"><strong id="user-email"></strong><small>TEACHER ACCESS</small></span>
+            <button class="button button-outline button-small" id="logout-button" type="button">Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="connection-banner" id="connection-banner" role="status" hidden></div>
+
+      <main>
+        <section class="page active" id="home-page" aria-labelledby="welcome-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="pulse-dot"></span> CHEMISTRY STUDY SPACE</span>
+              <h1 id="welcome-title">Chemistry,<br /><span>step by step.</span></h1>
+              <p class="hero-description">Review class materials, practice Regents questions, and learn from each explanation.</p>
+              <div class="hero-actions">
+                <button class="button button-primary" type="button" data-page="units"><span class="button-symbol">↗</span><span>Explore unit review</span></button>
+                <button class="button button-secondary" type="button" data-page="questions"><span>Practice questions</span><span aria-hidden="true">↗</span></button>
+                <button class="button button-challenge" type="button" data-page="challenge"><span aria-hidden="true">✳</span><span>Take a challenge</span></button>
+              </div>
+              <div class="hero-caption"><span class="caption-line"></span> STUDY AT YOUR OWN PACE</div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">YOUR TOOLKIT</span><h2>Choose a study mode</h2></div>
+            <p>One small step at a time.</p>
+          </div>
+          <div class="tool-grid">
+            <button class="tool-card notes-card" type="button" data-page="units">
+              <span class="card-icon" aria-hidden="true">▤</span>
+              <span class="card-copy"><strong>Unit review</strong><span>Class slides, handouts, and study files.</span></span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="tool-card questions-card" type="button" data-page="questions">
+              <span class="card-icon" aria-hidden="true">⌁</span>
+              <span class="card-copy"><strong>Regents question review</strong><span>Choose an answer and learn from the explanation.</span></span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="tool-card challenge-card" type="button" data-page="challenge">
+              <span class="card-icon" aria-hidden="true">✳</span>
+              <span class="card-copy"><strong>Challenge</strong><span>Try a shuffled set. Skip anything and keep going.</span></span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Teacher edits are saved in this browser only. Students using other devices will not see them.</p>
+        </section>
+
+        <section class="page workspace-page" id="units-page" aria-labelledby="units-title" hidden>
+          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <div class="workspace-heading">
+            <span class="eyebrow">01 / CLASS MATERIALS</span>
+            <h1 id="units-title">Unit review<span class="heading-period">.</span></h1>
+            <p>Review class slides, handouts, and files uploaded by your teacher.</p>
+          </div>
+          <div class="resource-layout">
+            <form class="editor-card resource-editor" id="resource-form" hidden>
+              <div class="form-heading"><span class="form-icon" aria-hidden="true">↑</span><div><h2>Share a unit file</h2><p>Upload a presentation or class handout.</p></div></div>
+              <label for="resource-title">Display name <span class="optional">(optional)</span></label>
+              <input id="resource-title" name="title" type="text" placeholder="e.g. Atomic structure slides" maxlength="120" />
+              <label for="resource-file">PowerPoint or PDF</label>
+              <input class="visually-hidden" id="resource-file" name="file" type="file" accept=".ppt,.pptx,.pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf" required />
+              <label class="file-picker" for="resource-file"><span class="upload-icon">↑</span><span><strong>Choose a file</strong><small>PPT, PPTX, or PDF · up to 50 MB</small></span><span class="file-name" id="resource-file-name">No file selected</span></label>
+              <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file <span aria-hidden="true">↗</span></button></div>
+            </form>
+            <section class="saved-section resource-list-section" aria-labelledby="resource-list-title">
+              <div class="saved-heading"><div><span class="eyebrow">STUDY LIBRARY</span><h2 id="resource-list-title">Unit materials</h2></div><span class="count-badge" id="resource-count">0</span></div>
+              <p class="form-message" id="resource-status" role="status" aria-live="polite"></p>
+              <div class="resource-list" id="resource-list"><div class="empty-state"><span>✧</span><strong>Loading materials</strong><p>Looking for your class files...</p></div></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page workspace-page" id="questions-page" aria-labelledby="questions-title" hidden>
+          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <div class="workspace-heading question-heading">
+            <div><span class="eyebrow">02 / REGENTS PRACTICE</span><h1 id="questions-title">Question review<span class="heading-period">.</span></h1><p>Pick A, B, C, or D. Your explanation appears after you answer.</p></div>
+            <button class="button button-primary" id="new-question-button" type="button" hidden>＋ Add question</button>
+          </div>
+          <form class="editor-card question-editor" id="question-form" hidden>
+            <div class="form-heading"><span class="form-icon question-icon">⌁</span><div><h2 id="question-form-title">Add a Regents question</h2><p>Add a prompt, four choices, the correct answer, and an explanation.</p></div></div>
+            <div class="question-form-grid">
+              <div class="question-fields">
+                <label for="question-topic">Unit or topic <span class="optional">(optional)</span></label>
+                <input id="question-topic" name="topic" type="text" placeholder="e.g. Chemical bonding" maxlength="80" />
+                <label for="question-prompt">Question</label>
+                <textarea id="question-prompt" name="prompt" rows="4" placeholder="Type the Regents-style question..." maxlength="5000" required></textarea>
+                <label for="question-image">Question image <span class="optional">(optional)</span></label>
+                <input class="visually-hidden" id="question-image" name="image" type="file" accept="image/*" />
+                <label class="file-picker" for="question-image"><span class="upload-icon">↑</span><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
+                <p class="form-hint" id="question-image-hint"></p>
+              </div>
+              <div class="answer-fields">
+                <span class="field-label">Answer choices</span>
+                <label class="choice-editor"><span>A</span><input name="choice_a" type="text" maxlength="500" required placeholder="Choice A" /></label>
+                <label class="choice-editor"><span>B</span><input name="choice_b" type="text" maxlength="500" required placeholder="Choice B" /></label>
+                <label class="choice-editor"><span>C</span><input name="choice_c" type="text" maxlength="500" required placeholder="Choice C" /></label>
+                <label class="choice-editor"><span>D</span><input name="choice_d" type="text" maxlength="500" required placeholder="Choice D" /></label>
+                <label for="correct-choice">Correct answer</label>
+                <select id="correct-choice" name="correct_option" required><option value="">Choose the answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+                <label for="question-explanation">Explanation <span class="optional">(text or video required)</span></label>
+                <textarea id="question-explanation" name="explanation" rows="3" maxlength="5000" placeholder="Explain why this answer is correct..."></textarea>
+                <label for="explanation-url">Video link <span class="optional">(optional)</span></label>
+                <input id="explanation-url" name="explanation_url" type="url" placeholder="https://..." />
+                <label for="explanation-video">Or upload a short video <span class="optional">(optional)</span></label>
+                <input class="visually-hidden" id="explanation-video" name="video" type="file" accept="video/mp4,video/webm" />
+                <label class="file-picker" for="explanation-video"><span class="upload-icon">▶</span><span><strong>Add an explanation video</strong><small>MP4 or WebM · up to 100 MB</small></span><span class="file-name" id="explanation-video-name">No file selected</span></label>
+                <p class="form-hint" id="explanation-video-hint"></p>
+              </div>
+            </div>
+            <div class="form-footer"><span class="form-message" id="question-message" role="status" aria-live="polite"></span><div class="form-actions"><button class="button button-outline" id="cancel-question" type="button">Cancel</button><button class="button button-primary" type="submit"><span id="question-submit-label">Save question</span> <span aria-hidden="true">↗</span></button></div></div>
+          </form>
+          <p class="form-message page-status" id="questions-status" role="status" aria-live="polite"></p>
+          <section aria-label="Regents practice question set">
+            <div class="question-list-intro"><span class="eyebrow">QUESTION BANK</span><span class="count-badge" id="question-count">0</span></div>
+            <div class="question-list" id="questions-list"><div class="empty-state"><span>✧</span><strong>Loading questions</strong><p>Getting the class question set...</p></div></div>
+          </section>
+        </section>
+
+        <section class="page workspace-page" id="challenge-page" aria-labelledby="challenge-title" hidden>
+          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <div class="workspace-heading">
+            <span class="eyebrow">03 / QUICK PRACTICE</span>
+            <h1 id="challenge-title">Challenge<span class="heading-period">.</span></h1>
+            <p>A shuffled Regents set. Answer what you can, skip anything, and keep moving.</p>
+          </div>
+          <div class="challenge-panel" id="challenge-intro">
+            <span class="challenge-emblem" aria-hidden="true">✳</span>
+            <span class="eyebrow">READY WHEN YOU ARE</span>
+            <h2>Think fast. Learn as you go.</h2>
+            <p>Questions are shuffled each round. You can skip any question; explanations appear after you answer.</p>
+            <button class="button button-primary" id="start-challenge" type="button">Start challenge <span aria-hidden="true">↗</span></button>
+            <p class="challenge-empty-message" id="challenge-empty-message" role="status"></p>
+          </div>
+          <div class="challenge-session" id="challenge-session" hidden>
+            <div class="challenge-progress"><span id="challenge-progress-label">Question 1 of 1</span><span id="challenge-score-label">0 correct</span></div>
+            <div class="challenge-progress-track"><span id="challenge-progress-bar"></span></div>
+            <div class="question-list" id="challenge-question"></div>
+          </div>
+          <div class="challenge-results" id="challenge-results" hidden>
+            <span class="challenge-emblem" aria-hidden="true">✳</span>
+            <span class="eyebrow">ROUND COMPLETE</span>
+            <h2 id="challenge-result-title">Nice work.</h2>
+            <p id="challenge-result-summary"></p>
+            <button class="button button-primary" id="play-again" type="button">Play again <span aria-hidden="true">↻</span></button>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><span>Chemistry</span><span>STUDY SPACE</span></footer>
+    </div>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <div class="dialog-top">
+        <span class="brand-mark" aria-hidden="true"><span>C</span></span>
+        <button class="dialog-close" id="auth-close" type="button" aria-label="Close teacher sign in">×</button>
+      </div>
+      <div class="dialog-copy"><span class="eyebrow">TEACHER ACCESS</span><h2 id="auth-title">Teacher sign in<span class="heading-period">.</span></h2><p>Sign in to manage materials and questions saved in this browser.</p></div>
+      <form class="auth-form" id="login-form">
+        <label for="login-username">Username</label><input id="login-username" name="username" type="text" autocomplete="username" required />
+        <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+      </form>
+      <form class="auth-form" id="create-teacher-form" hidden>
+        <label for="setup-username">Teacher username</label><input id="setup-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="40" required />
+        <label for="setup-password">Create password</label><input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="10" required />
+        <label for="setup-password-confirm">Confirm password</label><input id="setup-password-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="10" required />
+        <p class="form-message" id="setup-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary auth-submit" type="submit">Create teacher login</button>
+      </form>
+      <p class="auth-hint">This is a basic local lock, not secure account protection. Your data and login stay in this browser and are not shared to other devices.</p>
+    </dialog>
+
+    <!-- Add code-managed questions and file links here. See LOCAL_DATA.md for the format. -->
+    <script type="application/json" id="site-content">
+      {
+        "resources": [],
+        "questions": []
+      }
+    </script>
+    <script>
+const LOCAL_DB_NAME = "chemistry-study-space";
+const LOCAL_DB_VERSION = 1;
+const LOCAL_TEACHER_UID = "local-teacher";
+const IMAGE_LIMIT = 15 * 1024 * 1024;
+const RESOURCE_LIMIT = 50 * 1024 * 1024;
+const VIDEO_LIMIT = 100 * 1024 * 1024;
+const pages = {
+  home: document.getElementById("home-page"),
+  units: document.getElementById("units-page"),
+  questions: document.getElementById("questions-page"),
+  challenge: document.getElementById("challenge-page"),
+};
+let client = null;
+let currentUser = null;
+let isTeacher = false;
+let questionLoadRevision = 0;
+let resources = [];
+let questions = [];
+let editingQuestion = null;
+let challenge = null;
+let databasePromise = null;
+let codeContent = { resources: [], questions: [] };
+let codeContentError = null;
+const mediaUrls = new Map();
+
+function contentFileUrl(path, label) {
+  if (typeof path !== "string" || !path.trim()) throw new Error(`${label} needs a file path or URL.`);
+  const url = new URL(path.trim(), window.location.href);
+  if (!["http:", "https:", "file:"].includes(url.protocol)) {
+    throw new Error(`${label} must use a relative path, file URL, or http(s) URL.`);
+  }
+  return url.href;
+}
+
+function readCodeContent() {
+  const contentElement = document.getElementById("site-content");
+  if (!contentElement) throw new Error("The code content block is missing from index.html.");
+  const content = JSON.parse(contentElement.textContent);
+  if (!content || !Array.isArray(content.resources) || !Array.isArray(content.questions)) {
+    throw new Error("The code content block must have resources and questions arrays.");
+  }
+
+  const resourceIds = new Set();
+  const resourcesFromCode = content.resources.map((resource, index) => {
+    if (!resource || typeof resource.id !== "string" || !resource.id.trim()) {
+      throw new Error(`Code resource ${index + 1} needs a unique id.`);
+    }
+    if (resourceIds.has(resource.id)) throw new Error(`Code resource id "${resource.id}" is used more than once.`);
+    resourceIds.add(resource.id);
+    const fileUrl = contentFileUrl(resource.file, `Code resource "${resource.id}"`);
+    const fileName = resource.file_name || new URL(fileUrl).pathname.split("/").pop() || resource.title;
+    return {
+      ...resource,
+      id: `code-resource-${resource.id}`,
+      title: resource.title || fileName,
+      file_name: fileName,
+      file_url: fileUrl,
+      is_code_content: true,
+    };
+  });
+
+  const questionIds = new Set();
+  const questionsFromCode = content.questions.map((question, index) => {
+    if (!question || typeof question.id !== "string" || !question.id.trim()) {
+      throw new Error(`Code question ${index + 1} needs a unique id.`);
+    }
+    if (questionIds.has(question.id)) throw new Error(`Code question id "${question.id}" is used more than once.`);
+    questionIds.add(question.id);
+    const correctOption = String(question.correct_option || "").trim().toUpperCase();
+    if (!["A", "B", "C", "D"].includes(correctOption)) {
+      throw new Error(`Code question "${question.id}" needs correct_option A, B, C, or D.`);
+    }
+    const codeQuestion = {
+      ...question,
+      id: `code-question-${question.id}`,
+      correct_option: correctOption,
+      image_url: question.image ? contentFileUrl(question.image, `Code question "${question.id}" image`) : null,
+      explanation_video_url: question.explanation_video_url
+        ? contentFileUrl(question.explanation_video_url, `Code question "${question.id}" video`)
+        : null,
+      is_code_content: true,
+    };
+    if (!isValidMcq(codeQuestion)) {
+      throw new Error(`Code question "${question.id}" needs a prompt and all four answer choices.`);
+    }
+    return codeQuestion;
+  });
+  return { resources: resourcesFromCode, questions: questionsFromCode };
+}
+
+function openLocalDatabase() {
+  if (!window.indexedDB) return Promise.reject(new Error("This browser does not support local storage for class content."));
+  if (databasePromise) return databasePromise;
+
+  const request = window.indexedDB.open(LOCAL_DB_NAME, LOCAL_DB_VERSION);
+  const opening = new Promise((resolve, reject) => {
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      ["unit_resources", "questions", "question_solutions", "settings"].forEach((name) => {
+        if (!database.objectStoreNames.contains(name)) database.createObjectStore(name, { keyPath: "id" });
+      });
+      if (!database.objectStoreNames.contains("media")) database.createObjectStore("media", { keyPath: "path" });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open browser storage."));
+    request.onblocked = () => reject(new Error("Close other tabs of this site, then reload."));
+  });
+  databasePromise = opening;
+  opening.catch(() => {
+    if (databasePromise === opening) databasePromise = null;
+  });
+  return opening;
+}
+
+function transactionComplete(transaction) {
+  return new Promise((resolve, reject) => {
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error || new Error("Browser storage request failed."));
+    transaction.onabort = () => reject(transaction.error || new Error("Browser storage request was cancelled."));
+  });
+}
+
+function requestResult(request) {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Browser storage request failed."));
+  });
+}
+
+async function getLocalRecord(storeName, id) {
+  const database = await openLocalDatabase();
+  const transaction = database.transaction(storeName, "readonly");
+  return requestResult(transaction.objectStore(storeName).get(id));
+}
+
+async function getLocalRecords(storeName) {
+  const database = await openLocalDatabase();
+  const transaction = database.transaction(storeName, "readonly");
+  return requestResult(transaction.objectStore(storeName).getAll());
+}
+
+async function putLocalRecord(storeName, record) {
+  const database = await openLocalDatabase();
+  const transaction = database.transaction(storeName, "readwrite");
+  const complete = transactionComplete(transaction);
+  transaction.objectStore(storeName).put(record);
+  await complete;
+}
+
+async function deleteLocalRecord(storeName, id) {
+  const database = await openLocalDatabase();
+  const transaction = database.transaction(storeName, "readwrite");
+  const complete = transactionComplete(transaction);
+  transaction.objectStore(storeName).delete(id);
+  await complete;
+}
+
+function createLocalDatabaseAdapter() {
+  function documentReference(collection, id) {
+    return {
+      collection,
+      id,
+      async get() {
+        const record = await getLocalRecord(collection, id);
+        return { exists: Boolean(record), data: () => record };
+      },
+      set(record) {
+        return putLocalRecord(collection, { ...record, id });
+      },
+      delete() {
+        return deleteLocalRecord(collection, id);
+      },
+    };
+  }
+
+  return {
+    collection(name) {
+      return {
+        orderBy(field, direction = "asc") {
+          return {
+            async get() {
+              const records = await getLocalRecords(name);
+              records.sort((left, right) => {
+                const comparison = String(left[field] || "").localeCompare(String(right[field] || ""));
+                return direction === "desc" ? -comparison : comparison;
+              });
+              return { docs: records.map((record) => ({ id: record.id, data: () => record })) };
+            },
+          };
+        },
+        doc(id) {
+          return documentReference(name, id);
+        },
+      };
+    },
+    batch() {
+      const operations = [];
+      return {
+        set(reference, record) {
+          operations.push({ type: "set", reference, record });
+        },
+        delete(reference) {
+          operations.push({ type: "delete", reference });
+        },
+        async commit() {
+          const database = await openLocalDatabase();
+          const storeNames = [...new Set(operations.map((operation) => operation.reference.collection))];
+          const transaction = database.transaction(storeNames, "readwrite");
+          const complete = transactionComplete(transaction);
+          operations.forEach((operation) => {
+            const store = transaction.objectStore(operation.reference.collection);
+            if (operation.type === "set") store.put({ ...operation.record, id: operation.reference.id });
+            else store.delete(operation.reference.id);
+          });
+          await complete;
+        },
+      };
+    },
+  };
+}
+
+async function localMediaUrl(path) {
+  if (mediaUrls.has(path)) return mediaUrls.get(path);
+  const storedMedia = await getLocalRecord("media", path);
+  if (!storedMedia || !storedMedia.blob) throw new Error("This attachment is missing from this browser.");
+  const url = URL.createObjectURL(storedMedia.blob);
+  mediaUrls.set(path, url);
+  return url;
+}
+
+function createLocalStorageAdapter() {
+  return {
+    ref(path) {
+      return {
+        fullPath: path,
+        async put(file) {
+          await putLocalRecord("media", { path, blob: file, name: file.name, type: file.type });
+        },
+        getDownloadURL() {
+          return localMediaUrl(path);
+        },
+        async delete() {
+          const objectUrl = mediaUrls.get(path);
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          mediaUrls.delete(path);
+          await deleteLocalRecord("media", path);
+        },
+      };
+    },
+  };
+}
+
+async function checkLocalAnswer({ questionId, choice }) {
+  const snapshot = await client.db.collection("question_solutions").doc(questionId).get();
+  if (!snapshot.exists) throw new Error("This question or its answer explanation is unavailable.");
+  const solution = snapshot.data();
+  const selectedOption = String(choice || "").trim().toUpperCase();
+  if (!["A", "B", "C", "D"].includes(selectedOption)) throw new Error("Choose A, B, C, or D.");
+  return {
+    data: {
+      is_correct: solution.correct_option === selectedOption,
+      correct_option: solution.correct_option,
+      explanation: solution.explanation || "",
+      explanation_video_url: solution.explanation_video_url || null,
+      explanation_video_path: solution.explanation_video_path || null,
+      explanation_video_storage_url: solution.explanation_video_path
+        ? await localMediaUrl(solution.explanation_video_path)
+        : null,
+    },
+  };
+}
+
+function setConnectionMessage(message, visible = true) {
+  const banner = document.getElementById("connection-banner");
+  banner.textContent = message;
+  banner.hidden = !visible;
+}
+
+function showStatus(id, message, isError = false) {
+  const status = document.getElementById(id);
+  status.textContent = message;
+  status.classList.toggle("status-error", isError);
+}
+
+function showPage(name) {
+  Object.entries(pages).forEach(([pageName, page]) => {
+    const active = pageName === name;
+    page.hidden = !active;
+    page.classList.toggle("active", active);
+  });
+  document.querySelectorAll(".nav-link").forEach((button) => {
+    const active = button.dataset.page === name;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (name === "units") renderResources();
+  if (name === "questions") renderQuestions();
+}
+
+document.querySelectorAll("[data-page]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    showPage(button.dataset.page);
+  });
+});
+
+function newId() {
+  return window.crypto && typeof window.crypto.randomUUID === "function"
+    ? window.crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function textElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function formatDate(value) {
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" })
+    .format(new Date(value));
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function timestampValue(value) {
+  return value && typeof value.toDate === "function" ? value.toDate().toISOString() : value;
+}
+
+function safeFileName(name) {
+  return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 100) || "attachment";
+}
+
+function fileFromForm(data, name) {
+  const file = data.get(name);
+  return file && file.size > 0 ? file : null;
+}
+
+function setTeacherControls() {
+  document.getElementById("login-open").hidden = Boolean(currentUser);
+  document.getElementById("user-panel").hidden = !currentUser;
+  document.getElementById("resource-form").hidden = !isTeacher;
+  document.getElementById("new-question-button").hidden = !isTeacher;
+  if (!isTeacher) document.getElementById("question-form").hidden = true;
+  document.getElementById("units-page").classList.toggle("teacher-view", isTeacher);
+  document.querySelector("#user-panel small").textContent = isTeacher ? "TEACHER ACCESS" : "NO TEACHER ACCESS";
+  if (currentUser) {
+    document.getElementById("user-email").textContent = currentUser.email || "Teacher account";
+  }
+}
+
+function setEmpty(list, count, title, detail) {
+  const empty = document.createElement("div");
+  empty.className = "empty-state";
+  empty.append(
+    textElement("span", "", "✧"),
+    textElement("strong", "", title),
+    textElement("p", "", detail),
+  );
+  list.replaceChildren(empty);
+  if (count) count.textContent = "0";
+}
+
+async function loadResources() {
+  if (!client) return;
+  const list = document.getElementById("resource-list");
+  const count = document.getElementById("resource-count");
+  showStatus("resource-status", "");
+  try {
+    const snapshot = await client.db.collection("unit_resources").orderBy("created_at", "desc").get();
+    const savedResources = await Promise.all(snapshot.docs.map(async (doc) => {
+      const resource = doc.data();
+      return {
+        ...resource,
+        id: doc.id,
+        file_url: await localMediaUrl(resource.file_path),
+        created_at: timestampValue(resource.created_at),
+      };
+    }));
+    resources = [...codeContent.resources, ...savedResources];
+    renderResources();
+  } catch (error) {
+    showStatus("resource-status", `Could not load unit materials: ${error.message}`, true);
+    setEmpty(list, count, "Materials unavailable", "Check the connection or ask your teacher for help.");
+  }
+}
+
+function createResourceCard(resource) {
+  const card = document.createElement("article");
+  card.className = "resource-card";
+  const icon = textElement("span", "resource-icon", resource.file_name.toLowerCase().endsWith(".pdf") ? "PDF" : "PPT");
+  icon.setAttribute("aria-hidden", "true");
+  const details = document.createElement("div");
+  details.className = "resource-details";
+  details.append(textElement("h3", "resource-title", resource.title));
+  details.append(textElement("p", "resource-meta", resource.is_code_content
+    ? "Added in site code"
+    : `${resource.file_name} · ${formatDate(resource.created_at)}`));
+  const actions = document.createElement("div");
+  actions.className = "resource-actions";
+  const link = document.createElement("a");
+  link.className = "button button-secondary button-small";
+  link.href = resource.file_url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Open file ↗";
+  actions.append(link);
+  if (isTeacher && !resource.is_code_content) {
+    const remove = document.createElement("button");
+    remove.className = "entry-action delete-action";
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => deleteResource(resource, remove));
+    actions.append(remove);
+  }
+  card.append(icon, details, actions);
+  return card;
+}
+
+function renderResources() {
+  const list = document.getElementById("resource-list");
+  const count = document.getElementById("resource-count");
+  count.textContent = String(resources.length);
+  if (!resources.length) {
+    setEmpty(list, null, "No unit files yet", "Your teacher's slides and handouts will appear here.");
+    count.textContent = "0";
+    return;
+  }
+  list.replaceChildren(...resources.map(createResourceCard));
+}
+
+async function uploadMedia(path, file) {
+  const reference = client.storage.ref(path);
+  const metadata = file.type ? { contentType: file.type } : undefined;
+  await reference.put(file, metadata);
+  try {
+    return {
+      path: reference.fullPath,
+      url: await reference.getDownloadURL(),
+    };
+  } catch (error) {
+    try {
+      await reference.delete();
+    } catch (cleanupError) {
+      throw new Error(`${error.message} Uploaded file cleanup failed: ${cleanupError.message}`);
+    }
+    throw error;
+  }
+}
+
+async function removeMedia(paths) {
+  const existing = paths.filter(Boolean);
+  if (!existing.length) return;
+  await Promise.all(existing.map((path) => client.storage.ref(path).delete()));
+}
+
+function validResourceFile(file) {
+  const extension = file.name.split(".").pop().toLowerCase();
+  return ["ppt", "pptx", "pdf"].includes(extension);
+}
+
+document.getElementById("resource-file").addEventListener("change", (event) => {
+  const file = event.currentTarget.files[0];
+  document.getElementById("resource-file-name").textContent = file ? file.name : "No file selected";
+  showStatus("resource-message", "");
+});
+
+document.getElementById("resource-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!client || !isTeacher || !currentUser) {
+    showStatus("resource-message", "Only the teacher can upload unit files.", true);
+    return;
+  }
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const file = fileFromForm(data, "file");
+  if (!file || !validResourceFile(file)) {
+    showStatus("resource-message", "Choose a PowerPoint (.ppt or .pptx) or PDF file.", true);
+    return;
+  }
+  if (file.size > RESOURCE_LIMIT) {
+    showStatus("resource-message", "This file is larger than 50 MB. Choose a smaller file.", true);
+    return;
+  }
+  const id = newId();
+  const path = `${currentUser.uid}/units/${id}/${safeFileName(file.name)}`;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  showStatus("resource-message", "");
+  try {
+    const media = await uploadMedia(path, file);
+    const title = data.get("title").trim() || file.name;
+    try {
+      await client.db.collection("unit_resources").doc(id).set({
+        id,
+        title,
+        file_path: media.path,
+        file_url: media.url,
+        file_name: file.name,
+        file_type: file.type || "application/octet-stream",
+        created_at: new Date().toISOString(),
+      });
+    } catch (error) {
+      try {
+        await removeMedia([media.path]);
+      } catch (cleanupError) {
+        throw new Error(`Could not save the file record: ${error.message}. Uploaded file cleanup failed: ${cleanupError.message}`);
+      }
+      throw new Error(`Could not save the file record: ${error.message}`);
+    }
+    form.reset();
+    document.getElementById("resource-file-name").textContent = "No file selected";
+    resources.unshift({
+      id,
+      title,
+      file_path: media.path,
+      file_url: media.url,
+      file_name: file.name,
+      file_type: file.type || "application/octet-stream",
+      created_at: new Date().toISOString(),
+    });
+    renderResources();
+  } catch (error) {
+    showStatus("resource-message", `Could not upload this file: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function deleteResource(resource, button) {
+  if (!isTeacher) return;
+  if (!window.confirm(`Remove "${resource.title}" from unit review?`)) return;
+  button.disabled = true;
+  try {
+    await client.db.collection("unit_resources").doc(resource.id).delete();
+    resources = resources.filter((item) => item.id !== resource.id);
+    renderResources();
+    try {
+      await removeMedia([resource.file_path]);
+    } catch (cleanupError) {
+      showStatus("resource-status", `File removed from the library, but storage cleanup failed: ${cleanupError.message}`, true);
+    }
+  } catch (error) {
+    button.disabled = false;
+    showStatus("resource-status", `Could not remove this file: ${error.message}`, true);
+  }
+}
+
+async function loadQuestions() {
+  if (!client) return;
+  const revision = ++questionLoadRevision;
+  const list = document.getElementById("questions-list");
+  const count = document.getElementById("question-count");
+  showStatus("questions-status", "");
+  setEmpty(list, count, "Loading questions", "Getting the class question set...");
+  try {
+    const snapshot = await client.db.collection("questions").orderBy("created_at", "desc").get();
+    if (revision !== questionLoadRevision) return;
+    const savedQuestions = await Promise.all(snapshot.docs.map(async (doc) => {
+      const question = doc.data();
+      return {
+        ...question,
+        id: doc.id,
+        image_url: question.image_path ? await localMediaUrl(question.image_path) : null,
+        created_at: timestampValue(question.created_at),
+      };
+    }));
+    questions = [...codeContent.questions, ...savedQuestions];
+    renderQuestions();
+  } catch (error) {
+    if (revision !== questionLoadRevision) return;
+    showStatus("questions-status", `Could not load Regents questions: ${error.message}`, true);
+    setEmpty(list, count, "Questions unavailable", "Check your connection or ask your teacher for help.");
+  }
+}
+
+function renderQuestions() {
+  const list = document.getElementById("questions-list");
+  const count = document.getElementById("question-count");
+  const visibleQuestions = isTeacher ? questions : questions.filter(isValidMcq);
+  count.textContent = String(visibleQuestions.length);
+  if (!visibleQuestions.length) {
+    setEmpty(list, null, "No practice questions yet", "Your teacher's Regents questions will appear here.");
+    count.textContent = "0";
+    return;
+  }
+  const legacyCount = visibleQuestions.filter((question) => !isValidMcq(question)).length;
+  showStatus("questions-status", legacyCount ? `${legacyCount} old question(s) need to be recreated as multiple choice before students can use them.` : "");
+  list.replaceChildren(...visibleQuestions.map((question) => createQuestionCard(question, "review")));
+}
+
+function isValidMcq(question) {
+  return Boolean(question.prompt && question.prompt.trim()
+    && ["a", "b", "c", "d"].every((letter) => question[`choice_${letter}`] && question[`choice_${letter}`].trim()));
+}
+
+function createChoice(question, letter, groupName) {
+  const label = document.createElement("label");
+  label.className = "mcq-choice";
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = groupName;
+  input.value = letter;
+  input.required = true;
+  const letterBadge = textElement("span", "choice-letter", letter);
+  const choiceText = textElement("span", "choice-text", question[`choice_${letter.toLowerCase()}`]);
+  label.append(input, letterBadge, choiceText);
+  return label;
+}
+
+function createQuestionCard(question, mode, onChallengeAnswer, onChallengeSkip) {
+  const card = document.createElement("article");
+  card.className = "entry-card question-card";
+  const header = document.createElement("div");
+  header.className = "entry-card-top";
+  const titleGroup = document.createElement("div");
+  titleGroup.style.flex = "1";
+  titleGroup.append(textElement("h3", "entry-title", question.topic || "Regents practice"));
+  titleGroup.append(textElement("p", "entry-meta", question.is_code_content
+    ? "Added in site code"
+    : formatDate(question.created_at)));
+  header.append(titleGroup);
+  const validQuestion = isValidMcq(question);
+  if (isTeacher && mode === "review" && !question.is_code_content) {
+    const actions = document.createElement("div");
+    actions.className = "entry-actions";
+    if (validQuestion) {
+      const edit = document.createElement("button");
+      edit.className = "entry-action";
+      edit.type = "button";
+      edit.textContent = "Edit";
+      edit.addEventListener("click", () => openQuestionEditor(question));
+      actions.append(edit);
+    }
+    const remove = document.createElement("button");
+    remove.className = "entry-action delete-action";
+    remove.type = "button";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => deleteQuestion(question, remove));
+    actions.append(remove);
+    header.append(actions);
+  }
+  card.append(header);
+  if (!validQuestion) {
+    card.append(textElement("p", "legacy-warning", "This older question is not a complete multiple-choice item. Remove it and add it again with choices and an answer key."));
+    return card;
+  }
+  card.append(textElement("p", "question-prompt", question.prompt));
+  if (question.image_url) {
+    const image = document.createElement("img");
+    image.className = "question-image";
+    image.src = question.image_url;
+    image.alt = question.topic ? `Image for ${question.topic}` : "Regents question image";
+    card.append(image);
+  }
+  const answerForm = document.createElement("form");
+  answerForm.className = "mcq-form";
+  const choices = document.createElement("div");
+  choices.className = "choice-grid";
+  const radioGroup = `${mode}-${question.id}-${newId()}`;
+  ["A", "B", "C", "D"].forEach((letter) => choices.append(createChoice(question, letter, radioGroup)));
+  const controls = document.createElement("div");
+  controls.className = "mcq-controls";
+  const skip = document.createElement("button");
+  skip.className = "text-button skip-button";
+  skip.type = "button";
+  skip.textContent = "Skip question";
+  const submit = document.createElement("button");
+  submit.className = "button button-primary";
+  submit.type = "submit";
+  submit.textContent = "Check answer";
+  controls.append(skip, submit);
+  answerForm.append(choices, controls);
+
+  const skipped = document.createElement("div");
+  skipped.className = "skipped-message";
+  skipped.hidden = true;
+  skipped.append(textElement("span", "", "Skipped for now."));
+  const tryAgain = document.createElement("button");
+  tryAgain.className = "text-button";
+  tryAgain.type = "button";
+  tryAgain.textContent = "Try this question";
+  skipped.append(tryAgain);
+
+  const feedback = document.createElement("div");
+  feedback.className = "answer-feedback";
+  feedback.hidden = true;
+  card.append(answerForm, skipped, feedback);
+
+  skip.addEventListener("click", () => {
+    if (mode === "challenge") {
+      onChallengeSkip();
+      return;
+    }
+    answerForm.hidden = true;
+    skipped.hidden = false;
+    card.classList.add("is-skipped");
+  });
+  tryAgain.addEventListener("click", () => {
+    answerForm.hidden = false;
+    skipped.hidden = true;
+    card.classList.remove("is-skipped");
+  });
+  answerForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const selected = answerForm.querySelector('input[type="radio"]:checked');
+    if (!selected) {
+      showStatus("questions-status", "Choose A, B, C, or D before checking your answer.", true);
+      return;
+    }
+    checkAnswer(question, selected.value, card, answerForm, feedback, submit, mode, onChallengeAnswer);
+  });
+  return card;
+}
+
+async function checkAnswer(question, selectedOption, card, form, feedback, submit, mode, onChallengeAnswer) {
+  if (!client) return;
+  submit.disabled = true;
+  showStatus("questions-status", "");
+  try {
+    const response = question.is_code_content
+      ? {
+        data: {
+          is_correct: question.correct_option === selectedOption,
+          correct_option: question.correct_option,
+          explanation: question.explanation || "",
+          explanation_video_url: question.explanation_video_url || null,
+        },
+      }
+      : await client.answerCheck({ questionId: question.id, choice: selectedOption });
+    const result = response.data;
+    if (!result || typeof result.is_correct !== "boolean") {
+      throw new Error("The answer check did not return a valid result.");
+    }
+    form.hidden = true;
+    renderAnswerFeedback(question, selectedOption, result, feedback);
+    feedback.hidden = false;
+    card.classList.add(result.is_correct ? "answer-correct" : "answer-incorrect");
+    if (mode === "challenge") onChallengeAnswer(result.is_correct);
+  } catch (error) {
+    showStatus("questions-status", `Could not check this answer: ${error.message}`, true);
+    submit.disabled = false;
+  }
+}
+
+function renderAnswerFeedback(question, selectedOption, result, container) {
+  const correct = Boolean(result.is_correct);
+  container.replaceChildren();
+  const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
+    correct ? "Correct — nice work." : "Not quite. Review this one.");
+  container.append(heading);
+  if (!correct) {
+    const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
+    container.append(textElement("p", "correct-answer", `Correct answer: ${result.correct_option}. ${correctChoice}`));
+  }
+  if (result.explanation) {
+    const explanation = document.createElement("p");
+    explanation.className = "explanation-copy";
+    explanation.textContent = result.explanation;
+    container.append(explanation);
+  }
+  if (result.explanation_video_path) {
+    const video = document.createElement("video");
+    video.className = "explanation-video";
+    video.controls = true;
+    video.preload = "metadata";
+    video.src = result.explanation_video_storage_url;
+    video.setAttribute("aria-label", "Teacher's video explanation");
+    container.append(video);
+  }
+  if (result.explanation_video_url) {
+    const link = document.createElement("a");
+    link.className = "video-link";
+    link.href = result.explanation_video_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Watch the video explanation ↗";
+    container.append(link);
+  }
+  if (challenge && challenge.active && container.closest("#challenge-question")) {
+    const next = document.createElement("button");
+    next.className = "button button-primary next-challenge";
+    next.type = "button";
+    next.textContent = challenge.index + 1 === challenge.items.length ? "See results" : "Next question";
+    next.addEventListener("click", () => advanceChallenge(false));
+    container.append(next);
+  }
+  if (selectedOption === result.correct_option && !correct) {
+    container.append(textElement("p", "explanation-copy", "Your answer was recorded as incorrect."));
+  }
+}
+
+async function openQuestionEditor(question) {
+  if (!isTeacher) return;
+  const form = document.getElementById("question-form");
+  editingQuestion = question || null;
+  form.reset();
+  showStatus("question-message", "");
+  document.getElementById("question-form-title").textContent = question ? "Edit question" : "Add a Regents question";
+  document.getElementById("question-submit-label").textContent = question ? "Save changes" : "Save question";
+  document.getElementById("question-image-name").textContent = "No file selected";
+  document.getElementById("explanation-video-name").textContent = "No file selected";
+  document.getElementById("question-image-hint").textContent = question && question.image_path ? "An image is attached. Choose a new image to replace it." : "";
+  document.getElementById("explanation-video-hint").textContent = "";
+  if (question) {
+    try {
+      const solutionSnapshot = await client.db.collection("question_solutions").doc(question.id).get();
+      if (!solutionSnapshot.exists) throw new Error("The answer key is unavailable.");
+      const solution = solutionSnapshot.data();
+      question.solution = solution;
+      form.elements.topic.value = question.topic || "";
+      form.elements.prompt.value = question.prompt;
+      form.elements.choice_a.value = question.choice_a;
+      form.elements.choice_b.value = question.choice_b;
+      form.elements.choice_c.value = question.choice_c;
+      form.elements.choice_d.value = question.choice_d;
+      form.elements.correct_option.value = solution.correct_option;
+      form.elements.explanation.value = solution.explanation || "";
+      form.elements.explanation_url.value = solution.explanation_video_url || "";
+      if (solution.explanation_video_path) {
+        document.getElementById("explanation-video-hint").textContent = "A video is attached. Choose a new video to replace it.";
+      }
+    } catch (error) {
+      showStatus("question-message", `Could not load this question's answer key: ${error.message}`, true);
+      return;
+    }
+  }
+  form.hidden = false;
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("question-prompt").focus({ preventScroll: true });
+}
+
+function closeQuestionEditor() {
+  if (editingQuestion) delete editingQuestion.solution;
+  editingQuestion = null;
+  const form = document.getElementById("question-form");
+  form.reset();
+  form.hidden = true;
+  document.getElementById("question-image-name").textContent = "No file selected";
+  document.getElementById("explanation-video-name").textContent = "No file selected";
+  document.getElementById("question-image-hint").textContent = "";
+  document.getElementById("explanation-video-hint").textContent = "";
+  showStatus("question-message", "");
+}
+
+document.getElementById("new-question-button").addEventListener("click", () => openQuestionEditor(null));
+document.getElementById("cancel-question").addEventListener("click", closeQuestionEditor);
+document.getElementById("question-image").addEventListener("change", (event) => {
+  const file = event.currentTarget.files[0];
+  document.getElementById("question-image-name").textContent = file ? file.name : "No file selected";
+  document.getElementById("question-image-hint").textContent = file
+    ? `${formatSize(file.size)} selected`
+    : editingQuestion && editingQuestion.image_path ? "An image is attached. Choose a new image to replace it." : "";
+});
+document.getElementById("explanation-video").addEventListener("change", (event) => {
+  const file = event.currentTarget.files[0];
+  document.getElementById("explanation-video-name").textContent = file ? file.name : "No file selected";
+  document.getElementById("explanation-video-hint").textContent = file
+    ? `${formatSize(file.size)} selected`
+    : editingQuestion && editingQuestion.solution && editingQuestion.solution.explanation_video_path
+      ? "A video is attached. Choose a new video to replace it."
+      : "";
+});
+
+async function uploadQuestion(questionId, imageFile, videoFile, videoUrl, oldSolution) {
+  const uploaded = [];
+  let imagePath = editingQuestion ? editingQuestion.image_path : null;
+  let imageUrl = editingQuestion ? editingQuestion.image_url : null;
+  let videoPath = oldSolution ? oldSolution.explanation_video_path : null;
+  let videoStorageUrl = oldSolution ? oldSolution.explanation_video_storage_url : null;
+  try {
+    if (imageFile) {
+      const media = await uploadMedia(`${currentUser.uid}/questions/${questionId}/${newId()}-${safeFileName(imageFile.name)}`, imageFile);
+      imagePath = media.path;
+      imageUrl = media.url;
+      uploaded.push(media.path);
+    }
+    if (videoFile) {
+      const media = await uploadMedia(`${currentUser.uid}/explanations/${questionId}/${newId()}-${safeFileName(videoFile.name)}`, videoFile);
+      videoPath = media.path;
+      videoStorageUrl = media.url;
+      uploaded.push(media.path);
+    } else if (videoUrl) {
+      videoPath = null;
+      videoStorageUrl = null;
+    }
+    return { imagePath, imageUrl, videoPath, videoStorageUrl, uploaded };
+  } catch (error) {
+    try {
+      await removeMedia(uploaded);
+    } catch (cleanupError) {
+      throw new Error(`${error.message} Uploaded file cleanup failed: ${cleanupError.message}`);
+    }
+    throw error;
+  }
+}
+
+document.getElementById("question-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!client || !isTeacher || !currentUser) {
+    showStatus("question-message", "Only the teacher can manage Regents questions.", true);
+    return;
+  }
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const imageFile = fileFromForm(data, "image");
+  const videoFile = fileFromForm(data, "video");
+  const videoUrl = data.get("explanation_url").trim();
+  if (imageFile && (!imageFile.type.startsWith("image/") || imageFile.size > IMAGE_LIMIT)) {
+    showStatus("question-message", "Choose an image file smaller than 15 MB.", true);
+    return;
+  }
+  if (videoFile && (!["video/mp4", "video/webm"].includes(videoFile.type) || videoFile.size > VIDEO_LIMIT)) {
+    showStatus("question-message", "Choose an MP4 or WebM video smaller than 100 MB.", true);
+    return;
+  }
+  if (videoUrl) {
+    try {
+      if (new URL(videoUrl).protocol !== "https:") throw new Error("Video links must use HTTPS.");
+    } catch (error) {
+      showStatus("question-message", error.message || "Enter a valid HTTPS video link.", true);
+      return;
+    }
+  }
+  if (!data.get("explanation").trim() && !videoUrl && !videoFile
+    && !(editingQuestion && editingQuestion.solution && editingQuestion.solution.explanation_video_path)) {
+    showStatus("question-message", "Add a written or video explanation for students.", true);
+    return;
+  }
+
+  const questionId = editingQuestion ? editingQuestion.id : newId();
+  const oldImagePath = editingQuestion ? editingQuestion.image_path : null;
+  const oldVideoPath = editingQuestion && editingQuestion.solution ? editingQuestion.solution.explanation_video_path : null;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  showStatus("question-message", "");
+  let uploadedPaths = [];
+  let saved = false;
+  try {
+    const media = await uploadQuestion(questionId, imageFile, videoFile, videoUrl, editingQuestion && editingQuestion.solution);
+    uploadedPaths = media.uploaded;
+    const questionRecord = {
+      topic: data.get("topic").trim(),
+      prompt: data.get("prompt").trim(),
+      image_path: media.imagePath,
+      image_url: media.imageUrl,
+      choice_a: data.get("choice_a").trim(),
+      choice_b: data.get("choice_b").trim(),
+      choice_c: data.get("choice_c").trim(),
+      choice_d: data.get("choice_d").trim(),
+      created_at: editingQuestion ? editingQuestion.created_at : new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    const solutionRecord = {
+      correct_option: data.get("correct_option"),
+      explanation: data.get("explanation").trim(),
+      explanation_video_url: videoUrl || null,
+      explanation_video_path: media.videoPath,
+      explanation_video_storage_url: media.videoStorageUrl,
+      updated_at: new Date().toISOString(),
+    };
+    const batch = client.db.batch();
+    batch.set(client.db.collection("questions").doc(questionId), questionRecord);
+    batch.set(client.db.collection("question_solutions").doc(questionId), solutionRecord);
+    await batch.commit();
+    saved = true;
+    closeQuestionEditor();
+    const replacedPaths = [
+      imageFile && oldImagePath && oldImagePath !== media.imagePath ? oldImagePath : null,
+      (videoFile || videoUrl) && oldVideoPath && oldVideoPath !== media.videoPath ? oldVideoPath : null,
+    ];
+    try {
+      await removeMedia(replacedPaths);
+    } catch (cleanupError) {
+      showStatus("questions-status", `Question saved, but old media cleanup failed: ${cleanupError.message}`, true);
+    }
+    await loadQuestions();
+  } catch (error) {
+    if (saved) {
+      showStatus("questions-status", `Question saved, but the list could not refresh: ${error.message}`, true);
+      closeQuestionEditor();
+      return;
+    }
+    try {
+      await removeMedia(uploadedPaths);
+    } catch (cleanupError) {
+      showStatus("question-message", `${error.message} Uploaded file cleanup failed: ${cleanupError.message}`, true);
+      return;
+    }
+    showStatus("question-message", `Could not save this question: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function deleteQuestion(question, button) {
+  if (!isTeacher || !window.confirm(`Delete "${question.topic || "this question"}"?`)) return;
+  button.disabled = true;
+  try {
+    const solutionReference = client.db.collection("question_solutions").doc(question.id);
+    const solutionSnapshot = await solutionReference.get();
+    const solution = solutionSnapshot.exists ? solutionSnapshot.data() : null;
+    const batch = client.db.batch();
+    batch.delete(client.db.collection("questions").doc(question.id));
+    if (solutionSnapshot.exists) batch.delete(solutionReference);
+    await batch.commit();
+    questions = questions.filter((item) => item.id !== question.id);
+    renderQuestions();
+    try {
+      await removeMedia([question.image_path, solution && solution.explanation_video_path]);
+    } catch (cleanupError) {
+      showStatus("questions-status", `Question deleted, but its media could not be removed: ${cleanupError.message}`, true);
+    }
+  } catch (error) {
+    button.disabled = false;
+    showStatus("questions-status", `Could not delete the question: ${error.message}`, true);
+  }
+}
+
+function shuffle(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swap]] = [result[swap], result[index]];
+  }
+  return result;
+}
+
+function startChallenge() {
+  const challengeItems = questions.filter(isValidMcq);
+  if (!challengeItems.length) {
+    showStatus("challenge-empty-message", "There are no questions yet. Check back after your teacher adds some.");
+    return;
+  }
+  challenge = { active: true, items: shuffle(challengeItems), index: 0, correct: 0, answered: 0, skipped: 0 };
+  document.getElementById("challenge-intro").hidden = true;
+  document.getElementById("challenge-results").hidden = true;
+  document.getElementById("challenge-session").hidden = false;
+  renderChallengeQuestion();
+}
+
+function renderChallengeQuestion() {
+  if (!challenge || challenge.index >= challenge.items.length) {
+    finishChallenge();
+    return;
+  }
+  const total = challenge.items.length;
+  document.getElementById("challenge-progress-label").textContent = `Question ${challenge.index + 1} of ${total}`;
+  document.getElementById("challenge-score-label").textContent = `${challenge.correct} correct · ${challenge.answered} answered`;
+  document.getElementById("challenge-progress-bar").style.width = `${(challenge.index / total) * 100}%`;
+  const question = challenge.items[challenge.index];
+  const card = createQuestionCard(
+    question,
+    "challenge",
+    (isCorrect) => {
+      challenge.answered += 1;
+      if (isCorrect) challenge.correct += 1;
+      document.getElementById("challenge-score-label").textContent = `${challenge.correct} correct · ${challenge.answered} answered`;
+    },
+    () => advanceChallenge(true),
+  );
+  document.getElementById("challenge-question").replaceChildren(card);
+}
+
+function advanceChallenge(skipped) {
+  if (!challenge) return;
+  if (skipped) challenge.skipped += 1;
+  challenge.index += 1;
+  renderChallengeQuestion();
+}
+
+function finishChallenge() {
+  if (!challenge) return;
+  challenge.active = false;
+  document.getElementById("challenge-session").hidden = true;
+  document.getElementById("challenge-results").hidden = false;
+  document.getElementById("challenge-progress-bar").style.width = "100%";
+  document.getElementById("challenge-result-title").textContent = challenge.correct > 0 ? "Nice work." : "Good practice.";
+  document.getElementById("challenge-result-summary").textContent =
+    `${challenge.correct} correct · ${challenge.answered} answered · ${challenge.skipped} skipped`;
+}
+
+document.getElementById("start-challenge").addEventListener("click", startChallenge);
+document.getElementById("play-again").addEventListener("click", startChallenge);
+
+function bytesToHex(bytes) {
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function hexToBytes(value) {
+  return new Uint8Array(value.match(/.{2}/g).map((part) => Number.parseInt(part, 16)));
+}
+
+async function hashPassword(password, salt) {
+  if (!window.crypto || !window.crypto.subtle) {
+    throw new Error("Password protection is unavailable in this browser. Open the site over HTTPS.");
+  }
+  const key = await window.crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"],
+  );
+  const result = await window.crypto.subtle.deriveBits({
+    name: "PBKDF2",
+    salt: hexToBytes(salt),
+    iterations: 210000,
+    hash: "SHA-256",
+  }, key, 256);
+  return bytesToHex(new Uint8Array(result));
+}
+
+async function updateTeacherAuthForms() {
+  const account = await getLocalRecord("settings", "teacher-account");
+  document.getElementById("login-form").hidden = !account;
+  document.getElementById("create-teacher-form").hidden = Boolean(account);
+}
+
+async function signInTeacher(username, password) {
+  const account = await getLocalRecord("settings", "teacher-account");
+  const normalizedUsername = username.trim().toLowerCase();
+  if (!account || account.username !== normalizedUsername
+    || await hashPassword(password, account.salt) !== account.passwordHash) {
+    throw new Error("The username or password is incorrect.");
+  }
+  return { uid: LOCAL_TEACHER_UID, email: account.username };
+}
+
+function setAuthDialog(open) {
+  const dialog = document.getElementById("auth-dialog");
+  if (open && client) dialog.showModal();
+  else if (open) setConnectionMessage("Browser storage is unavailable, so teacher sign-in cannot open.");
+  else dialog.close();
+}
+
+document.getElementById("login-open").addEventListener("click", () => setAuthDialog(true));
+document.getElementById("auth-close").addEventListener("click", () => setAuthDialog(false));
+document.getElementById("auth-dialog").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) setAuthDialog(false);
+});
+
+document.getElementById("login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!client) return;
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  showStatus("auth-message", "");
+  try {
+    const user = await client.auth.signInWithEmailAndPassword(data.get("username"), data.get("password"));
+    syncAuth(user);
+    form.reset();
+    setAuthDialog(false);
+  } catch (error) {
+    showStatus("auth-message", `Could not sign in: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("create-teacher-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!client) return;
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const username = data.get("username").trim().toLowerCase();
+  const password = data.get("password");
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  showStatus("setup-message", "");
+  try {
+    if (password !== data.get("confirm_password")) throw new Error("The passwords do not match.");
+    if (await getLocalRecord("settings", "teacher-account")) {
+      await updateTeacherAuthForms();
+      throw new Error("A teacher login already exists in this browser.");
+    }
+    const salt = bytesToHex(window.crypto.getRandomValues(new Uint8Array(16)));
+    const passwordHash = await hashPassword(password, salt);
+    await client.db.collection("settings").doc("teacher-account").set({ username, salt, passwordHash });
+    syncAuth({ uid: LOCAL_TEACHER_UID, email: username });
+    form.reset();
+    await updateTeacherAuthForms();
+    setAuthDialog(false);
+  } catch (error) {
+    showStatus("setup-message", `Could not create the teacher login: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("logout-button").addEventListener("click", async () => {
+  if (!client) return;
+  try {
+    await client.auth.signOut();
+    syncAuth(null);
+  } catch (error) {
+    setConnectionMessage(`Could not sign out: ${error.message}`);
+  }
+});
+
+function syncAuth(user) {
+  const wasTeacher = isTeacher;
+  currentUser = user || null;
+  isTeacher = Boolean(currentUser && currentUser.uid === LOCAL_TEACHER_UID);
+  if (wasTeacher && !isTeacher) closeQuestionEditor();
+  setTeacherControls();
+  renderResources();
+  renderQuestions();
+  if (!currentUser) {
+    setConnectionMessage("", false);
+    return;
+  }
+  if (!isTeacher) setConnectionMessage("This account is not the teacher account. Students can use the site without signing in.");
+  else setConnectionMessage("", false);
+}
+
+async function connectLocal() {
+  try {
+    codeContent = readCodeContent();
+  } catch (error) {
+    codeContent = { resources: [], questions: [] };
+    codeContentError = error;
+  }
+  try {
+    await openLocalDatabase();
+    client = {
+      auth: {
+        signInWithEmailAndPassword: signInTeacher,
+        signOut: async () => {},
+      },
+      db: createLocalDatabaseAdapter(),
+      storage: createLocalStorageAdapter(),
+      answerCheck: checkLocalAnswer,
+    };
+    await Promise.all([loadResources(), loadQuestions()]);
+    await updateTeacherAuthForms();
+    syncAuth(null);
+    if (codeContentError) {
+      setConnectionMessage(`Could not load content from index.html: ${codeContentError.message}`);
+    }
+  } catch (error) {
+    client = null;
+    setConnectionMessage(`Could not open this browser's saved class content: ${error.message}`);
+    setEmpty(document.getElementById("resource-list"), document.getElementById("resource-count"), "Materials unavailable", "Check that browser storage is enabled.");
+    setEmpty(document.getElementById("questions-list"), document.getElementById("question-count"), "Questions unavailable", "Check that browser storage is enabled.");
+  }
+}
+
+document.getElementById("resource-form").hidden = true;
+document.getElementById("question-form").hidden = true;
+document.getElementById("new-question-button").hidden = true;
+document.getElementById("user-panel").hidden = true;
+document.getElementById("challenge-session").hidden = true;
+document.getElementById("challenge-results").hidden = true;
+connectLocal();
+
+    </script>
+  </body>
+</html>
