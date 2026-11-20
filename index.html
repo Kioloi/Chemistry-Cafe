@@ -461,7 +461,7 @@ main { min-height: calc(100vh - 135px); }
               <span class="card-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
-          <p class="privacy-note"><span aria-hidden="true">◈</span> Teacher edits are saved in this browser only. Students using other devices will not see them.</p>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Teacher files and questions are shared with students through Supabase.</p>
         </section>
 
         <section class="page workspace-page" id="units-page" aria-labelledby="units-title" hidden>
@@ -572,21 +572,14 @@ main { min-height: calc(100vh - 135px); }
         <span class="brand-mark" aria-hidden="true"><span>C</span></span>
         <button class="dialog-close" id="auth-close" type="button" aria-label="Close teacher sign in">×</button>
       </div>
-      <div class="dialog-copy"><span class="eyebrow">TEACHER ACCESS</span><h2 id="auth-title">Teacher sign in<span class="heading-period">.</span></h2><p>Sign in to manage materials and questions saved in this browser.</p></div>
+      <div class="dialog-copy"><span class="eyebrow">TEACHER ACCESS</span><h2 id="auth-title">Teacher sign in<span class="heading-period">.</span></h2><p>Sign in with the teacher account created in Supabase.</p></div>
       <form class="auth-form" id="login-form">
-        <label for="login-username">Username</label><input id="login-username" name="username" type="text" autocomplete="username" required />
+        <label for="login-email">Teacher email</label><input id="login-email" name="email" type="email" autocomplete="username" required />
         <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required />
         <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
         <button class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
       </form>
-      <form class="auth-form" id="create-teacher-form" hidden>
-        <label for="setup-username">Teacher username</label><input id="setup-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="40" required />
-        <label for="setup-password">Create password</label><input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="10" required />
-        <label for="setup-password-confirm">Confirm password</label><input id="setup-password-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="10" required />
-        <p class="form-message" id="setup-message" role="status" aria-live="polite"></p>
-        <button class="button button-primary auth-submit" type="submit">Create teacher login</button>
-      </form>
-      <p class="auth-hint">This is a basic local lock, not secure account protection. Your data and login stay in this browser and are not shared to other devices.</p>
+      <p class="auth-hint">Only the teacher email added to the Supabase teacher list can edit shared class content.</p>
     </dialog>
 
     <!-- Add code-managed questions and file links here. See LOCAL_DATA.md for the format. -->
@@ -596,10 +589,11 @@ main { min-height: calc(100vh - 135px); }
         "questions": []
       }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-const LOCAL_DB_NAME = "chemistry-study-space";
-const LOCAL_DB_VERSION = 1;
-const LOCAL_TEACHER_UID = "local-teacher";
+const SUPABASE_URL = "https://aiiqujkrvmohrxjxftpg.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_L1oS6Q6Lh3WNqpwNAbmjgQ_mIhxBtfW";
+const STORAGE_BUCKET = "class-files";
 const IMAGE_LIMIT = 15 * 1024 * 1024;
 const RESOURCE_LIMIT = 50 * 1024 * 1024;
 const VIDEO_LIMIT = 100 * 1024 * 1024;
@@ -617,10 +611,8 @@ let resources = [];
 let questions = [];
 let editingQuestion = null;
 let challenge = null;
-let databasePromise = null;
 let codeContent = { resources: [], questions: [] };
 let codeContentError = null;
-const mediaUrls = new Map();
 
 function contentFileUrl(path, label) {
   if (typeof path !== "string" || !path.trim()) throw new Error(`${label} needs a file path or URL.`);
@@ -687,131 +679,87 @@ function readCodeContent() {
   return { resources: resourcesFromCode, questions: questionsFromCode };
 }
 
-function openLocalDatabase() {
-  if (!window.indexedDB) return Promise.reject(new Error("This browser does not support local storage for class content."));
-  if (databasePromise) return databasePromise;
-
-  const request = window.indexedDB.open(LOCAL_DB_NAME, LOCAL_DB_VERSION);
-  const opening = new Promise((resolve, reject) => {
-    request.onupgradeneeded = () => {
-      const database = request.result;
-      ["unit_resources", "questions", "question_solutions", "settings"].forEach((name) => {
-        if (!database.objectStoreNames.contains(name)) database.createObjectStore(name, { keyPath: "id" });
-      });
-      if (!database.objectStoreNames.contains("media")) database.createObjectStore("media", { keyPath: "path" });
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error("Could not open browser storage."));
-    request.onblocked = () => reject(new Error("Close other tabs of this site, then reload."));
-  });
-  databasePromise = opening;
-  opening.catch(() => {
-    if (databasePromise === opening) databasePromise = null;
-  });
-  return opening;
+function throwIfSupabaseError(result) {
+  if (result.error) throw result.error;
+  return result.data;
 }
 
-function transactionComplete(transaction) {
-  return new Promise((resolve, reject) => {
-    transaction.oncomplete = resolve;
-    transaction.onerror = () => reject(transaction.error || new Error("Browser storage request failed."));
-    transaction.onabort = () => reject(transaction.error || new Error("Browser storage request was cancelled."));
-  });
-}
-
-function requestResult(request) {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error("Browser storage request failed."));
-  });
-}
-
-async function getLocalRecord(storeName, id) {
-  const database = await openLocalDatabase();
-  const transaction = database.transaction(storeName, "readonly");
-  return requestResult(transaction.objectStore(storeName).get(id));
-}
-
-async function getLocalRecords(storeName) {
-  const database = await openLocalDatabase();
-  const transaction = database.transaction(storeName, "readonly");
-  return requestResult(transaction.objectStore(storeName).getAll());
-}
-
-async function putLocalRecord(storeName, record) {
-  const database = await openLocalDatabase();
-  const transaction = database.transaction(storeName, "readwrite");
-  const complete = transactionComplete(transaction);
-  transaction.objectStore(storeName).put(record);
-  await complete;
-}
-
-async function deleteLocalRecord(storeName, id) {
-  const database = await openLocalDatabase();
-  const transaction = database.transaction(storeName, "readwrite");
-  const complete = transactionComplete(transaction);
-  transaction.objectStore(storeName).delete(id);
-  await complete;
-}
-
-function createLocalDatabaseAdapter() {
-  function documentReference(collection, id) {
+function createSupabaseDatabaseAdapter(supabaseClient) {
+  function documentReference(table, id) {
     return {
-      collection,
+      collection: table,
       id,
       async get() {
-        const record = await getLocalRecord(collection, id);
+        if (table === "question_solutions") {
+          const solution = throwIfSupabaseError(await supabaseClient.rpc("get_teacher_question_solution", {
+            p_question_id: id,
+          }));
+          return { exists: Boolean(solution), data: () => solution };
+        }
+        const record = throwIfSupabaseError(await supabaseClient.from(table).select("*").eq("id", id).maybeSingle());
         return { exists: Boolean(record), data: () => record };
       },
-      set(record) {
-        return putLocalRecord(collection, { ...record, id });
+      async set(record) {
+        if (table !== "unit_resources") throw new Error(`Saving ${table} records is not supported here.`);
+        throwIfSupabaseError(await supabaseClient.from(table).upsert({
+          id,
+          title: record.title,
+          file_path: record.file_path,
+          file_name: record.file_name,
+          file_type: record.file_type,
+          created_by: currentUser.id,
+        }));
       },
-      delete() {
-        return deleteLocalRecord(collection, id);
+      async delete() {
+        throwIfSupabaseError(await supabaseClient.from(table).delete().eq("id", id));
       },
     };
   }
 
   return {
-    collection(name) {
+    collection(table) {
       return {
         orderBy(field, direction = "asc") {
           return {
             async get() {
-              const records = await getLocalRecords(name);
-              records.sort((left, right) => {
-                const comparison = String(left[field] || "").localeCompare(String(right[field] || ""));
-                return direction === "desc" ? -comparison : comparison;
-              });
+              const records = throwIfSupabaseError(await supabaseClient.from(table)
+                .select("*")
+                .order(field, { ascending: direction !== "desc" }));
               return { docs: records.map((record) => ({ id: record.id, data: () => record })) };
             },
           };
         },
         doc(id) {
-          return documentReference(name, id);
+          return documentReference(table, id);
         },
       };
     },
-    batch() {
-      const operations = [];
+    async saveQuestion(id, question, solution) {
+      throwIfSupabaseError(await supabaseClient.rpc("save_question", {
+        p_question_id: id,
+        p_question: question,
+        p_solution: solution,
+      }));
+    },
+  };
+}
+
+function createSupabaseStorageAdapter(supabaseClient) {
+  return {
+    ref(path) {
       return {
-        set(reference, record) {
-          operations.push({ type: "set", reference, record });
+        fullPath: path,
+        async put(file, metadata) {
+          throwIfSupabaseError(await supabaseClient.storage.from(STORAGE_BUCKET).upload(path, file, {
+            contentType: metadata && metadata.contentType ? metadata.contentType : file.type,
+            upsert: false,
+          }));
         },
-        delete(reference) {
-          operations.push({ type: "delete", reference });
+        getDownloadURL() {
+          return supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
         },
-        async commit() {
-          const database = await openLocalDatabase();
-          const storeNames = [...new Set(operations.map((operation) => operation.reference.collection))];
-          const transaction = database.transaction(storeNames, "readwrite");
-          const complete = transactionComplete(transaction);
-          operations.forEach((operation) => {
-            const store = transaction.objectStore(operation.reference.collection);
-            if (operation.type === "set") store.put({ ...operation.record, id: operation.reference.id });
-            else store.delete(operation.reference.id);
-          });
-          await complete;
+        async delete() {
+          throwIfSupabaseError(await supabaseClient.storage.from(STORAGE_BUCKET).remove([path]));
         },
       };
     },
@@ -819,54 +767,19 @@ function createLocalDatabaseAdapter() {
 }
 
 async function localMediaUrl(path) {
-  if (mediaUrls.has(path)) return mediaUrls.get(path);
-  const storedMedia = await getLocalRecord("media", path);
-  if (!storedMedia || !storedMedia.blob) throw new Error("This attachment is missing from this browser.");
-  const url = URL.createObjectURL(storedMedia.blob);
-  mediaUrls.set(path, url);
-  return url;
+  if (!path) return null;
+  return client.storage.ref(path).getDownloadURL();
 }
 
-function createLocalStorageAdapter() {
-  return {
-    ref(path) {
-      return {
-        fullPath: path,
-        async put(file) {
-          await putLocalRecord("media", { path, blob: file, name: file.name, type: file.type });
-        },
-        getDownloadURL() {
-          return localMediaUrl(path);
-        },
-        async delete() {
-          const objectUrl = mediaUrls.get(path);
-          if (objectUrl) URL.revokeObjectURL(objectUrl);
-          mediaUrls.delete(path);
-          await deleteLocalRecord("media", path);
-        },
-      };
-    },
-  };
-}
-
-async function checkLocalAnswer({ questionId, choice }) {
-  const snapshot = await client.db.collection("question_solutions").doc(questionId).get();
-  if (!snapshot.exists) throw new Error("This question or its answer explanation is unavailable.");
-  const solution = snapshot.data();
-  const selectedOption = String(choice || "").trim().toUpperCase();
-  if (!["A", "B", "C", "D"].includes(selectedOption)) throw new Error("Choose A, B, C, or D.");
-  return {
-    data: {
-      is_correct: solution.correct_option === selectedOption,
-      correct_option: solution.correct_option,
-      explanation: solution.explanation || "",
-      explanation_video_url: solution.explanation_video_url || null,
-      explanation_video_path: solution.explanation_video_path || null,
-      explanation_video_storage_url: solution.explanation_video_path
-        ? await localMediaUrl(solution.explanation_video_path)
-        : null,
-    },
-  };
+async function checkSupabaseAnswer({ questionId, choice }) {
+  const data = throwIfSupabaseError(await client.supabase.rpc("check_question_answer", {
+    p_question_id: questionId,
+    p_choice: choice,
+  }));
+  if (data.explanation_video_path) {
+    data.explanation_video_storage_url = await localMediaUrl(data.explanation_video_path);
+  }
+  return { data };
 }
 
 function setConnectionMessage(message, visible = true) {
@@ -906,9 +819,12 @@ document.querySelectorAll("[data-page]").forEach((button) => {
 });
 
 function newId() {
-  return window.crypto && typeof window.crypto.randomUUID === "function"
-    ? window.crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+  const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 function textElement(tag, className, text) {
@@ -1088,7 +1004,7 @@ document.getElementById("resource-form").addEventListener("submit", async (event
     return;
   }
   const id = newId();
-  const path = `${currentUser.uid}/units/${id}/${safeFileName(file.name)}`;
+  const path = `${currentUser.id}/units/${id}/${safeFileName(file.name)}`;
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   showStatus("resource-message", "");
@@ -1475,13 +1391,13 @@ async function uploadQuestion(questionId, imageFile, videoFile, videoUrl, oldSol
   let videoStorageUrl = oldSolution ? oldSolution.explanation_video_storage_url : null;
   try {
     if (imageFile) {
-      const media = await uploadMedia(`${currentUser.uid}/questions/${questionId}/${newId()}-${safeFileName(imageFile.name)}`, imageFile);
+      const media = await uploadMedia(`${currentUser.id}/questions/${questionId}/${newId()}-${safeFileName(imageFile.name)}`, imageFile);
       imagePath = media.path;
       imageUrl = media.url;
       uploaded.push(media.path);
     }
     if (videoFile) {
-      const media = await uploadMedia(`${currentUser.uid}/explanations/${questionId}/${newId()}-${safeFileName(videoFile.name)}`, videoFile);
+      const media = await uploadMedia(`${currentUser.id}/explanations/${questionId}/${newId()}-${safeFileName(videoFile.name)}`, videoFile);
       videoPath = media.path;
       videoStorageUrl = media.url;
       uploaded.push(media.path);
@@ -1564,10 +1480,7 @@ document.getElementById("question-form").addEventListener("submit", async (event
       explanation_video_storage_url: media.videoStorageUrl,
       updated_at: new Date().toISOString(),
     };
-    const batch = client.db.batch();
-    batch.set(client.db.collection("questions").doc(questionId), questionRecord);
-    batch.set(client.db.collection("question_solutions").doc(questionId), solutionRecord);
-    await batch.commit();
+    await client.db.saveQuestion(questionId, questionRecord, solutionRecord);
     saved = true;
     closeQuestionEditor();
     const replacedPaths = [
@@ -1605,10 +1518,7 @@ async function deleteQuestion(question, button) {
     const solutionReference = client.db.collection("question_solutions").doc(question.id);
     const solutionSnapshot = await solutionReference.get();
     const solution = solutionSnapshot.exists ? solutionSnapshot.data() : null;
-    const batch = client.db.batch();
-    batch.delete(client.db.collection("questions").doc(question.id));
-    if (solutionSnapshot.exists) batch.delete(solutionReference);
-    await batch.commit();
+    await client.db.collection("questions").doc(question.id).delete();
     questions = questions.filter((item) => item.id !== question.id);
     renderQuestions();
     try {
@@ -1688,54 +1598,10 @@ function finishChallenge() {
 document.getElementById("start-challenge").addEventListener("click", startChallenge);
 document.getElementById("play-again").addEventListener("click", startChallenge);
 
-function bytesToHex(bytes) {
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-function hexToBytes(value) {
-  return new Uint8Array(value.match(/.{2}/g).map((part) => Number.parseInt(part, 16)));
-}
-
-async function hashPassword(password, salt) {
-  if (!window.crypto || !window.crypto.subtle) {
-    throw new Error("Password protection is unavailable in this browser. Open the site over HTTPS.");
-  }
-  const key = await window.crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
-  );
-  const result = await window.crypto.subtle.deriveBits({
-    name: "PBKDF2",
-    salt: hexToBytes(salt),
-    iterations: 210000,
-    hash: "SHA-256",
-  }, key, 256);
-  return bytesToHex(new Uint8Array(result));
-}
-
-async function updateTeacherAuthForms() {
-  const account = await getLocalRecord("settings", "teacher-account");
-  document.getElementById("login-form").hidden = !account;
-  document.getElementById("create-teacher-form").hidden = Boolean(account);
-}
-
-async function signInTeacher(username, password) {
-  const account = await getLocalRecord("settings", "teacher-account");
-  const normalizedUsername = username.trim().toLowerCase();
-  if (!account || account.username !== normalizedUsername
-    || await hashPassword(password, account.salt) !== account.passwordHash) {
-    throw new Error("The username or password is incorrect.");
-  }
-  return { uid: LOCAL_TEACHER_UID, email: account.username };
-}
-
 function setAuthDialog(open) {
   const dialog = document.getElementById("auth-dialog");
   if (open && client) dialog.showModal();
-  else if (open) setConnectionMessage("Browser storage is unavailable, so teacher sign-in cannot open.");
+  else if (open) setConnectionMessage("Supabase is unavailable, so teacher sign-in cannot open.");
   else dialog.close();
 }
 
@@ -1754,42 +1620,21 @@ document.getElementById("login-form").addEventListener("submit", async (event) =
   button.disabled = true;
   showStatus("auth-message", "");
   try {
-    const user = await client.auth.signInWithEmailAndPassword(data.get("username"), data.get("password"));
-    syncAuth(user);
-    form.reset();
-    setAuthDialog(false);
-  } catch (error) {
-    showStatus("auth-message", `Could not sign in: ${error.message}`, true);
-  } finally {
-    button.disabled = false;
-  }
-});
-
-document.getElementById("create-teacher-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!client) return;
-  const form = event.currentTarget;
-  const data = new FormData(form);
-  const username = data.get("username").trim().toLowerCase();
-  const password = data.get("password");
-  const button = form.querySelector('button[type="submit"]');
-  button.disabled = true;
-  showStatus("setup-message", "");
-  try {
-    if (password !== data.get("confirm_password")) throw new Error("The passwords do not match.");
-    if (await getLocalRecord("settings", "teacher-account")) {
-      await updateTeacherAuthForms();
-      throw new Error("A teacher login already exists in this browser.");
+    const user = await client.auth.signInWithEmailAndPassword(data.get("email"), data.get("password"));
+    if (!await syncAuth(user)) {
+      await client.auth.signOut();
+      throw new Error("This email is not authorized as the teacher account.");
     }
-    const salt = bytesToHex(window.crypto.getRandomValues(new Uint8Array(16)));
-    const passwordHash = await hashPassword(password, salt);
-    await client.db.collection("settings").doc("teacher-account").set({ username, salt, passwordHash });
-    syncAuth({ uid: LOCAL_TEACHER_UID, email: username });
     form.reset();
-    await updateTeacherAuthForms();
     setAuthDialog(false);
   } catch (error) {
-    showStatus("setup-message", `Could not create the teacher login: ${error.message}`, true);
+    try {
+      await client.auth.signOut();
+      await syncAuth(null);
+    } catch (signOutError) {
+      setConnectionMessage(`Could not clear the sign-in session: ${signOutError.message}`);
+    }
+    showStatus("auth-message", `Could not sign in: ${error.message}`, true);
   } finally {
     button.disabled = false;
   }
@@ -1799,29 +1644,33 @@ document.getElementById("logout-button").addEventListener("click", async () => {
   if (!client) return;
   try {
     await client.auth.signOut();
-    syncAuth(null);
+    await syncAuth(null);
   } catch (error) {
     setConnectionMessage(`Could not sign out: ${error.message}`);
   }
 });
 
-function syncAuth(user) {
+async function syncAuth(user) {
   const wasTeacher = isTeacher;
   currentUser = user || null;
-  isTeacher = Boolean(currentUser && currentUser.uid === LOCAL_TEACHER_UID);
+  isTeacher = false;
+  if (currentUser) {
+    isTeacher = Boolean(throwIfSupabaseError(await client.supabase.rpc("is_teacher")));
+  }
   if (wasTeacher && !isTeacher) closeQuestionEditor();
   setTeacherControls();
   renderResources();
   renderQuestions();
   if (!currentUser) {
     setConnectionMessage("", false);
-    return;
+    return false;
   }
-  if (!isTeacher) setConnectionMessage("This account is not the teacher account. Students can use the site without signing in.");
+  if (!isTeacher) setConnectionMessage("This account is not authorized as a teacher. Students can use the site without signing in.");
   else setConnectionMessage("", false);
+  return isTeacher;
 }
 
-async function connectLocal() {
+async function connectSupabase() {
   try {
     codeContent = readCodeContent();
   } catch (error) {
@@ -1829,27 +1678,48 @@ async function connectLocal() {
     codeContentError = error;
   }
   try {
-    await openLocalDatabase();
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      throw new Error("The Supabase client library did not load. Check your internet connection and reload.");
+    }
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+    });
     client = {
+      supabase: supabaseClient,
       auth: {
-        signInWithEmailAndPassword: signInTeacher,
-        signOut: async () => {},
+        async signInWithEmailAndPassword(email, password) {
+          const result = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (result.error) throw result.error;
+          return result.data.user;
+        },
+        async signOut() {
+          const result = await supabaseClient.auth.signOut();
+          if (result.error) throw result.error;
+        },
       },
-      db: createLocalDatabaseAdapter(),
-      storage: createLocalStorageAdapter(),
-      answerCheck: checkLocalAnswer,
+      db: createSupabaseDatabaseAdapter(supabaseClient),
+      storage: createSupabaseStorageAdapter(supabaseClient),
+      answerCheck: checkSupabaseAnswer,
     };
+    const sessionResult = await supabaseClient.auth.getSession();
+    if (sessionResult.error) throw sessionResult.error;
+    await syncAuth(sessionResult.data.session ? sessionResult.data.session.user : null);
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      window.setTimeout(() => {
+        syncAuth(session ? session.user : null).catch((error) => {
+          setConnectionMessage(`Could not verify teacher access: ${error.message}`);
+        });
+      }, 0);
+    });
     await Promise.all([loadResources(), loadQuestions()]);
-    await updateTeacherAuthForms();
-    syncAuth(null);
     if (codeContentError) {
       setConnectionMessage(`Could not load content from index.html: ${codeContentError.message}`);
     }
   } catch (error) {
     client = null;
-    setConnectionMessage(`Could not open this browser's saved class content: ${error.message}`);
-    setEmpty(document.getElementById("resource-list"), document.getElementById("resource-count"), "Materials unavailable", "Check that browser storage is enabled.");
-    setEmpty(document.getElementById("questions-list"), document.getElementById("question-count"), "Questions unavailable", "Check that browser storage is enabled.");
+    setConnectionMessage(`Could not connect to Supabase: ${error.message}`);
+    setEmpty(document.getElementById("resource-list"), document.getElementById("resource-count"), "Materials unavailable", "Check your Supabase setup and internet connection.");
+    setEmpty(document.getElementById("questions-list"), document.getElementById("question-count"), "Questions unavailable", "Check your Supabase setup and internet connection.");
   }
 }
 
@@ -1859,7 +1729,7 @@ document.getElementById("new-question-button").hidden = true;
 document.getElementById("user-panel").hidden = true;
 document.getElementById("challenge-session").hidden = true;
 document.getElementById("challenge-results").hidden = true;
-connectLocal();
+connectSupabase();
 
     </script>
   </body>
