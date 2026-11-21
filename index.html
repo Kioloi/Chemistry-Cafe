@@ -716,6 +716,13 @@ async function loadResources() {
   }
 }
 
+function officeViewUrl(fileName, fileUrl) {
+  if (/\.(ppt|pptx)$/i.test(fileName || "")) {
+    return "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(fileUrl);
+  }
+  return fileUrl;
+}
+
 function createResourceCard(resource) {
   const card = document.createElement("article");
   card.className = "resource-card";
@@ -729,7 +736,7 @@ function createResourceCard(resource) {
   actions.className = "resource-actions";
   const link = document.createElement("a");
   link.className = "button button-secondary button-small";
-  link.href = resource.file_url;
+  link.href = officeViewUrl(resource.file_name, resource.file_url);
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "Open";
