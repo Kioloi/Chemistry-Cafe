@@ -130,8 +130,6 @@ button:disabled { cursor: wait; opacity: .65; }
 .study-card strong { font-size: 19px; font-weight: 600; }
 .study-card span { color: var(--muted); font-size: 14px; }
 .workspace-page { width: min(1040px, calc(100% - 48px)); margin: 0 auto; padding-top: 24px; }
-.back-link { padding: 4px 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
-.back-link:hover { color: var(--accent-dark); text-decoration: underline; }
 .workspace-heading { margin: 24px 0 30px; }
 .workspace-heading h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.2; }
 .question-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -329,7 +327,6 @@ button:disabled { cursor: wait; opacity: .65; }
         </section>
 
         <section class="page workspace-page" id="units-page" aria-labelledby="units-title" hidden>
-          <button class="back-link" type="button" data-page="home">← Back to home</button>
           <div class="workspace-heading">
             <h1 id="units-title">Unit review</h1>
           </div>
@@ -352,7 +349,6 @@ button:disabled { cursor: wait; opacity: .65; }
         </section>
 
         <section class="page workspace-page" id="questions-page" aria-labelledby="questions-title" hidden>
-          <button class="back-link" type="button" data-page="home">← Back to home</button>
           <div class="workspace-heading question-heading">
             <h1 id="questions-title">Regents questions</h1>
             <button class="button button-primary" id="new-question-button" type="button" hidden>Add question</button>
