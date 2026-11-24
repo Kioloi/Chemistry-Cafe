@@ -266,6 +266,7 @@ button:disabled { cursor: wait; opacity: .65; }
 #signup-fields { display: contents; }
 #signup-fields[hidden] { display: none; }
 .auth-submit { min-width: 110px; }
+#forgot-password { justify-self: start; padding: 0; margin: -2px 0 2px; font-size: 12px; }
 @media (max-width: 820px) {
   .home-layout { width: min(680px, calc(100% - 40px)); padding-top: 56px; }
   .workspace-page { width: min(100% - 34px, 700px); }
@@ -469,6 +470,7 @@ button:disabled { cursor: wait; opacity: .65; }
           <input id="signup-real-name" name="real_name" type="text" maxlength="120" autocomplete="name" />
         </div>
         <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="6" />
+        <button class="text-button" id="forgot-password" type="button">Forgot password?</button>
         <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
         <div class="form-actions">
           <button class="button button-outline" id="auth-mode-toggle" type="button">Create account</button>
@@ -759,6 +761,7 @@ function setAuthMode(mode) {
   const signup = authMode === "signup";
   document.getElementById("auth-title").textContent = signup ? "Create account" : "Sign in";
   document.getElementById("signup-fields").hidden = !signup;
+  const forgot = document.getElementById("forgot-password"); if (forgot) forgot.hidden = signup;
   document.getElementById("auth-submit").textContent = signup ? "Create account" : "Sign in";
   document.getElementById("auth-mode-toggle").textContent = signup ? "Have an account? Sign in" : "Create account";
   document.getElementById("login-password").autocomplete = signup ? "new-password" : "current-password";
@@ -1556,6 +1559,31 @@ document.getElementById("auth-mode-toggle").addEventListener("click", () => {
   setAuthMode(authMode === "signin" ? "signup" : "signin");
 });
 
+document.getElementById("forgot-password").addEventListener("click", async () => {
+  if (!client) {
+    showStatus("auth-message", "Supabase is unavailable. Check your setup and internet connection.", true);
+    return;
+  }
+  const email = String(document.getElementById("login-email").value || "").trim();
+  if (!email) {
+    showStatus("auth-message", "Enter your email address first.", true);
+    document.getElementById("login-email").focus();
+    return;
+  }
+  const button = document.getElementById("forgot-password");
+  button.disabled = true;
+  showStatus("auth-message", "");
+  try {
+    await client.auth.resetPassword(email);
+    showStatus("auth-message", "If an account exists for this email, a password reset email has been sent. Check your inbox and spam folder.");
+  } catch (error) {
+    const message = error && error.message ? String(error.message) : "Unknown error";
+    showStatus("auth-message", `Could not send reset email: ${message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 document.getElementById("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!client) return;
@@ -1573,7 +1601,12 @@ document.getElementById("login-form").addEventListener("submit", async (event) =
   try {
     if (authMode === "signup") {
       const result = await client.auth.signUpWithEmailAndPassword(email, password, profile);
-      if (result.session && result.user) {
+      const existingEmail = Boolean(result && result.user && Array.isArray(result.user.identities) && result.user.identities.length === 0);
+      if (existingEmail) {
+        showStatus("auth-message", "This email is already registered. Sign in instead, or use Forgot password.", true);
+        setAuthMode("signin");
+        document.getElementById("login-email").value = email;
+      } else if (result.session && result.user) {
         await syncAuth(result.user, profile);
         form.reset();
         setAuthDialog(false);
@@ -1588,7 +1621,14 @@ document.getElementById("login-form").addEventListener("submit", async (event) =
       setAuthDialog(false);
     }
   } catch (error) {
-    showStatus("auth-message", `${authMode === "signup" ? "Could not create account" : "Could not sign in"}: ${error.message}`, true);
+    const message = error && error.message ? String(error.message) : "Unknown error";
+    if (authMode === "signup" && /already|registered|exists/i.test(message)) {
+      showStatus("auth-message", "This email is already registered. Sign in instead, or use Forgot password.", true);
+      setAuthMode("signin");
+      document.getElementById("login-email").value = email;
+    } else {
+      showStatus("auth-message", `${authMode === "signup" ? "Could not create account" : "Could not sign in"}: ${message}`, true);
+    }
   } finally {
     button.disabled = false;
   }
@@ -1676,6 +1716,13 @@ async function connectSupabase() {
             password,
             options: { data: { display_name: profile.display_name || "", real_name: profile.real_name || "" } },
           });
+          if (result.error) throw result.error;
+          return result.data;
+        },
+        async resetPassword(email) {
+          const redirectTo = (window.location && /^https?:/i.test(window.location.origin)) ? window.location.href : undefined;
+          const options = redirectTo ? { redirectTo } : undefined;
+          const result = await supabaseClient.auth.resetPasswordForEmail(email, options);
           if (result.error) throw result.error;
           return result.data;
         },
