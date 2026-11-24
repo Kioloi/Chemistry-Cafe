@@ -374,7 +374,7 @@ button:disabled { cursor: wait; opacity: .65; }
         </section>
 
         <section class="page workspace-page" id="units-page" aria-labelledby="units-title" hidden>
-          <button class="back-link" type="button" data-page="home">�?Back to home</button>
+          <button class="back-link" type="button" data-page="home">← Back to home</button>
           <div class="workspace-heading">
             <h1 id="units-title">Unit review</h1>
           </div>
@@ -385,8 +385,8 @@ button:disabled { cursor: wait; opacity: .65; }
               <input id="resource-title" name="title" type="text" placeholder="e.g. Atomic structure slides" maxlength="120" />
               <label for="resource-file">PowerPoint or PDF</label>
               <input class="visually-hidden" id="resource-file" name="file" type="file" accept=".ppt,.pptx,.pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf" required />
-              <label class="file-picker" for="resource-file"><span class="upload-icon">�?/span><span><strong>Choose a file</strong><small>PPT, PPTX, or PDF · up to 50 MB</small></span><span class="file-name" id="resource-file-name">No file selected</span></label>
-              <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file <span aria-hidden="true">�?/span></button></div>
+              <label class="file-picker" for="resource-file"><span class="upload-icon">↑</span><span><strong>Choose a file</strong><small>PPT, PPTX, or PDF · up to 50 MB</small></span><span class="file-name" id="resource-file-name">No file selected</span></label>
+              <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file <span aria-hidden="true">→</span></button></div>
             </form>
             <section class="saved-section resource-list-section" aria-labelledby="resource-list-title">
               <div class="saved-heading"><h2 id="resource-list-title">Files</h2><span class="count-badge" id="resource-count">0</span></div>
@@ -397,7 +397,7 @@ button:disabled { cursor: wait; opacity: .65; }
         </section>
 
         <section class="page workspace-page" id="questions-page" aria-labelledby="questions-title" hidden>
-          <button class="back-link" type="button" data-page="home">�?Back to home</button>
+          <button class="back-link" type="button" data-page="home">← Back to home</button>
           <div class="workspace-heading question-heading">
             <h1 id="questions-title">Regents questions</h1>
             <button class="button button-primary" id="new-question-button" type="button" hidden>Add question</button>
@@ -412,7 +412,7 @@ button:disabled { cursor: wait; opacity: .65; }
                 <textarea id="question-prompt" name="prompt" rows="4" placeholder="Type the Regents-style question..." maxlength="5000" required></textarea>
                 <label for="question-image">Question image <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="question-image" name="image" type="file" accept="image/*" />
-                <label class="file-picker" for="question-image"><span class="upload-icon">�?/span><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
+                <label class="file-picker" for="question-image"><span class="upload-icon">↑</span><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
                 <p class="form-hint" id="question-image-hint"></p>
               </div>
               <div class="answer-fields">
@@ -429,11 +429,11 @@ button:disabled { cursor: wait; opacity: .65; }
                 <input id="explanation-url" name="explanation_url" type="url" placeholder="https://..." />
                 <label for="explanation-video">Or upload a short video <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="explanation-video" name="video" type="file" accept="video/mp4,video/webm" />
-                <label class="file-picker" for="explanation-video"><span class="upload-icon">�?/span><span><strong>Add an explanation video</strong><small>MP4 or WebM · up to 100 MB</small></span><span class="file-name" id="explanation-video-name">No file selected</span></label>
+                <label class="file-picker" for="explanation-video"><span class="upload-icon">▶</span><span><strong>Add an explanation video</strong><small>MP4 or WebM · up to 100 MB</small></span><span class="file-name" id="explanation-video-name">No file selected</span></label>
                 <p class="form-hint" id="explanation-video-hint"></p>
               </div>
             </div>
-            <div class="form-footer"><span class="form-message" id="question-message" role="status" aria-live="polite"></span><div class="form-actions"><button class="button button-outline" id="cancel-question" type="button">Cancel</button><button class="button button-primary" type="submit"><span id="question-submit-label">Save question</span> <span aria-hidden="true">�?/span></button></div></div>
+            <div class="form-footer"><span class="form-message" id="question-message" role="status" aria-live="polite"></span><div class="form-actions"><button class="button button-outline" id="cancel-question" type="button">Cancel</button><button class="button button-primary" type="submit"><span id="question-submit-label">Save question</span> <span aria-hidden="true">→</span></button></div></div>
           </form>
           <p class="form-message page-status" id="questions-status" role="status" aria-live="polite"></p>
           <section aria-labelledby="question-list-title">
@@ -1287,7 +1287,7 @@ function renderAnswerFeedback(question, selectedOption, result, container) {
     link.href = result.explanation_video_url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Watch the video explanation �?;
+    link.textContent = "Watch the video explanation";
     container.append(link);
   }
   if (selectedOption === result.correct_option && !correct) {
