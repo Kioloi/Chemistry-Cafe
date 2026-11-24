@@ -254,10 +254,14 @@ button:disabled { cursor: wait; opacity: .65; }
 .dialog-top h2 { margin: 0; color: var(--ink); font-size: 20px; font-weight: 600; }
 .dialog-close { width: 30px; height: 30px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; }
 .dialog-close:hover { background: var(--accent-soft); color: var(--ink); }
-.auth-form > label { margin: 12px 0 6px; }
-.auth-form input { height: 40px; }
-.auth-form .form-message { margin-top: 10px; }
-.auth-submit { width: 100%; margin-top: 15px; }
+.auth-form { display: grid; gap: 10px; }
+.auth-form label { margin-top: 2px; }
+.auth-form input { margin-top: 0; height: 40px; }
+.auth-form .form-message { margin: 0; }
+.auth-form .form-actions { justify-content: space-between; margin-top: 4px; }
+#signup-fields { display: contents; }
+#signup-fields[hidden] { display: none; }
+.auth-submit { min-width: 110px; }
 @media (max-width: 820px) {
   .home-layout { width: min(680px, calc(100% - 40px)); padding-top: 56px; }
   .workspace-page { width: min(100% - 34px, 700px); }
@@ -304,9 +308,9 @@ button:disabled { cursor: wait; opacity: .65; }
           <span>Chemistry Hub</span>
         </div>
         <div class="account-controls">
-          <button class="button button-outline teacher-login" id="login-open" type="button">Teacher Login</button>
+          <button class="button button-outline teacher-login" id="login-open" type="button">Sign in</button>
           <div class="user-panel" id="user-panel" hidden>
-            <span class="user-identity"><strong id="user-email"></strong><small>TEACHER ACCESS</small></span>
+            <span class="user-identity"><strong id="user-email"></strong><small id="user-role"></small></span>
             <button class="button button-outline button-small" id="logout-button" type="button">Log out</button>
           </div>
         </div>
@@ -402,17 +406,25 @@ button:disabled { cursor: wait; opacity: .65; }
 
       </main>
     </div>
-
     <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
       <div class="dialog-top">
-        <h2 id="auth-title">Teacher login</h2>
-        <button class="dialog-close" id="auth-close" type="button" aria-label="Close teacher sign in">×</button>
+        <h2 id="auth-title">Sign in</h2>
+        <button class="dialog-close" id="auth-close" type="button" aria-label="Close">×</button>
       </div>
       <form class="auth-form" id="login-form">
         <label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="username" required />
-        <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        <div id="signup-fields" hidden>
+          <label for="signup-display-name">Display name <span class="optional">(shown on leaderboard)</span></label>
+          <input id="signup-display-name" name="display_name" type="text" maxlength="80" autocomplete="nickname" />
+          <label for="signup-real-name">Real name <span class="optional">(teacher only)</span></label>
+          <input id="signup-real-name" name="real_name" type="text" maxlength="120" autocomplete="name" />
+        </div>
+        <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="6" />
         <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
-        <button class="button button-primary auth-submit" type="submit">Sign in</button>
+        <div class="form-actions">
+          <button class="button button-outline" id="auth-mode-toggle" type="button">Create account</button>
+          <button class="button button-primary auth-submit" id="auth-submit" type="submit">Sign in</button>
+        </div>
       </form>
     </dialog>
 
@@ -438,7 +450,9 @@ const pages = {
 };
 let client = null;
 let currentUser = null;
+let currentProfile = null;
 let isTeacher = false;
+let authMode = "signin";
 let questionLoadRevision = 0;
 let resources = [];
 let questions = [];
@@ -681,10 +695,23 @@ function setTeacherControls() {
   document.getElementById("new-question-button").hidden = !isTeacher;
   if (!isTeacher) document.getElementById("question-form").hidden = true;
   document.getElementById("units-page").classList.toggle("teacher-view", isTeacher);
-  document.querySelector("#user-panel small").textContent = isTeacher ? "TEACHER ACCESS" : "NO TEACHER ACCESS";
-  if (currentUser) {
-    document.getElementById("user-email").textContent = currentUser.email || "Teacher account";
-  }
+  const roleLabel = currentUser ? (isTeacher ? "TEACHER" : "STUDENT") : "";
+  const name = (currentProfile && (currentProfile.display_name || currentProfile.real_name))
+    || (currentUser && currentUser.email)
+    || "Account";
+  document.getElementById("user-role").textContent = roleLabel;
+  if (currentUser) document.getElementById("user-email").textContent = name;
+}
+
+function setAuthMode(mode) {
+  authMode = mode === "signup" ? "signup" : "signin";
+  const signup = authMode === "signup";
+  document.getElementById("auth-title").textContent = signup ? "Create account" : "Sign in";
+  document.getElementById("signup-fields").hidden = !signup;
+  document.getElementById("auth-submit").textContent = signup ? "Create account" : "Sign in";
+  document.getElementById("auth-mode-toggle").textContent = signup ? "Have an account? Sign in" : "Create account";
+  document.getElementById("login-password").autocomplete = signup ? "new-password" : "current-password";
+  showStatus("auth-message", "");
 }
 
 function setEmpty(list, count, title, detail) {
@@ -1333,9 +1360,15 @@ async function deleteQuestion(question, button) {
 
 function setAuthDialog(open) {
   const dialog = document.getElementById("auth-dialog");
-  if (open && client) dialog.showModal();
-  else if (open) setConnectionMessage("Supabase is unavailable, so teacher sign-in cannot open.");
-  else dialog.close();
+  if (open && client) {
+    setAuthMode("signin");
+    document.getElementById("login-form").reset();
+    dialog.showModal();
+  } else if (open) {
+    setConnectionMessage("Supabase is unavailable, so sign-in cannot open.");
+  } else {
+    dialog.close();
+  }
 }
 
 document.getElementById("login-open").addEventListener("click", () => setAuthDialog(true));
@@ -1343,31 +1376,43 @@ document.getElementById("auth-close").addEventListener("click", () => setAuthDia
 document.getElementById("auth-dialog").addEventListener("click", (event) => {
   if (event.target === event.currentTarget) setAuthDialog(false);
 });
+document.getElementById("auth-mode-toggle").addEventListener("click", () => {
+  setAuthMode(authMode === "signin" ? "signup" : "signin");
+});
 
 document.getElementById("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!client) return;
   const form = event.currentTarget;
   const data = new FormData(form);
-  const button = form.querySelector('button[type="submit"]');
+  const button = document.getElementById("auth-submit");
   button.disabled = true;
   showStatus("auth-message", "");
+  const email = String(data.get("email") || "").trim();
+  const password = String(data.get("password") || "");
+  const profile = {
+    display_name: String(data.get("display_name") || "").trim(),
+    real_name: String(data.get("real_name") || "").trim(),
+  };
   try {
-    const user = await client.auth.signInWithEmailAndPassword(data.get("email"), data.get("password"));
-    if (!await syncAuth(user)) {
-      await client.auth.signOut();
-      throw new Error("This email is not authorized as the teacher account.");
+    if (authMode === "signup") {
+      const result = await client.auth.signUpWithEmailAndPassword(email, password, profile);
+      if (result.session && result.user) {
+        await syncAuth(result.user, profile);
+        form.reset();
+        setAuthDialog(false);
+      } else {
+        showStatus("auth-message", "Account created. Check your email to confirm, then sign in.");
+        setAuthMode("signin");
+      }
+    } else {
+      const user = await client.auth.signInWithEmailAndPassword(email, password);
+      await syncAuth(user);
+      form.reset();
+      setAuthDialog(false);
     }
-    form.reset();
-    setAuthDialog(false);
   } catch (error) {
-    try {
-      await client.auth.signOut();
-      await syncAuth(null);
-    } catch (signOutError) {
-      setConnectionMessage(`Could not clear the sign-in session: ${signOutError.message}`);
-    }
-    showStatus("auth-message", `Could not sign in: ${error.message}`, true);
+    showStatus("auth-message", `${authMode === "signup" ? "Could not create account" : "Could not sign in"}: ${error.message}`, true);
   } finally {
     button.disabled = false;
   }
@@ -1383,24 +1428,47 @@ document.getElementById("logout-button").addEventListener("click", async () => {
   }
 });
 
-async function syncAuth(user) {
+async function syncAuth(user, profileInfo) {
   const wasTeacher = isTeacher;
   currentUser = user || null;
+  currentProfile = null;
   isTeacher = false;
-  if (currentUser) {
-    isTeacher = Boolean(throwIfSupabaseError(await client.supabase.rpc("is_teacher")));
-  }
-  if (wasTeacher && !isTeacher) closeQuestionEditor();
-  setTeacherControls();
-  renderResources();
-  renderQuestions();
-  if (!currentUser) {
+  try {
+    if (currentUser) {
+      isTeacher = Boolean(throwIfSupabaseError(await client.supabase.rpc("is_teacher")));
+      if (!isTeacher) {
+        const meta = currentUser.user_metadata || {};
+        const info = profileInfo || {};
+        const profile = {
+          display_name: info.display_name || meta.display_name || "",
+          real_name: info.real_name || meta.real_name || "",
+        };
+        throwIfSupabaseError(await client.supabase.rpc("ensure_profile", {
+          p_display_name: profile.display_name,
+          p_real_name: profile.real_name,
+        }));
+        const profileResult = await client.supabase
+          .from("profiles")
+          .select("id, email, display_name, real_name")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+        currentProfile = throwIfSupabaseError(profileResult);
+      }
+    }
+    if (wasTeacher && !isTeacher) closeQuestionEditor();
+    setTeacherControls();
+    renderResources();
+    renderQuestions();
     setConnectionMessage("", false);
-    return false;
+    return true;
+  } catch (error) {
+    if (wasTeacher && !isTeacher) closeQuestionEditor();
+    setTeacherControls();
+    renderResources();
+    renderQuestions();
+    setConnectionMessage(`Could not load your account: ${error.message}`);
+    return Boolean(currentUser);
   }
-  if (!isTeacher) setConnectionMessage("This account is not authorized as a teacher. Students can use the site without signing in.");
-  else setConnectionMessage("", false);
-  return isTeacher;
 }
 
 async function connectSupabase() {
@@ -1425,6 +1493,15 @@ async function connectSupabase() {
           if (result.error) throw result.error;
           return result.data.user;
         },
+        async signUpWithEmailAndPassword(email, password, profile) {
+          const result = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: { data: { display_name: profile.display_name || "", real_name: profile.real_name || "" } },
+          });
+          if (result.error) throw result.error;
+          return result.data;
+        },
         async signOut() {
           const result = await supabaseClient.auth.signOut();
           if (result.error) throw result.error;
@@ -1440,7 +1517,7 @@ async function connectSupabase() {
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       window.setTimeout(() => {
         syncAuth(session ? session.user : null).catch((error) => {
-          setConnectionMessage(`Could not verify teacher access: ${error.message}`);
+          setConnectionMessage(`Could not verify account access: ${error.message}`);
         });
       }, 0);
     });
