@@ -115,7 +115,7 @@ button:disabled { cursor: wait; opacity: .65; }
   padding: 76px 0 48px;
 }
 .home-title { margin: 0 0 20px; color: var(--ink); font-size: 30px; font-weight: 600; }
-.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .study-card {
   min-height: 122px;
   display: grid;
@@ -245,6 +245,10 @@ button:disabled { cursor: wait; opacity: .65; }
 .explanation-video { display: block; width: min(100%, 560px); max-height: 330px; margin-top: 12px; border-radius: 5px; background: #222; }
 .video-link { display: inline-block; margin-top: 11px; color: var(--accent-dark); font-size: 12px; }
 .video-link:hover { text-decoration: underline; }
+.ai-explain { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ai-explain-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ai-explain-output { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
+.ai-explain-output.is-error { color: #9b2f38; }
 .skipped-message { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding: 10px 12px; border-radius: 5px; background: #f2f0f8; color: #514878; font-size: 11px; }
 .skipped-message .text-button { margin: 0; }
 .is-skipped { opacity: .8; }
@@ -293,6 +297,36 @@ button:disabled { cursor: wait; opacity: .65; }
   .file-name { max-width: 90px; }
 }
 
+/* Leaderboard & animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+@keyframes barGrow { from { width: 0; } }
+.page.active { animation: fadeUp .28s ease; }
+.home-title { animation: fadeUp .32s ease; }
+.study-card { animation: popIn .32s ease both; }
+.study-card:nth-child(1) { animation-delay: .04s; }
+.study-card:nth-child(2) { animation-delay: .1s; }
+.study-card:nth-child(3) { animation-delay: .16s; }
+.leaderboard-card { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 18px; }
+.leaderboard-note { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.leaderboard-list { display: grid; gap: 10px; }
+.leaderboard-row { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; animation: fadeUp .35s ease both; animation-delay: calc(var(--i, 0) * 45ms); }
+.leaderboard-row.is-top { border-color: #d9e4fb; background: var(--accent-soft); }
+.rank-badge { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; background: #f1f4fa; color: var(--ink); font-size: 13px; font-weight: 600; }
+.leaderboard-row.is-top .rank-badge { background: var(--accent); color: #fff; }
+.leader-name { color: var(--ink); font-size: 14px; font-weight: 600; }
+.leader-meta { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.leader-real { margin-top: 2px; color: var(--quiet); font-size: 11px; }
+.leader-score { text-align: right; min-width: 110px; }
+.leader-points { color: var(--accent-dark); font-size: 18px; font-weight: 600; line-height: 1; }
+.leader-points-label { margin-top: 2px; color: var(--muted); font-size: 11px; }
+.score-bar { height: 6px; margin-top: 8px; border-radius: 999px; background: #e8edf7; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #7fa2f0); animation: barGrow .6s ease both; animation-delay: calc(var(--i, 0) * 45ms + 80ms); }
+.leaderboard-empty { padding: 18px 4px; color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) {
+  .leaderboard-row { grid-template-columns: 34px 1fr; }
+  .leader-score { grid-column: 2; text-align: left; min-width: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
@@ -331,12 +365,16 @@ button:disabled { cursor: wait; opacity: .65; }
                 <strong>Regents questions</strong>
                 <span>Practice questions</span>
               </button>
+              <button class="study-card" type="button" data-page="leaderboard">
+                <strong>Leaderboard</strong>
+                <span>Top scores and progress</span>
+              </button>
             </div>
           </div>
         </section>
 
         <section class="page workspace-page" id="units-page" aria-labelledby="units-title" hidden>
-          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <button class="back-link" type="button" data-page="home">�?Back to home</button>
           <div class="workspace-heading">
             <h1 id="units-title">Unit review</h1>
           </div>
@@ -347,8 +385,8 @@ button:disabled { cursor: wait; opacity: .65; }
               <input id="resource-title" name="title" type="text" placeholder="e.g. Atomic structure slides" maxlength="120" />
               <label for="resource-file">PowerPoint or PDF</label>
               <input class="visually-hidden" id="resource-file" name="file" type="file" accept=".ppt,.pptx,.pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf" required />
-              <label class="file-picker" for="resource-file"><span class="upload-icon">↑</span><span><strong>Choose a file</strong><small>PPT, PPTX, or PDF · up to 50 MB</small></span><span class="file-name" id="resource-file-name">No file selected</span></label>
-              <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file <span aria-hidden="true">↗</span></button></div>
+              <label class="file-picker" for="resource-file"><span class="upload-icon">�?/span><span><strong>Choose a file</strong><small>PPT, PPTX, or PDF · up to 50 MB</small></span><span class="file-name" id="resource-file-name">No file selected</span></label>
+              <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file <span aria-hidden="true">�?/span></button></div>
             </form>
             <section class="saved-section resource-list-section" aria-labelledby="resource-list-title">
               <div class="saved-heading"><h2 id="resource-list-title">Files</h2><span class="count-badge" id="resource-count">0</span></div>
@@ -359,7 +397,7 @@ button:disabled { cursor: wait; opacity: .65; }
         </section>
 
         <section class="page workspace-page" id="questions-page" aria-labelledby="questions-title" hidden>
-          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <button class="back-link" type="button" data-page="home">�?Back to home</button>
           <div class="workspace-heading question-heading">
             <h1 id="questions-title">Regents questions</h1>
             <button class="button button-primary" id="new-question-button" type="button" hidden>Add question</button>
@@ -374,7 +412,7 @@ button:disabled { cursor: wait; opacity: .65; }
                 <textarea id="question-prompt" name="prompt" rows="4" placeholder="Type the Regents-style question..." maxlength="5000" required></textarea>
                 <label for="question-image">Question image <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="question-image" name="image" type="file" accept="image/*" />
-                <label class="file-picker" for="question-image"><span class="upload-icon">↑</span><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
+                <label class="file-picker" for="question-image"><span class="upload-icon">�?/span><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
                 <p class="form-hint" id="question-image-hint"></p>
               </div>
               <div class="answer-fields">
@@ -391,11 +429,11 @@ button:disabled { cursor: wait; opacity: .65; }
                 <input id="explanation-url" name="explanation_url" type="url" placeholder="https://..." />
                 <label for="explanation-video">Or upload a short video <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="explanation-video" name="video" type="file" accept="video/mp4,video/webm" />
-                <label class="file-picker" for="explanation-video"><span class="upload-icon">▶</span><span><strong>Add an explanation video</strong><small>MP4 or WebM · up to 100 MB</small></span><span class="file-name" id="explanation-video-name">No file selected</span></label>
+                <label class="file-picker" for="explanation-video"><span class="upload-icon">�?/span><span><strong>Add an explanation video</strong><small>MP4 or WebM · up to 100 MB</small></span><span class="file-name" id="explanation-video-name">No file selected</span></label>
                 <p class="form-hint" id="explanation-video-hint"></p>
               </div>
             </div>
-            <div class="form-footer"><span class="form-message" id="question-message" role="status" aria-live="polite"></span><div class="form-actions"><button class="button button-outline" id="cancel-question" type="button">Cancel</button><button class="button button-primary" type="submit"><span id="question-submit-label">Save question</span> <span aria-hidden="true">↗</span></button></div></div>
+            <div class="form-footer"><span class="form-message" id="question-message" role="status" aria-live="polite"></span><div class="form-actions"><button class="button button-outline" id="cancel-question" type="button">Cancel</button><button class="button button-primary" type="submit"><span id="question-submit-label">Save question</span> <span aria-hidden="true">�?/span></button></div></div>
           </form>
           <p class="form-message page-status" id="questions-status" role="status" aria-live="polite"></p>
           <section aria-labelledby="question-list-title">
@@ -403,7 +441,18 @@ button:disabled { cursor: wait; opacity: .65; }
             <div class="question-list" id="questions-list"><div class="empty-state"><strong>Loading questions...</strong></div></div>
           </section>
         </section>
-
+        <section class="page workspace-page" id="leaderboard-page" aria-labelledby="leaderboard-title" hidden>
+          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <div class="workspace-heading">
+            <h1 id="leaderboard-title">Leaderboard</h1>
+          </div>
+          <p class="form-message page-status" id="leaderboard-status" role="status" aria-live="polite"></p>
+          <section class="leaderboard-card" aria-labelledby="leaderboard-list-title">
+            <div class="saved-heading"><h2 id="leaderboard-list-title">Rankings</h2><span class="count-badge" id="leaderboard-count">0</span></div>
+            <p class="leaderboard-note" id="leaderboard-note">Ranked by correct questions. Students appear as display names; teachers can also see real names.</p>
+            <div class="leaderboard-list" id="leaderboard-list"><div class="leaderboard-empty">Loading leaderboard...</div></div>
+          </section>
+        </section>
       </main>
     </div>
     <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
@@ -447,6 +496,7 @@ const pages = {
   home: document.getElementById("home-page"),
   units: document.getElementById("units-page"),
   questions: document.getElementById("questions-page"),
+  leaderboard: document.getElementById("leaderboard-page"),
 };
 let client = null;
 let currentUser = null;
@@ -618,7 +668,7 @@ async function localMediaUrl(path) {
 }
 
 async function checkSupabaseAnswer({ questionId, choice }) {
-  const data = throwIfSupabaseError(await client.supabase.rpc("check_question_answer", {
+  const data = throwIfSupabaseError(await client.supabase.rpc("record_question_attempt", {
     p_question_id: questionId,
     p_choice: choice,
   }));
@@ -649,6 +699,7 @@ function showPage(name) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (name === "units") renderResources();
   if (name === "questions") renderQuestions();
+  if (name === "leaderboard") loadLeaderboard();
 }
 
 document.querySelectorAll("[data-page]").forEach((button) => {
@@ -723,6 +774,82 @@ function setEmpty(list, count, title, detail) {
   if (count) count.textContent = "0";
 }
 
+let leaderboard = [];
+
+function renderLeaderboard() {
+  const list = document.getElementById("leaderboard-list");
+  const count = document.getElementById("leaderboard-count");
+  const note = document.getElementById("leaderboard-note");
+  if (!list || !count) return;
+  count.textContent = String(leaderboard.length);
+  if (note) {
+    note.textContent = isTeacher
+      ? "Ranked by correct questions. You can see students' real names."
+      : "Ranked by correct questions. Students are shown by display name.";
+  }
+  if (!leaderboard.length) {
+    list.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "leaderboard-empty";
+    empty.textContent = client ? "No scores yet. Answer Regents questions to appear here." : "Leaderboard unavailable.";
+    list.append(empty);
+    return;
+  }
+  const maxScore = Math.max(1, ...leaderboard.map((entry) => Number(entry.correct_questions || 0)));
+  list.replaceChildren(...leaderboard.map((entry, index) => {
+    const row = document.createElement("article");
+    row.className = "leaderboard-row" + (index < 3 ? " is-top" : "");
+    row.style.setProperty("--i", String(index));
+
+    const rank = textElement("div", "rank-badge", String(entry.rank ?? index + 1));
+
+    const main = document.createElement("div");
+    main.className = "leader-main";
+    main.append(textElement("div", "leader-name", entry.display_name || "Student"));
+    main.append(textElement("div", "leader-meta", `${entry.correct_questions || 0} correct questions · ${entry.correct_attempts || 0}/${entry.total_attempts || 0} correct attempts · ${entry.accuracy || 0}% accuracy`));
+    if (isTeacher && entry.real_name) {
+      main.append(textElement("div", "leader-real", `Real name: ${entry.real_name}`));
+    }
+
+    const score = document.createElement("div");
+    score.className = "leader-score";
+    score.append(textElement("div", "leader-points", String(entry.correct_questions || 0)));
+    score.append(textElement("div", "leader-points-label", "correct questions"));
+    const bar = document.createElement("div");
+    bar.className = "score-bar";
+    const fill = document.createElement("div");
+    fill.className = "score-bar-fill";
+    const pct = Math.max(6, Math.round((Number(entry.correct_questions || 0) / maxScore) * 100));
+    fill.style.width = `${pct}%`;
+    bar.append(fill);
+    score.append(bar);
+
+    row.append(rank, main, score);
+    return row;
+  }));
+}
+
+async function loadLeaderboard() {
+  const list = document.getElementById("leaderboard-list");
+  const count = document.getElementById("leaderboard-count");
+  if (!list || !count) return;
+  if (!client) {
+    leaderboard = [];
+    showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
+    renderLeaderboard();
+    return;
+  }
+  showStatus("leaderboard-status", "");
+  try {
+    const data = throwIfSupabaseError(await client.supabase.rpc("get_leaderboard"));
+    leaderboard = Array.isArray(data) ? data : [];
+    renderLeaderboard();
+  } catch (error) {
+    leaderboard = [];
+    showStatus("leaderboard-status", `Could not load leaderboard: ${error.message}`, true);
+    renderLeaderboard();
+  }
+}
 async function loadResources() {
   if (!client) return;
   const list = document.getElementById("resource-list");
@@ -1092,9 +1219,40 @@ async function checkAnswer(question, selectedOption, card, form, feedback, submi
     renderAnswerFeedback(question, selectedOption, result, feedback);
     feedback.hidden = false;
     card.classList.add(result.is_correct ? "answer-correct" : "answer-incorrect");
+    if (!question.is_code_content) loadLeaderboard().catch(() => {});
   } catch (error) {
     showStatus("questions-status", `Could not check this answer: ${error.message}`, true);
     submit.disabled = false;
+  }
+}
+
+async function askAiExplanation(question, selectedOption, result, output, button) {
+  if (!client || !client.ai || typeof client.ai.explain !== "function") {
+    output.textContent = "AI explanation is not set up yet.";
+    output.classList.add("is-error");
+    return;
+  }
+  button.disabled = true;
+  output.classList.remove("is-error");
+  output.textContent = "Thinking...";
+  try {
+    const text = await client.ai.explain({
+      question: question.prompt || "",
+      topic: question.topic || "",
+      choice_a: question.choice_a || "",
+      choice_b: question.choice_b || "",
+      choice_c: question.choice_c || "",
+      choice_d: question.choice_d || "",
+      selected_option: selectedOption,
+      correct_option: result.correct_option,
+      teacher_explanation: result.explanation || "",
+    });
+    output.textContent = text || "No explanation was returned.";
+  } catch (error) {
+    output.textContent = `Could not get AI explanation: ${error.message}`;
+    output.classList.add("is-error");
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -1102,7 +1260,7 @@ function renderAnswerFeedback(question, selectedOption, result, container) {
   const correct = Boolean(result.is_correct);
   container.replaceChildren();
   const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
-    correct ? "Correct — nice work." : "Not quite. Review this one.");
+    correct ? "Correct �?nice work." : "Not quite. Review this one.");
   container.append(heading);
   if (!correct) {
     const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
@@ -1129,14 +1287,32 @@ function renderAnswerFeedback(question, selectedOption, result, container) {
     link.href = result.explanation_video_url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Watch the video explanation ↗";
+    link.textContent = "Watch the video explanation �?;
     container.append(link);
   }
   if (selectedOption === result.correct_option && !correct) {
     container.append(textElement("p", "explanation-copy", "Your answer was recorded as incorrect."));
   }
-}
 
+  const aiBlock = document.createElement("div");
+  aiBlock.className = "ai-explain";
+  const actions = document.createElement("div");
+  actions.className = "ai-explain-actions";
+  const aiButton = document.createElement("button");
+  aiButton.className = "button button-outline button-small";
+  aiButton.type = "button";
+  aiButton.textContent = "Explain with AI";
+  const aiOutput = document.createElement("div");
+  aiOutput.className = "ai-explain-output";
+  aiOutput.hidden = true;
+  aiButton.addEventListener("click", () => {
+    aiOutput.hidden = false;
+    askAiExplanation(question, selectedOption, result, aiOutput, aiButton);
+  });
+  actions.append(aiButton);
+  aiBlock.append(actions, aiOutput);
+  container.append(aiBlock);
+}
 async function openQuestionEditor(question) {
   if (!isTeacher) return;
   const form = document.getElementById("question-form");
@@ -1459,6 +1635,7 @@ async function syncAuth(user, profileInfo) {
     setTeacherControls();
     renderResources();
     renderQuestions();
+    loadLeaderboard().catch(() => {});
     setConnectionMessage("", false);
     return true;
   } catch (error) {
@@ -1510,6 +1687,17 @@ async function connectSupabase() {
       db: createSupabaseDatabaseAdapter(supabaseClient),
       storage: createSupabaseStorageAdapter(supabaseClient),
       answerCheck: checkSupabaseAnswer,
+      ai: {
+        async explain(payload) {
+          const result = await supabaseClient.functions.invoke("explain-answer", { body: payload });
+          if (result.error) throw result.error;
+          const data = result.data || {};
+          if (typeof data.explanation === "string") return data.explanation;
+          if (typeof data.answer === "string") return data.answer;
+          if (typeof data.text === "string") return data.text;
+          throw new Error("AI service did not return an explanation.");
+        },
+      },
     };
     const sessionResult = await supabaseClient.auth.getSession();
     if (sessionResult.error) throw sessionResult.error;
@@ -1521,7 +1709,7 @@ async function connectSupabase() {
         });
       }, 0);
     });
-    await Promise.all([loadResources(), loadQuestions()]);
+    await Promise.all([loadResources(), loadQuestions(), loadLeaderboard()]);
     if (codeContentError) {
       setConnectionMessage(`Could not load content from index.html: ${codeContentError.message}`);
     }
