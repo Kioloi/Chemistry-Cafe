@@ -436,7 +436,9 @@ body { background: #e9e1d4; color: #33271f; }
   font-size: 13px;
   transition: background .18s, transform .18s, box-shadow .18s;
 }
-.floorplan-canvas .seat-button:hover { z-index: 3; transform: translate(-50%, -50%) scale(1.13); background: #9c5e37; }
+.floorplan-canvas .seat-button:not(:disabled):hover { z-index: 3; transform: translate(-50%, -50%) scale(1.13); background: #9c5e37; }
+.floorplan-canvas .seat-button.is-occupied { border-color: #d7c8b3; background: #766b5d; color: #f0e8dc; opacity: .58; box-shadow: none; cursor: not-allowed; }
+.floorplan-canvas .seat-button.is-signin-required { opacity: .72; cursor: not-allowed; }
 .floorplan-canvas .seat-button.is-selected { z-index: 3; transform: translate(-50%, -50%) scale(1.16); border-color: #fff4dc; background: #9f4935; box-shadow: 0 0 0 5px #d69a4d75, 0 4px 12px #28190f72; }
 .cafe-footer { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .cafe-footer .seat-counter { margin: 0; color: #6b5948; font-family: Georgia, "Times New Roman", serif; font-size: 13px; }
@@ -631,6 +633,7 @@ body { background: #e9e1d4; color: #33271f; }
                     <rect x="394" y="214" width="52" height="44" rx="14"/>
                     <rect x="407" y="322" width="52" height="44" rx="14"/>
                     <rect x="394" y="430" width="52" height="44" rx="14"/>
+                    <rect x="394" y="508" width="52" height="44" rx="14"/>
                   </g>
                   <g filter="url(#cafe-shadow)">
                     <g transform="translate(664 198)"><use href="#cafe-table-set"/></g>
@@ -680,18 +683,34 @@ body { background: #e9e1d4; color: #33271f; }
                   <text x="60" y="87" fill="#f6e8cd" font-size="17" font-family="Georgia,serif" letter-spacing="3">CHEMISTRY CAFE</text>
                   <text x="1002" y="86" fill="#f6e8cd" font-size="12" font-family="Georgia,serif" letter-spacing="2">EST. 2025</text>
                 </svg>
-                <button class="seat-button" type="button" data-seat="1" aria-label="Choose seat 1 at the counter" aria-pressed="false" style="left:35%;top:32%"><span>1</span></button>
-                <button class="seat-button" type="button" data-seat="2" aria-label="Choose seat 2 at the counter" aria-pressed="false" style="left:35%;top:50%"><span>2</span></button>
-                <button class="seat-button" type="button" data-seat="3" aria-label="Choose seat 3 at the counter" aria-pressed="false" style="left:35%;top:68%"><span>3</span></button>
-                <button class="seat-button" type="button" data-seat="4" aria-label="Choose seat 4 at the first table" aria-pressed="false" style="left:47%;top:28%"><span>4</span></button>
-                <button class="seat-button" type="button" data-seat="5" aria-label="Choose seat 5 at the first table" aria-pressed="false" style="left:63%;top:28%"><span>5</span></button>
-                <button class="seat-button" type="button" data-seat="6" aria-label="Choose seat 6 at the second table" aria-pressed="false" style="left:47%;top:51%"><span>6</span></button>
-                <button class="seat-button" type="button" data-seat="7" aria-label="Choose seat 7 at the second table" aria-pressed="false" style="left:63%;top:51%"><span>7</span></button>
-                <button class="seat-button" type="button" data-seat="8" aria-label="Choose seat 8 by the booths" aria-pressed="false" style="left:78%;top:72%"><span>8</span></button>
+                <button class="seat-button" type="button" data-seat="1" aria-pressed="false" style="left:35%;top:31%"><span>1</span></button>
+                <button class="seat-button" type="button" data-seat="2" aria-pressed="false" style="left:35%;top:46%"><span>2</span></button>
+                <button class="seat-button" type="button" data-seat="3" aria-pressed="false" style="left:35%;top:61.5%"><span>3</span></button>
+                <button class="seat-button" type="button" data-seat="4" aria-pressed="false" style="left:35%;top:76%"><span>4</span></button>
+                <button class="seat-button" type="button" data-seat="5" aria-pressed="false" style="left:55.3%;top:18.7%"><span>5</span></button>
+                <button class="seat-button" type="button" data-seat="6" aria-pressed="false" style="left:55.3%;top:37.8%"><span>6</span></button>
+                <button class="seat-button" type="button" data-seat="7" aria-pressed="false" style="left:48.2%;top:28.3%"><span>7</span></button>
+                <button class="seat-button" type="button" data-seat="8" aria-pressed="false" style="left:62.5%;top:28.3%"><span>8</span></button>
+                <button class="seat-button" type="button" data-seat="9" aria-pressed="false" style="left:55.3%;top:41%"><span>9</span></button>
+                <button class="seat-button" type="button" data-seat="10" aria-pressed="false" style="left:55.3%;top:60%"><span>10</span></button>
+                <button class="seat-button" type="button" data-seat="11" aria-pressed="false" style="left:48.2%;top:50.5%"><span>11</span></button>
+                <button class="seat-button" type="button" data-seat="12" aria-pressed="false" style="left:62.5%;top:50.5%"><span>12</span></button>
+                <button class="seat-button" type="button" data-seat="13" aria-pressed="false" style="left:55.3%;top:63.3%"><span>13</span></button>
+                <button class="seat-button" type="button" data-seat="14" aria-pressed="false" style="left:55.3%;top:82.4%"><span>14</span></button>
+                <button class="seat-button" type="button" data-seat="15" aria-pressed="false" style="left:48.2%;top:72.9%"><span>15</span></button>
+                <button class="seat-button" type="button" data-seat="16" aria-pressed="false" style="left:62.5%;top:72.9%"><span>16</span></button>
+                <button class="seat-button" type="button" data-seat="17" aria-pressed="false" style="left:80%;top:24%"><span>17</span></button>
+                <button class="seat-button" type="button" data-seat="18" aria-pressed="false" style="left:88%;top:24%"><span>18</span></button>
+                <button class="seat-button" type="button" data-seat="19" aria-pressed="false" style="left:80%;top:45.5%"><span>19</span></button>
+                <button class="seat-button" type="button" data-seat="20" aria-pressed="false" style="left:88%;top:45.5%"><span>20</span></button>
+                <button class="seat-button" type="button" data-seat="21" aria-pressed="false" style="left:80%;top:67%"><span>21</span></button>
+                <button class="seat-button" type="button" data-seat="22" aria-pressed="false" style="left:88%;top:67%"><span>22</span></button>
+                <button class="seat-button" type="button" data-seat="23" aria-pressed="false" style="left:80%;top:86.5%"><span>23</span></button>
+                <button class="seat-button" type="button" data-seat="24" aria-pressed="false" style="left:88%;top:86.5%"><span>24</span></button>
               </div>
             </div>
             <div class="cafe-footer">
-              <p class="seat-counter" id="seat-counter">Select a seat to begin. Seats are personal, not reserved.</p>
+              <p class="seat-counter" id="seat-counter">Choose an open seat, or browse as a guest.</p>
               <button class="button button-primary" id="enter-menu" type="button" disabled>Browse today's menu <span aria-hidden="true">→</span></button>
             </div>
           </div>
@@ -905,6 +924,8 @@ let questions = [];
 let units = [];
 let selectedUnit = null;
 let selectedSeat = null;
+let occupiedSeats = new Set();
+let seatAvailabilityLoaded = false;
 let activeChallenge = null;
 let editingQuestion = null;
 let codeContent = { resources: [], questions: [] };
@@ -1151,32 +1172,92 @@ document.getElementById("open-question-bank").addEventListener("click", () => {
   if (isTeacher) showPage("questions");
 });
 document.getElementById("enter-menu").addEventListener("click", () => showPage("menu"));
-function applySeatSelection(seatNumber) {
-  selectedSeat = Number(seatNumber) || null;
+function renderSeatMap() {
   document.querySelectorAll(".seat-button").forEach((seat) => {
-    const isSelected = Number(seat.dataset.seat) === selectedSeat;
+    const number = Number(seat.dataset.seat);
+    const isSelected = number === selectedSeat;
+    const isOccupied = occupiedSeats.has(number) && !isSelected;
     seat.classList.toggle("is-selected", isSelected);
+    seat.classList.toggle("is-occupied", isOccupied);
+    seat.classList.toggle("is-signin-required", !currentUser);
     seat.setAttribute("aria-pressed", String(isSelected));
+    seat.setAttribute("aria-label", !currentUser
+      ? `Seat ${number}; sign in to reserve`
+      : isOccupied
+        ? `Seat ${number} is already reserved`
+        : isSelected
+          ? `Your reserved seat is ${number}`
+          : `Reserve seat ${number}`);
+    seat.disabled = !currentUser || (!seatAvailabilityLoaded && !isSelected) || isOccupied;
   });
-  document.getElementById("enter-menu").disabled = !selectedSeat;
-  if (selectedSeat) {
-    document.getElementById("seat-counter").textContent = `Seat ${selectedSeat} is yours. Other students may choose the same seat.`;
-    document.getElementById("menu-seat-label").textContent = `Your seat: ${selectedSeat}`;
-    document.getElementById("study-seat-label").textContent = `Your seat: ${selectedSeat}`;
+}
+
+function applySeatSelection(seatNumber) {
+  selectedSeat = currentUser ? (Number(seatNumber) || null) : null;
+  const guest = !currentUser;
+  const enterButton = document.getElementById("enter-menu");
+  enterButton.disabled = !guest && !selectedSeat;
+  enterButton.textContent = guest ? "Browse menu as guest →" : "Browse today's menu →";
+  document.getElementById("seat-counter").textContent = guest
+    ? "Guests can browse and review. Sign in to reserve a seat and earn challenge points."
+    : selectedSeat
+      ? `Seat ${selectedSeat} is reserved for you.`
+      : seatAvailabilityLoaded
+        ? "Choose an open seat. Each student can reserve one seat."
+        : "Loading available seats…";
+  const seatLabel = guest
+    ? "Guest visit · no seat reserved"
+    : selectedSeat
+      ? `Your seat: ${selectedSeat}`
+      : "Choose a seat";
+  document.getElementById("menu-seat-label").textContent = seatLabel;
+  document.getElementById("study-seat-label").textContent = seatLabel;
+  renderSeatMap();
+}
+
+async function loadSeatOccupancy() {
+  seatAvailabilityLoaded = false;
+  renderSeatMap();
+  try {
+    const data = throwIfSupabaseError(await client.supabase.rpc("get_cafe_seat_occupancy"));
+    if (!Array.isArray(data)) throw new Error("The seat availability response is invalid.");
+    const seatNumbers = data.map((row) => {
+      if (!row || row.seat_number == null) throw new Error("The seat availability response is invalid.");
+      const seatNumber = Number(row.seat_number);
+      if (!Number.isInteger(seatNumber) || seatNumber < 1 || seatNumber > 24) {
+        throw new Error("The seat availability response is invalid.");
+      }
+      return seatNumber;
+    });
+    occupiedSeats = new Set(seatNumbers);
+    seatAvailabilityLoaded = true;
+    applySeatSelection(selectedSeat);
+  } catch (error) {
+    setConnectionMessage(`Could not load seat availability: ${error.message}`);
+    document.getElementById("seat-counter").textContent = "Seat availability could not be loaded. Please try again later.";
+    renderSeatMap();
   }
 }
 document.querySelectorAll(".seat-button").forEach((button) => {
   button.addEventListener("click", async () => {
+    if (!currentUser || !client || !seatAvailabilityLoaded) return;
     const seatNumber = Number(button.dataset.seat);
-    applySeatSelection(seatNumber);
+    const previousSeat = selectedSeat;
+    button.disabled = true;
+    document.getElementById("seat-counter").textContent = `Reserving seat ${seatNumber}…`;
     try {
-      window.localStorage.setItem("chemistryCafeSeat", String(seatNumber));
-      if (currentUser) {
-        throwIfSupabaseError(await client.supabase.from("profiles")
-          .update({ seat_number: seatNumber }).eq("id", currentUser.id));
-      }
+      const reservedSeat = throwIfSupabaseError(await client.supabase.rpc("reserve_cafe_seat", {
+        p_seat_number: seatNumber,
+      }));
+      if (Number(reservedSeat) !== seatNumber) throw new Error("The reservation was not confirmed.");
+      if (previousSeat && previousSeat !== seatNumber) occupiedSeats.delete(previousSeat);
+      occupiedSeats.add(seatNumber);
+      currentProfile = { ...(currentProfile || {}), seat_number: seatNumber };
+      applySeatSelection(seatNumber);
     } catch (error) {
-      document.getElementById("seat-counter").textContent = `Could not save your seat: ${error.message}`;
+      await loadSeatOccupancy();
+      applySeatSelection(previousSeat);
+      document.getElementById("seat-counter").textContent = `Could not reserve seat ${seatNumber}: ${error.message}`;
     }
   });
 });
@@ -1276,12 +1357,14 @@ function renderUnitStudy() {
   const challengeButton = document.getElementById("start-challenge");
   const challengeQuestionCount = unitQuestions.filter((question) => !question.is_code_content).length;
   const challengeEligible = challengeQuestionCount >= 10;
-  challengeButton.disabled = !challengeEligible || !currentUser;
+  challengeButton.disabled = !challengeEligible || !currentUser || !selectedSeat;
   document.getElementById("challenge-eligibility").textContent = !currentUser
     ? "Sign in to take a scored challenge."
-    : challengeEligible
-      ? "Answer 10 questions. Score 9 or more to earn the unit point."
-      : `${10 - challengeQuestionCount} more complete questions needed to unlock checkout.`;
+    : !selectedSeat
+      ? "Reserve a cafe seat before checkout."
+      : challengeEligible
+        ? "Answer 10 questions. Score 9 or more to earn the unit point."
+        : `${10 - challengeQuestionCount} more complete questions needed to unlock checkout.`;
   updateUnitSelects();
 }
 
@@ -2661,10 +2744,9 @@ async function syncAuth(user, profileInfo) {
         .maybeSingle();
       currentProfile = throwIfSupabaseError(profileResult);
     }
-    const savedSeat = currentProfile && currentProfile.seat_number
-      ? currentProfile.seat_number
-      : Number(window.localStorage.getItem("chemistryCafeSeat"));
+    const savedSeat = currentProfile && currentProfile.seat_number;
     applySeatSelection(savedSeat);
+    if (selectedUnit && !activeChallenge) renderUnitStudy();
     if (wasTeacher && !isTeacher) closeQuestionEditor();
     setTeacherControls();
     renderResources();
@@ -2674,6 +2756,8 @@ async function syncAuth(user, profileInfo) {
     return true;
   } catch (error) {
     if (wasTeacher && !isTeacher) closeQuestionEditor();
+    applySeatSelection(currentProfile && currentProfile.seat_number);
+    if (selectedUnit && !activeChallenge) renderUnitStudy();
     setTeacherControls();
     renderResources();
     renderQuestions();
@@ -2767,9 +2851,8 @@ async function connectSupabase() {
         });
       }, 0);
     });
-    const savedSeat = Number(window.localStorage.getItem("chemistryCafeSeat"));
-    applySeatSelection(savedSeat);
-    await Promise.all([loadUnits(), loadResources(), loadQuestions(), loadLeaderboard()]);
+    applySeatSelection(currentProfile && currentProfile.seat_number);
+    await Promise.all([loadSeatOccupancy(), loadUnits(), loadResources(), loadQuestions(), loadLeaderboard()]);
     if (codeContentError) {
       setConnectionMessage(`Could not load content from index.html: ${codeContentError.message}`);
     }
@@ -2785,6 +2868,7 @@ document.getElementById("resource-form").hidden = true;
 document.getElementById("question-form").hidden = true;
 document.getElementById("new-question-button").hidden = true;
 document.getElementById("user-panel").hidden = true;
+applySeatSelection(null);
 connectSupabase();
 
     </script>
