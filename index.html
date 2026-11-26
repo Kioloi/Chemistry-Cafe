@@ -232,6 +232,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .mcq-choice input { width: 13px; height: 13px; flex: 0 0 auto; margin: 0; accent-color: var(--accent); }
 .choice-letter { width: 22px; height: 22px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #d5deef; border-radius: 5px; color: var(--accent-dark); font-size: 10px; font-weight: 650; }
 .choice-text { color: var(--ink); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.short-response-input { width: 100%; min-height: 38px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink); font: inherit; }
 .mcq-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
 .text-button { display: block; margin: 9px auto 0; padding: 4px; border: 0; background: transparent; color: var(--accent-dark); font-size: 11px; }
 .text-button:hover { text-decoration: underline; }
@@ -243,6 +244,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .feedback-review { color: #805c1e; }
 .correct-answer, .explanation-copy { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
 .explanation-video { display: block; width: min(100%, 560px); max-height: 330px; margin-top: 12px; border-radius: 5px; background: #222; }
+.explanation-video-frame { width: min(100%, 560px); aspect-ratio: 16 / 9; margin-top: 12px; border: 0; border-radius: 5px; background: #222; }
 .video-link { display: inline-block; margin-top: 11px; color: var(--accent-dark); font-size: 12px; }
 .video-link:hover { text-decoration: underline; }
 .ai-explain { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -411,21 +413,36 @@ button:disabled { cursor: wait; opacity: .65; }
               <div class="question-fields">
                 <label for="question-topic">Unit or topic <span class="optional">(optional)</span></label>
                 <input id="question-topic" name="topic" type="text" placeholder="e.g. Chemical bonding" maxlength="80" />
+                <label for="question-type">Question type</label>
+                <select id="question-type" name="question_type"><option value="multiple_choice">Multiple choice</option><option value="short_response">Short response</option></select>
                 <label for="question-prompt">Question</label>
                 <textarea id="question-prompt" name="prompt" rows="4" placeholder="Type the Regents-style question..." maxlength="5000" required></textarea>
                 <label for="question-image">Question image <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="question-image" name="image" type="file" accept="image/*" />
                 <label class="file-picker" for="question-image"><span class="upload-icon">↑</span><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
                 <p class="form-hint" id="question-image-hint"></p>
+                <label for="teaching-image">Teaching image <span class="optional">(optional)</span></label>
+                <input class="visually-hidden" id="teaching-image" name="teaching_image" type="file" accept="image/*" />
+                <label class="file-picker" for="teaching-image"><span class="upload-icon">↑</span><span><strong>Add an image for review</strong><small>Shown below the question after an incorrect answer · up to 15 MB</small></span><span class="file-name" id="teaching-image-name">No file selected</span></label>
+                <p class="form-hint" id="teaching-image-hint"></p>
               </div>
               <div class="answer-fields">
-                <span class="field-label">Answer choices</span>
-                <label class="choice-editor"><span>A</span><input name="choice_a" type="text" maxlength="500" required placeholder="Choice A" /></label>
-                <label class="choice-editor"><span>B</span><input name="choice_b" type="text" maxlength="500" required placeholder="Choice B" /></label>
-                <label class="choice-editor"><span>C</span><input name="choice_c" type="text" maxlength="500" required placeholder="Choice C" /></label>
-                <label class="choice-editor"><span>D</span><input name="choice_d" type="text" maxlength="500" required placeholder="Choice D" /></label>
-                <label for="correct-choice">Correct answer</label>
-                <select id="correct-choice" name="correct_option" required><option value="">Choose the answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+                <div id="mcq-fields">
+                  <span class="field-label">Answer choices</span>
+                  <label class="choice-editor"><span>A</span><input name="choice_a" type="text" maxlength="500" required placeholder="Choice A" /></label>
+                  <label class="choice-editor"><span>B</span><input name="choice_b" type="text" maxlength="500" required placeholder="Choice B" /></label>
+                  <label class="choice-editor"><span>C</span><input name="choice_c" type="text" maxlength="500" required placeholder="Choice C" /></label>
+                  <label class="choice-editor"><span>D</span><input name="choice_d" type="text" maxlength="500" required placeholder="Choice D" /></label>
+                  <label for="correct-choice">Correct answer</label>
+                  <select id="correct-choice" name="correct_option" required><option value="">Choose the answer</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+                </div>
+                <div id="short-response-fields" hidden>
+                  <label for="accepted-answers">Accepted answers <span class="optional">one per line</span></label>
+                  <textarea id="accepted-answers" name="accepted_answers" rows="3" maxlength="2000" placeholder="Example: NaCl&#10;sodium chloride"></textarea>
+                  <p class="form-hint">Answers are checked without regard to capitalization or spaces at the beginning/end.</p>
+                  <label for="question-hint">Hint shown only after an incorrect answer</label>
+                  <textarea id="question-hint" name="hint" rows="3" maxlength="500" placeholder="Give a small clue, not the answer."></textarea>
+                </div>
                 <label for="question-explanation">Explanation <span class="optional">(text or video required)</span></label>
                 <textarea id="question-explanation" name="explanation" rows="3" maxlength="5000" placeholder="Explain why this answer is correct..."></textarea>
                 <label for="explanation-url">Video link <span class="optional">(optional)</span></label>
@@ -565,22 +582,24 @@ function readCodeContent() {
     }
     if (questionIds.has(question.id)) throw new Error(`Code question id "${question.id}" is used more than once.`);
     questionIds.add(question.id);
+    const questionType = question.question_type === "short_response" ? "short_response" : "multiple_choice";
     const correctOption = String(question.correct_option || "").trim().toUpperCase();
-    if (!["A", "B", "C", "D"].includes(correctOption)) {
-      throw new Error(`Code question "${question.id}" needs correct_option A, B, C, or D.`);
-    }
     const codeQuestion = {
       ...question,
       id: `code-question-${question.id}`,
+      question_type: questionType,
       correct_option: correctOption,
       image_url: question.image ? contentFileUrl(question.image, `Code question "${question.id}" image`) : null,
+      teaching_image_url: question.teaching_image
+        ? contentFileUrl(question.teaching_image, `Code question "${question.id}" teaching image`)
+        : null,
       explanation_video_url: question.explanation_video_url
         ? contentFileUrl(question.explanation_video_url, `Code question "${question.id}" video`)
         : null,
       is_code_content: true,
     };
-    if (!isValidMcq(codeQuestion)) {
-      throw new Error(`Code question "${question.id}" needs a prompt and all four answer choices.`);
+    if (!isValidQuestion(codeQuestion)) {
+      throw new Error(`Code question "${question.id}" is missing its prompt or correct answer data.`);
     }
     return codeQuestion;
   });
@@ -679,10 +698,37 @@ async function localMediaUrl(path) {
   return client.storage.ref(path).getDownloadURL();
 }
 
+function isMissingRpcError(error, rpcName) {
+  const code = String(error && error.code || "").toUpperCase();
+  const message = String(error && error.message || "").toLowerCase();
+  return ["PGRST202", "42883"].includes(code) && message.includes(rpcName.toLowerCase());
+}
+
 async function checkSupabaseAnswer({ questionId, choice }) {
-  const data = throwIfSupabaseError(await client.supabase.rpc("record_question_attempt", {
+  const result = await client.supabase.rpc("record_question_attempt", {
     p_question_id: questionId,
     p_choice: choice,
+  });
+  let data;
+  if (result.error) {
+    if (!isMissingRpcError(result.error, "record_question_attempt")) throw result.error;
+    data = throwIfSupabaseError(await client.supabase.rpc("check_question_answer", {
+      p_question_id: questionId,
+      p_choice: choice,
+    }));
+  } else {
+    data = result.data;
+  }
+  if (data.explanation_video_path) {
+    data.explanation_video_storage_url = await localMediaUrl(data.explanation_video_path);
+  }
+  return { data };
+}
+
+async function checkSupabaseShortAnswer({ questionId, answer }) {
+  const data = throwIfSupabaseError(await client.supabase.rpc("record_short_response_attempt", {
+    p_question_id: questionId,
+    p_answer: answer,
   }));
   if (data.explanation_video_path) {
     data.explanation_video_storage_url = await localMediaUrl(data.explanation_video_path);
@@ -829,7 +875,9 @@ function renderLeaderboard() {
     list.replaceChildren();
     const empty = document.createElement("div");
     empty.className = "leaderboard-empty";
-    empty.textContent = client ? "No scores yet. Answer Regents questions to appear here." : "Leaderboard unavailable.";
+    empty.textContent = !currentUser
+      ? "Sign in to view the leaderboard."
+      : client ? "No scores yet. Answer Regents questions to appear here." : "Leaderboard unavailable.";
     list.append(empty);
     return;
   }
@@ -874,6 +922,12 @@ async function loadLeaderboard() {
   if (!client) {
     leaderboard = [];
     showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
+    renderLeaderboard();
+    return;
+  }
+  if (!currentUser) {
+    leaderboard = [];
+    showStatus("leaderboard-status", "Sign in to view the leaderboard.");
     renderLeaderboard();
     return;
   }
@@ -1092,6 +1146,7 @@ async function loadQuestions() {
         ...question,
         id: doc.id,
         image_url: question.image_path ? await localMediaUrl(question.image_path) : null,
+        teaching_image_url: question.teaching_image_path ? await localMediaUrl(question.teaching_image_path) : null,
       };
     }));
     questions = [...codeContent.questions, ...savedQuestions];
@@ -1106,20 +1161,29 @@ async function loadQuestions() {
 function renderQuestions() {
   const list = document.getElementById("questions-list");
   const count = document.getElementById("question-count");
-  const visibleQuestions = isTeacher ? questions : questions.filter(isValidMcq);
+  const visibleQuestions = isTeacher ? questions : questions.filter(isValidQuestion);
   count.textContent = String(visibleQuestions.length);
   if (!visibleQuestions.length) {
     setEmpty(list, null, "No questions yet", "");
     return;
   }
-  const legacyCount = visibleQuestions.filter((question) => !isValidMcq(question)).length;
-  showStatus("questions-status", legacyCount ? `${legacyCount} old question(s) need to be recreated as multiple choice before students can use them.` : "");
+  const legacyCount = visibleQuestions.filter((question) => !isValidQuestion(question)).length;
+  showStatus("questions-status", legacyCount ? `${legacyCount} old question(s) need to be recreated before students can use them.` : "");
   list.replaceChildren(...visibleQuestions.map(createQuestionCard));
 }
 
 function isValidMcq(question) {
   return Boolean(question.prompt && question.prompt.trim()
     && ["a", "b", "c", "d"].every((letter) => question[`choice_${letter}`] && question[`choice_${letter}`].trim()));
+}
+
+function isValidQuestion(question) {
+  if (!question || !question.prompt || !question.prompt.trim()) return false;
+  if (question.question_type === "short_response") {
+    return !question.is_code_content
+      || (Array.isArray(question.accepted_answers) && question.accepted_answers.some((answer) => String(answer).trim()));
+  }
+  return isValidMcq(question);
 }
 
 function createChoice(question, letter, groupName) {
@@ -1145,7 +1209,7 @@ function createQuestionCard(question) {
   titleGroup.style.flex = "1";
   titleGroup.append(textElement("h3", "entry-title", question.topic || "Question"));
   header.append(titleGroup);
-  const validQuestion = isValidMcq(question);
+  const validQuestion = isValidQuestion(question);
   if (isTeacher && !question.is_code_content) {
     const actions = document.createElement("div");
     actions.className = "entry-actions";
@@ -1167,10 +1231,11 @@ function createQuestionCard(question) {
   }
   card.append(header);
   if (!validQuestion) {
-    card.append(textElement("p", "legacy-warning", "This older question is not a complete multiple-choice item. Remove it and add it again with choices and an answer key."));
+    card.append(textElement("p", "legacy-warning", "This question is incomplete. Edit or recreate it with the required answer information."));
     return card;
   }
   card.append(textElement("p", "question-prompt", question.prompt));
+  const isShortResponse = question.question_type === "short_response";
   if (question.image_url) {
     const image = document.createElement("img");
     image.className = "question-image";
@@ -1179,11 +1244,27 @@ function createQuestionCard(question) {
     card.append(image);
   }
   const answerForm = document.createElement("form");
-  answerForm.className = "mcq-form";
-  const choices = document.createElement("div");
-  choices.className = "choice-grid";
-  const radioGroup = `${question.id}-${newId()}`;
-  ["A", "B", "C", "D"].forEach((letter) => choices.append(createChoice(question, letter, radioGroup)));
+  answerForm.className = isShortResponse ? "short-response-form" : "mcq-form";
+  if (isShortResponse) {
+    const answerLabel = textElement("label", "field-label", "Your answer");
+    const answerInput = document.createElement("input");
+    answerInput.id = `short-answer-${newId()}`;
+    answerInput.className = "short-response-input";
+    answerInput.type = "text";
+    answerInput.name = "short_answer";
+    answerInput.maxLength = 1000;
+    answerInput.required = true;
+    answerInput.autocomplete = "off";
+    answerLabel.htmlFor = answerInput.id;
+    answerForm.append(answerLabel);
+    answerForm.append(answerInput);
+  } else {
+    const choices = document.createElement("div");
+    choices.className = "choice-grid";
+    const radioGroup = `${question.id}-${newId()}`;
+    ["A", "B", "C", "D"].forEach((letter) => choices.append(createChoice(question, letter, radioGroup)));
+    answerForm.append(choices);
+  }
   const controls = document.createElement("div");
   controls.className = "mcq-controls";
   const skip = document.createElement("button");
@@ -1195,7 +1276,7 @@ function createQuestionCard(question) {
   submit.type = "submit";
   submit.textContent = "Check answer";
   controls.append(skip, submit);
-  answerForm.append(choices, controls);
+  answerForm.append(controls);
 
   const skipped = document.createElement("div");
   skipped.className = "skipped-message";
@@ -1224,37 +1305,53 @@ function createQuestionCard(question) {
   });
   answerForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const selected = answerForm.querySelector('input[type="radio"]:checked');
+    const selected = isShortResponse
+      ? answerForm.querySelector(".short-response-input").value.trim()
+      : answerForm.querySelector('input[type="radio"]:checked')?.value;
     if (!selected) {
-      showStatus("questions-status", "Choose A, B, C, or D before checking your answer.", true);
+      showStatus("questions-status", isShortResponse ? "Enter your answer before checking it." : "Choose A, B, C, or D before checking your answer.", true);
       return;
     }
-    checkAnswer(question, selected.value, card, answerForm, feedback, submit);
+    checkAnswer(question, selected, card, answerForm, feedback, submit);
   });
   return card;
 }
 
-async function checkAnswer(question, selectedOption, card, form, feedback, submit) {
+function normalizeShortAnswer(answer) {
+  return String(answer || "").trim().toLowerCase();
+}
+
+async function checkAnswer(question, selectedAnswer, card, form, feedback, submit) {
   if (!client) return;
   submit.disabled = true;
   showStatus("questions-status", "");
   try {
-    const response = question.is_code_content
-      ? {
+    const isShortResponse = question.question_type === "short_response";
+    let response;
+    if (question.is_code_content) {
+      const isCorrect = isShortResponse
+        ? question.accepted_answers.some((answer) => normalizeShortAnswer(answer) === normalizeShortAnswer(selectedAnswer))
+        : question.correct_option === selectedAnswer;
+      response = {
         data: {
-          is_correct: question.correct_option === selectedOption,
+          is_correct: isCorrect,
           correct_option: question.correct_option,
           explanation: question.explanation || "",
+          hint: !isCorrect && isShortResponse ? question.hint || "" : "",
           explanation_video_url: question.explanation_video_url || null,
         },
-      }
-      : await client.answerCheck({ questionId: question.id, choice: selectedOption });
+      };
+    } else {
+      response = isShortResponse
+        ? await client.shortAnswerCheck({ questionId: question.id, answer: selectedAnswer })
+        : await client.answerCheck({ questionId: question.id, choice: selectedAnswer });
+    }
     const result = response.data;
     if (!result || typeof result.is_correct !== "boolean") {
       throw new Error("The answer check did not return a valid result.");
     }
     form.hidden = true;
-    renderAnswerFeedback(question, selectedOption, result, feedback);
+    renderAnswerFeedback(question, selectedAnswer, result, feedback);
     feedback.hidden = false;
     card.classList.add(result.is_correct ? "answer-correct" : "answer-incorrect");
     if (!question.is_code_content) loadLeaderboard().catch(() => {});
@@ -1294,21 +1391,34 @@ async function askAiExplanation(question, selectedOption, result, output, button
   }
 }
 
-function renderAnswerFeedback(question, selectedOption, result, container) {
+function renderAnswerFeedback(question, selectedAnswer, result, container) {
   const correct = Boolean(result.is_correct);
   container.replaceChildren();
   const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
     correct ? "Correct �?nice work." : "Not quite. Review this one.");
   container.append(heading);
   if (!correct) {
-    const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
-    container.append(textElement("p", "correct-answer", `Correct answer: ${result.correct_option}. ${correctChoice}`));
+    if (question.question_type !== "short_response") {
+      const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
+      container.append(textElement("p", "correct-answer", `Correct answer: ${result.correct_option}. ${correctChoice}`));
+    }
   }
   if (result.explanation) {
     const explanation = document.createElement("p");
     explanation.className = "explanation-copy";
     explanation.textContent = result.explanation;
     container.append(explanation);
+  }
+  if (!correct && result.hint && question.question_type === "short_response") {
+    container.append(textElement("p", "correct-answer", `Hint: ${result.hint}`));
+  }
+  if (!correct && question.teaching_image_url) {
+    container.append(textElement("p", "explanation-copy", "Review this teaching image:"));
+    const image = document.createElement("img");
+    image.className = "question-image";
+    image.src = question.teaching_image_url;
+    image.alt = question.topic ? `Teaching image for ${question.topic}` : "Teaching image for this question";
+    container.append(image);
   }
   if (result.explanation_video_path) {
     const video = document.createElement("video");
@@ -1320,18 +1430,40 @@ function renderAnswerFeedback(question, selectedOption, result, container) {
     container.append(video);
   }
   if (result.explanation_video_url) {
-    const link = document.createElement("a");
-    link.className = "video-link";
-    link.href = result.explanation_video_url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Watch the video explanation";
-    container.append(link);
-  }
-  if (selectedOption === result.correct_option && !correct) {
-    container.append(textElement("p", "explanation-copy", "Your answer was recorded as incorrect."));
-  }
+    const videoUrl = new URL(result.explanation_video_url);
+    const host = videoUrl.hostname.toLowerCase().replace(/^www\./, "");
+    let embedUrl = null;
+    if (host === "youtu.be") {
+      embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoUrl.pathname.split("/").filter(Boolean)[0] || "")}`;
+    } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      const videoId = videoUrl.searchParams.get("v")
+        || videoUrl.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/)?.[1];
+      if (videoId) embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+    } else if (host === "vimeo.com" || host === "player.vimeo.com") {
+      const videoId = videoUrl.pathname.match(/\/(?:video\/)?(\d+)/)?.[1];
+      if (videoId) embedUrl = `https://player.vimeo.com/video/${videoId}`;
+    }
 
+    if (/\.(mp4|webm|ogg)$/i.test(videoUrl.pathname)) {
+      const video = document.createElement("video");
+      video.className = "explanation-video";
+      video.controls = true;
+      video.preload = "metadata";
+      video.src = videoUrl.href;
+      video.setAttribute("aria-label", "Teacher's video explanation");
+      container.append(video);
+    } else {
+      const frame = document.createElement("iframe");
+      frame.className = "explanation-video-frame";
+      frame.src = embedUrl || videoUrl.href;
+      frame.title = "Teacher's video explanation";
+      frame.loading = "lazy";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      container.append(frame);
+    }
+  }
   const aiBlock = document.createElement("div");
   aiBlock.className = "ai-explain";
   const actions = document.createElement("div");
@@ -1345,7 +1477,7 @@ function renderAnswerFeedback(question, selectedOption, result, container) {
   aiOutput.hidden = true;
   aiButton.addEventListener("click", () => {
     aiOutput.hidden = false;
-    askAiExplanation(question, selectedOption, result, aiOutput, aiButton);
+    askAiExplanation(question, selectedAnswer, result, aiOutput, aiButton);
   });
   actions.append(aiButton);
   aiBlock.append(actions, aiOutput);
@@ -1360,15 +1492,21 @@ async function openQuestionEditor(question) {
   document.getElementById("question-form-title").textContent = question ? "Edit question" : "Add question";
   document.getElementById("question-submit-label").textContent = question ? "Save changes" : "Save question";
   document.getElementById("question-image-name").textContent = "No file selected";
+  document.getElementById("teaching-image-name").textContent = "No file selected";
   document.getElementById("explanation-video-name").textContent = "No file selected";
   document.getElementById("question-image-hint").textContent = question && question.image_path ? "An image is attached. Choose a new image to replace it." : "";
+  document.getElementById("teaching-image-hint").textContent = question && question.teaching_image_path ? "A teaching image is attached. Choose a new image to replace it." : "";
   document.getElementById("explanation-video-hint").textContent = "";
+  form.elements.question_type.value = question && question.question_type === "short_response" ? "short_response" : "multiple_choice";
+  updateQuestionTypeFields();
   if (question) {
     try {
       const solutionSnapshot = await client.db.collection("question_solutions").doc(question.id).get();
       if (!solutionSnapshot.exists) throw new Error("The answer key is unavailable.");
       const solution = solutionSnapshot.data();
       question.solution = solution;
+      form.elements.question_type.value = question.question_type === "short_response" ? "short_response" : "multiple_choice";
+      updateQuestionTypeFields();
       form.elements.topic.value = question.topic || "";
       form.elements.prompt.value = question.prompt;
       form.elements.choice_a.value = question.choice_a;
@@ -1376,6 +1514,8 @@ async function openQuestionEditor(question) {
       form.elements.choice_c.value = question.choice_c;
       form.elements.choice_d.value = question.choice_d;
       form.elements.correct_option.value = solution.correct_option;
+      form.elements.accepted_answers.value = Array.isArray(solution.accepted_answers) ? solution.accepted_answers.join("\n") : "";
+      form.elements.hint.value = solution.hint || "";
       form.elements.explanation.value = solution.explanation || "";
       form.elements.explanation_url.value = solution.explanation_video_url || "";
       if (solution.explanation_video_path) {
@@ -1398,12 +1538,27 @@ function closeQuestionEditor() {
   form.reset();
   form.hidden = true;
   document.getElementById("question-image-name").textContent = "No file selected";
+  document.getElementById("teaching-image-name").textContent = "No file selected";
   document.getElementById("explanation-video-name").textContent = "No file selected";
   document.getElementById("question-image-hint").textContent = "";
+  document.getElementById("teaching-image-hint").textContent = "";
   document.getElementById("explanation-video-hint").textContent = "";
+  updateQuestionTypeFields();
   showStatus("question-message", "");
 }
 
+function updateQuestionTypeFields() {
+  const isShortResponse = document.getElementById("question-type").value === "short_response";
+  document.getElementById("mcq-fields").hidden = isShortResponse;
+  document.getElementById("short-response-fields").hidden = !isShortResponse;
+  document.querySelectorAll("#mcq-fields input, #mcq-fields select").forEach((field) => {
+    field.required = !isShortResponse;
+  });
+  document.getElementById("accepted-answers").required = isShortResponse;
+  document.getElementById("question-hint").required = isShortResponse;
+}
+
+document.getElementById("question-type").addEventListener("change", updateQuestionTypeFields);
 document.getElementById("new-question-button").addEventListener("click", () => openQuestionEditor(null));
 document.getElementById("cancel-question").addEventListener("click", closeQuestionEditor);
 document.getElementById("question-image").addEventListener("change", (event) => {
@@ -1412,6 +1567,13 @@ document.getElementById("question-image").addEventListener("change", (event) => 
   document.getElementById("question-image-hint").textContent = file
     ? `${formatSize(file.size)} selected`
     : editingQuestion && editingQuestion.image_path ? "An image is attached. Choose a new image to replace it." : "";
+});
+document.getElementById("teaching-image").addEventListener("change", (event) => {
+  const file = event.currentTarget.files[0];
+  document.getElementById("teaching-image-name").textContent = file ? file.name : "No file selected";
+  document.getElementById("teaching-image-hint").textContent = file
+    ? `${formatSize(file.size)} selected`
+    : editingQuestion && editingQuestion.teaching_image_path ? "A teaching image is attached. Choose a new image to replace it." : "";
 });
 document.getElementById("explanation-video").addEventListener("change", (event) => {
   const file = event.currentTarget.files[0];
@@ -1423,17 +1585,21 @@ document.getElementById("explanation-video").addEventListener("change", (event) 
       : "";
 });
 
-async function uploadQuestion(questionId, imageFile, videoFile, videoUrl, oldSolution) {
+async function uploadQuestion(questionId, imageFile, teachingImageFile, videoFile, videoUrl, oldQuestion, oldSolution) {
   const uploaded = [];
-  let imagePath = editingQuestion ? editingQuestion.image_path : null;
-  let imageUrl = editingQuestion ? editingQuestion.image_url : null;
+  let imagePath = oldQuestion ? oldQuestion.image_path : null;
+  let teachingImagePath = oldQuestion ? oldQuestion.teaching_image_path : null;
   let videoPath = oldSolution ? oldSolution.explanation_video_path : null;
   let videoStorageUrl = oldSolution ? oldSolution.explanation_video_storage_url : null;
   try {
     if (imageFile) {
       const media = await uploadMedia(`${currentUser.id}/questions/${questionId}/${newId()}-${safeFileName(imageFile.name)}`, imageFile);
       imagePath = media.path;
-      imageUrl = media.url;
+      uploaded.push(media.path);
+    }
+    if (teachingImageFile) {
+      const media = await uploadMedia(`${currentUser.id}/teaching-images/${questionId}/${newId()}-${safeFileName(teachingImageFile.name)}`, teachingImageFile);
+      teachingImagePath = media.path;
       uploaded.push(media.path);
     }
     if (videoFile) {
@@ -1445,7 +1611,7 @@ async function uploadQuestion(questionId, imageFile, videoFile, videoUrl, oldSol
       videoPath = null;
       videoStorageUrl = null;
     }
-    return { imagePath, imageUrl, videoPath, videoStorageUrl, uploaded };
+    return { imagePath, teachingImagePath, videoPath, videoStorageUrl, uploaded };
   } catch (error) {
     try {
       await removeMedia(uploaded);
@@ -1465,10 +1631,17 @@ document.getElementById("question-form").addEventListener("submit", async (event
   const form = event.currentTarget;
   const data = new FormData(form);
   const imageFile = fileFromForm(data, "image");
+  const teachingImageFile = fileFromForm(data, "teaching_image");
   const videoFile = fileFromForm(data, "video");
   const videoUrl = data.get("explanation_url").trim();
-  if (imageFile && (!imageFile.type.startsWith("image/") || imageFile.size > IMAGE_LIMIT)) {
-    showStatus("question-message", "Choose an image file smaller than 15 MB.", true);
+  if ([imageFile, teachingImageFile].some((file) => file && (!file.type.startsWith("image/") || file.size > IMAGE_LIMIT))) {
+    showStatus("question-message", "Choose image files smaller than 15 MB.", true);
+    return;
+  }
+  const questionType = data.get("question_type");
+  const acceptedAnswers = String(data.get("accepted_answers") || "").split(/\r?\n/).map((answer) => answer.trim()).filter(Boolean);
+  if (questionType === "short_response" && (!acceptedAnswers.length || !String(data.get("hint") || "").trim())) {
+    showStatus("question-message", "Add at least one accepted answer and a hint for short-response questions.", true);
     return;
   }
   if (videoFile && (!["video/mp4", "video/webm"].includes(videoFile.type) || videoFile.size > VIDEO_LIMIT)) {
@@ -1491,6 +1664,7 @@ document.getElementById("question-form").addEventListener("submit", async (event
 
   const questionId = editingQuestion ? editingQuestion.id : newId();
   const oldImagePath = editingQuestion ? editingQuestion.image_path : null;
+  const oldTeachingImagePath = editingQuestion ? editingQuestion.teaching_image_path : null;
   const oldVideoPath = editingQuestion && editingQuestion.solution ? editingQuestion.solution.explanation_video_path : null;
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
@@ -1498,22 +1672,25 @@ document.getElementById("question-form").addEventListener("submit", async (event
   let uploadedPaths = [];
   let saved = false;
   try {
-    const media = await uploadQuestion(questionId, imageFile, videoFile, videoUrl, editingQuestion && editingQuestion.solution);
+    const media = await uploadQuestion(questionId, imageFile, teachingImageFile, videoFile, videoUrl, editingQuestion, editingQuestion && editingQuestion.solution);
     uploadedPaths = media.uploaded;
     const questionRecord = {
       topic: data.get("topic").trim(),
+      question_type: questionType,
       prompt: data.get("prompt").trim(),
       image_path: media.imagePath,
-      image_url: media.imageUrl,
-      choice_a: data.get("choice_a").trim(),
-      choice_b: data.get("choice_b").trim(),
-      choice_c: data.get("choice_c").trim(),
-      choice_d: data.get("choice_d").trim(),
+      teaching_image_path: media.teachingImagePath,
+      choice_a: questionType === "multiple_choice" ? data.get("choice_a").trim() : "",
+      choice_b: questionType === "multiple_choice" ? data.get("choice_b").trim() : "",
+      choice_c: questionType === "multiple_choice" ? data.get("choice_c").trim() : "",
+      choice_d: questionType === "multiple_choice" ? data.get("choice_d").trim() : "",
       created_at: editingQuestion ? editingQuestion.created_at : new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
     const solutionRecord = {
-      correct_option: data.get("correct_option"),
+      correct_option: questionType === "multiple_choice" ? data.get("correct_option") : null,
+      accepted_answers: questionType === "short_response" ? acceptedAnswers : [],
+      hint: questionType === "short_response" ? String(data.get("hint") || "").trim() : "",
       explanation: data.get("explanation").trim(),
       explanation_video_url: videoUrl || null,
       explanation_video_path: media.videoPath,
@@ -1525,6 +1702,7 @@ document.getElementById("question-form").addEventListener("submit", async (event
     closeQuestionEditor();
     const replacedPaths = [
       imageFile && oldImagePath && oldImagePath !== media.imagePath ? oldImagePath : null,
+      teachingImageFile && oldTeachingImagePath && oldTeachingImagePath !== media.teachingImagePath ? oldTeachingImagePath : null,
       (videoFile || videoUrl) && oldVideoPath && oldVideoPath !== media.videoPath ? oldVideoPath : null,
     ];
     try {
@@ -1562,7 +1740,7 @@ async function deleteQuestion(question, button) {
     questions = questions.filter((item) => item.id !== question.id);
     renderQuestions();
     try {
-      await removeMedia([question.image_path, solution && solution.explanation_video_path]);
+      await removeMedia([question.image_path, question.teaching_image_path, solution && solution.explanation_video_path]);
     } catch (cleanupError) {
       showStatus("questions-status", `Question deleted, but its media could not be removed: ${cleanupError.message}`, true);
     }
@@ -1644,7 +1822,8 @@ document.getElementById("login-form").addEventListener("submit", async (event) =
         showStatus("auth-message", "Passwords do not match.", true);
         return;
       }
-      await client.auth.updatePassword(password);
+      const user = await client.auth.updatePassword(password);
+      await syncAuth(user);
       showStatus("auth-message", "Password updated. You are signed in.");
       form.reset();
       window.setTimeout(() => {
@@ -1792,6 +1971,7 @@ async function connectSupabase() {
       db: createSupabaseDatabaseAdapter(supabaseClient),
       storage: createSupabaseStorageAdapter(supabaseClient),
       answerCheck: checkSupabaseAnswer,
+      shortAnswerCheck: checkSupabaseShortAnswer,
       ai: {
         async explain(payload) {
           const result = await supabaseClient.functions.invoke("explain-answer", { body: payload });
