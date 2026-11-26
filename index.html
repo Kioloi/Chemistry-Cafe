@@ -1395,7 +1395,7 @@ function renderAnswerFeedback(question, selectedAnswer, result, container) {
   const correct = Boolean(result.is_correct);
   container.replaceChildren();
   const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
-    correct ? "Correct �?nice work." : "Not quite. Review this one.");
+    correct ? "Correct - nice work!" : "Not quite. Review this one.");
   container.append(heading);
   if (!correct) {
     if (question.question_type !== "short_response") {
