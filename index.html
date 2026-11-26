@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>Chemistry Hub</title>
+    <meta name="theme-color" content="#30231a" />
+    <title>Chemistry Cafe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -109,12 +109,50 @@ button:disabled { cursor: wait; opacity: .65; }
 .page { padding: 35px 0 38px; }
 .home-page { padding: 0; }
 .home-layout {
-  width: min(960px, calc(100% - 48px));
+  width: min(1120px, calc(100% - 48px));
   min-height: calc(100vh - 80px);
   margin: 0 auto;
-  padding: 76px 0 48px;
+  padding: 36px 0 48px;
 }
-.home-title { margin: 0 0 20px; color: var(--ink); font-size: 30px; font-weight: 600; }
+.home-title { margin: 0 0 6px; color: var(--ink); font-size: 30px; font-weight: 600; }
+.home-intro { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+.restaurant-room { position: relative; overflow: hidden; padding: 28px 28px 24px; border: 8px solid #3c271b; border-radius: 12px; background: repeating-linear-gradient(0deg, #a97546 0, #a97546 9px, #b8814d 10px, #b8814d 18px); box-shadow: inset 0 0 0 5px #d5aa72, 0 16px 38px #32251e24; }
+.restaurant-room::before { position: absolute; inset: 0 0 auto; height: 22px; background: #422b1c; content: ""; }
+.restaurant-room::after { position: absolute; inset: auto 0 0; height: 12px; background: #543821; content: ""; }
+.restaurant-sign { position: relative; z-index: 1; width: fit-content; margin: 0 auto 24px; padding: 7px 18px; border: 2px solid #e7bd77; border-radius: 4px; background: #34251d; color: #ffe3a7; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.seat-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(100px, 1fr)); gap: 18px 22px; }
+.seat-button { min-height: 100px; display: grid; place-items: center; gap: 3px; padding: 10px; border: 1px solid #f1d49a; border-radius: 8px; background: #fff7e6eF; color: #53391f; box-shadow: 0 4px 10px #38231645; transition: transform .16s, background .16s; }
+.seat-button:hover, .seat-button.is-selected { transform: translateY(-3px); background: #fff; }
+.seat-icon { width: 43px; height: 32px; display: grid; place-items: center; border: 3px solid #92683f; border-radius: 8px 8px 12px 12px; background: #d7ad72; color: #52351c; font-size: 11px; font-weight: 700; }
+.seat-label { font-size: 11px; font-weight: 700; }
+.seat-counter { margin: 22px 0 0; color: #fff3da; font-size: 11px; text-align: center; }
+.seat-footer { display: flex; justify-content: center; margin-top: 20px; }
+.unit-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.unit-menu-card { position: relative; min-height: 170px; padding: 18px; border: 1px solid #d9c4a4; border-radius: 7px; background: linear-gradient(145deg, #fffdf8, #f8f0e2); color: var(--ink); text-align: left; box-shadow: 0 4px 12px #362b1b10; }
+.unit-menu-card:hover { border-color: #b48b55; transform: translateY(-2px); }
+.unit-menu-card h2 { margin: 0 0 8px; font-size: 17px; }
+.unit-menu-card p { margin: 0; color: var(--muted); font-size: 12px; }
+.unit-question-count { display: inline-block; margin-top: 22px; padding: 5px 9px; border-radius: 999px; background: #efe3cd; color: #6b4c29; font-size: 11px; font-weight: 700; }
+.unit-menu-card .menu-arrow { position: absolute; right: 16px; bottom: 15px; color: #82603a; font-size: 20px; }
+.seat-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.unit-review-block { margin-top: 28px; }
+.unit-review-block h2 { margin: 0 0 10px; font-size: 18px; }
+.challenge-card { margin-top: 20px; padding: 18px; border: 1px solid #dfcfb7; border-radius: 7px; background: #fffaf1; }
+.challenge-card h2 { margin: 0 0 7px; font-size: 18px; }
+.challenge-progress { color: var(--muted); font-size: 12px; }
+.challenge-choice { display: flex; gap: 8px; align-items: flex-start; margin: 7px 0; font-size: 13px; }
+.challenge-question { margin: 12px 0; font-size: 15px; line-height: 1.55; }
+.challenge-question-image { display: block; max-width: min(100%, 520px); max-height: 360px; margin: 12px 0; object-fit: contain; }
+.challenge-answer-form { display: grid; gap: 12px; }
+.challenge-answer-form textarea { min-height: 88px; }
+.challenge-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.challenge-feedback { padding: 8px 0; color: var(--muted); font-size: 13px; }
+.challenge-result { margin-top: 18px; padding: 18px; border: 1px solid #d9dee7; border-radius: 7px; background: #fff; }
+.challenge-result h2 { margin: 0 0 10px; }
+.challenge-result-item { padding: 12px 0; border-top: 1px solid var(--line); }
+.challenge-result-item p { margin: 5px 0; font-size: 12px; line-height: 1.5; }
+.unit-editor { display: flex; gap: 8px; margin: 14px 0; }
+.unit-editor input { flex: 1; min-width: 0; }
 .study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .study-card {
   min-height: 122px;
@@ -331,9 +369,163 @@ button:disabled { cursor: wait; opacity: .65; }
 @media (max-width: 560px) {
   .leaderboard-row { grid-template-columns: 34px 1fr; }
   .leader-score { grid-column: 2; text-align: left; min-width: 0; }
+  .seat-grid { grid-template-columns: repeat(2, minmax(100px, 1fr)); gap: 12px; }
+  .restaurant-room { padding: 28px 14px 20px; }
+  .unit-editor { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Cafe entrance and printed unit menu */
+body { background: #e9e1d4; color: #33271f; }
+.topbar {
+  width: 100%;
+  min-height: 72px;
+  padding: 8px clamp(16px, 4vw, 56px);
+  border: 0;
+  background: #30231a;
+  color: #f5ead7;
+  box-shadow: 0 3px 14px #21170f45;
+}
+.brand { color: #f5ead7; font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: .03em; }
+.brand-mark { width: 42px; height: 42px; }
+.account-controls, .user-panel { gap: 8px; }
+.topbar .button-outline {
+  border-color: #79634f;
+  background: transparent;
+  color: #f5ead7;
+}
+.topbar .button-outline:hover { background: #514031; }
+.user-identity strong { color: #f5ead7; }
+.user-identity small { color: #d7b781; }
+.connection-banner { position: relative; z-index: 3; }
+.home-page.page.active, .menu-page.page.active { animation: none; }
+.home-page { min-height: calc(100vh - 72px); background: radial-gradient(ellipse at 50% 20%, #faf6ef 0, #eee5d7 62%, #e1d3c0 100%); }
+.home-layout {
+  width: min(1320px, calc(100% - 48px));
+  min-height: calc(100vh - 72px);
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  gap: 18px;
+  padding: 18px 0 20px;
+}
+.cafe-welcome { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.cafe-kicker { color: #795b3e; font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+.home-title { margin: 0; color: #38291e; font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 3vw, 34px); font-weight: 400; }
+.home-intro { margin: 0; color: #786c5e; font-family: Georgia, "Times New Roman", serif; font-size: 14px; }
+.floorplan-scroll { min-width: 0; display: grid; place-items: center; overflow-x: auto; overflow-y: hidden; scrollbar-color: #987553 #e0d1bb; }
+.floorplan-canvas { position: relative; width: min(100%, 1160px); aspect-ratio: 12 / 7; flex: 0 0 auto; }
+.cafe-floorplan { display: block; width: 100%; height: 100%; }
+.floorplan-canvas .seat-button {
+  position: absolute;
+  z-index: 2;
+  width: 35px;
+  min-height: 35px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff7e8;
+  border-radius: 50%;
+  background: #63472f;
+  color: #fff3da;
+  box-shadow: 0 2px 9px #28190f72;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  transition: background .18s, transform .18s, box-shadow .18s;
+}
+.floorplan-canvas .seat-button:hover { z-index: 3; transform: translate(-50%, -50%) scale(1.13); background: #9c5e37; }
+.floorplan-canvas .seat-button.is-selected { z-index: 3; transform: translate(-50%, -50%) scale(1.16); border-color: #fff4dc; background: #9f4935; box-shadow: 0 0 0 5px #d69a4d75, 0 4px 12px #28190f72; }
+.cafe-footer { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.cafe-footer .seat-counter { margin: 0; color: #6b5948; font-family: Georgia, "Times New Roman", serif; font-size: 13px; }
+.cafe-footer .button-primary, .menu-page .button-primary {
+  border-color: #8d4831;
+  background: #8d4831;
+  color: #fff9ee;
+}
+.cafe-footer .button-primary:hover, .menu-page .button-primary:hover { border-color: #713823; background: #713823; }
+.menu-page {
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  margin: 0;
+  padding: clamp(22px, 5vh, 52px) 18px;
+  background:
+    radial-gradient(ellipse at 12% 18%, #855b3c70 0 1px, transparent 2px),
+    repeating-linear-gradient(5deg, #785338 0 4px, #855d3f 5px, #765034 9px);
+}
+.menu-paper {
+  width: min(820px, 100%);
+  min-height: 540px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 54px) clamp(22px, 7vw, 76px) 24px;
+  border: 1px solid #c9b18b;
+  outline: 7px solid #f1e5d0;
+  background:
+    linear-gradient(#fffaf0f2, #f8efdfef),
+    repeating-linear-gradient(0deg, transparent 0 4px, #a87d4820 5px);
+  box-shadow: 0 15px 48px #29190e66, inset 0 0 0 1px #fffdf6;
+}
+.menu-topline { min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.menu-topline .back-link { color: #70573f; font-family: Georgia, "Times New Roman", serif; }
+.menu-topline .form-hint { color: #795b3e; }
+.menu-title-block { padding: 20px 0 13px; text-align: center; }
+.menu-title-block h1 { margin: 8px 0; color: #39291e; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 6vw, 50px); font-weight: 400; }
+.menu-title-block p { margin: 0 auto; max-width: 470px; color: #73614e; font-family: Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.65; }
+.menu-ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; color: #9a6d3f; }
+.menu-ornament span { width: 72px; height: 1px; background: #b69a72; }
+.menu-page .unit-editor { margin: 12px 0 18px; }
+.menu-page .unit-editor input { border-color: #cbb99d; background: #fffdf8; }
+.menu-page .unit-menu { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 8px; border-top: 1px solid #cdb998; }
+.menu-page .unit-menu-card {
+  min-height: 90px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 5px;
+  border: 0;
+  border-bottom: 1px dashed #c3ad8b;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #39291e;
+  text-align: left;
+}
+.menu-page .unit-menu-card:hover { transform: none; background: #eee1cb80; }
+.unit-menu-number { color: #9a7550; font-family: Georgia, "Times New Roman", serif; font-size: 14px; }
+.menu-unit-copy { min-width: 0; }
+.menu-page .unit-menu-card h2 { margin: 0; color: #3c2b1f; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 400; }
+.menu-page .unit-menu-card p { margin: 4px 0 0; color: #84715b; font-family: Georgia, "Times New Roman", serif; font-size: 12px; }
+.menu-page .unit-question-count { margin: 0; padding: 0; background: transparent; color: #765a3d; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.menu-page .unit-menu-card .menu-arrow { position: static; color: #936c43; font-size: 21px; }
+.menu-page .empty-state { padding: 26px 8px; color: #6d5944; text-align: center; }
+.menu-footer { margin-top: 28px; color: #937859; font-size: 9px; letter-spacing: .2em; text-align: center; }
+@media (max-width: 760px) {
+  .home-layout { width: calc(100% - 28px); min-height: calc(100vh - 72px); }
+  .cafe-welcome { display: block; padding: 4px 4px 8px; }
+  .cafe-kicker { display: block; margin-bottom: 5px; }
+  .home-intro { margin-top: 3px; }
+  .floorplan-scroll { display: block; overflow: visible; }
+  .floorplan-canvas { width: 100%; max-width: none; }
+  .floorplan-canvas .seat-button { width: 30px; min-height: 30px; border-width: 2px; font-size: 11px; }
+  .cafe-footer { flex-wrap: wrap; gap: 9px; padding: 5px 0; }
+  .menu-page .unit-menu-card { grid-template-columns: 28px minmax(0, 1fr) auto 15px; gap: 8px; }
+  .menu-page .unit-menu-card h2 { font-size: 16px; }
+  .menu-page .unit-menu-card p { font-size: 11px; }
+  .menu-page .unit-question-count { font-size: 9px; }
+}
+@media (max-width: 440px) {
+  .topbar { min-height: 64px; padding: 7px 12px; }
+  .brand { gap: 6px; font-size: 18px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .account-controls { gap: 5px; }
+  .account-controls .button { padding: 0 8px; font-size: 10px; }
+  .home-page, .home-layout, .menu-page { min-height: calc(100vh - 64px); }
+  .home-layout { padding-top: 14px; }
+  .floorplan-canvas { width: 100%; }
+  .cafe-footer .seat-counter { width: 100%; text-align: center; }
 }
 
     </style>
@@ -343,10 +535,15 @@ button:disabled { cursor: wait; opacity: .65; }
     <div class="app-shell">
       <header class="topbar">
         <div class="brand">
-          <img class="brand-mark" src="chemistry-hub-logo.png" alt="" />
-          <span>Chemistry Hub</span>
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M13 11h22v4l-3 3v15a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8V18l-2-3z" fill="#f3e8d1" stroke="#382a20" stroke-width="2"/>
+            <path d="M17 27h14v6a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#9d6841"/>
+            <path d="M17 15h14M21 7c-2 2 2 3 0 5m7-5c-2 2 2 3 0 5" fill="none" stroke="#f3e8d1" stroke-linecap="round" stroke-width="2"/>
+          </svg>
+          <span>Chemistry Cafe</span>
         </div>
         <div class="account-controls">
+          <button class="button button-outline button-small" id="header-leaderboard" type="button">Leaderboard</button>
           <button class="button button-outline teacher-login" id="login-open" type="button">Sign in</button>
           <div class="user-panel" id="user-panel" hidden>
             <span class="user-identity"><strong id="user-email"></strong><small id="user-role"></small></span>
@@ -360,32 +557,183 @@ button:disabled { cursor: wait; opacity: .65; }
       <main>
         <section class="page home-page active" id="home-page">
           <div class="home-layout">
-            <h1 class="home-title">Study</h1>
-            <div class="study-grid">
-              <button class="study-card" type="button" data-page="units">
-                <strong>Unit review</strong>
-                <span>Class files and notes</span>
-              </button>
-              <button class="study-card" type="button" data-page="questions">
-                <strong>Regents questions</strong>
-                <span>Practice questions</span>
-              </button>
-              <button class="study-card" type="button" data-page="leaderboard">
-                <strong>Leaderboard</strong>
-                <span>Top scores and progress</span>
-              </button>
+            <div class="cafe-welcome">
+              <span class="cafe-kicker">CHEMISTRY CAFE · TABLE SERVICE</span>
+              <h1 class="home-title">Find your seat</h1>
+              <p class="home-intro">Choose a table, then browse today's study menu.</p>
+            </div>
+            <div class="floorplan-scroll">
+              <div class="floorplan-canvas">
+                <svg class="cafe-floorplan" viewBox="0 0 1200 700" role="img" aria-labelledby="cafe-plan-title cafe-plan-desc">
+                  <title id="cafe-plan-title">Top-down floor plan of Chemistry Cafe</title>
+                  <desc id="cafe-plan-desc">A warm wood cafe with a curved counter, round tables, booth seating, windows, and plants.</desc>
+                  <defs>
+                    <pattern id="cafe-wood" width="180" height="42" patternUnits="userSpaceOnUse">
+                      <rect width="180" height="42" fill="#aa744b"/>
+                      <path d="M0 1h180M0 40h180M48 1v19m68 0v20m38-40v20M12 20h150" stroke="#70492f" stroke-opacity=".35" stroke-width="2"/>
+                      <path d="M8 9h52m18 0h44m-96 22h42m49 0h42" stroke="#d6aa73" stroke-opacity=".3" stroke-width="3"/>
+                    </pattern>
+                    <linearGradient id="cafe-counter" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#f6eee0"/>
+                      <stop offset=".48" stop-color="#d8c6a9"/>
+                      <stop offset="1" stop-color="#a88e6e"/>
+                    </linearGradient>
+                    <linearGradient id="cafe-booth" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#eadcc4"/>
+                      <stop offset="1" stop-color="#b99b77"/>
+                    </linearGradient>
+                    <radialGradient id="cafe-table">
+                      <stop offset="0" stop-color="#e7c797"/>
+                      <stop offset="1" stop-color="#9b6840"/>
+                    </radialGradient>
+                    <filter id="cafe-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#392417" flood-opacity=".28"/>
+                    </filter>
+                    <g id="cafe-table-set">
+                      <ellipse cx="0" cy="8" rx="60" ry="55" fill="#4a3022" opacity=".22"/>
+                      <circle r="53" fill="url(#cafe-table)" stroke="#65432c" stroke-width="5"/>
+                      <circle r="45" fill="none" stroke="#e9c997" stroke-opacity=".72" stroke-width="2"/>
+                      <circle cx="0" cy="-2" r="7" fill="#fbf4e7"/>
+                      <path d="M-25 34h50" stroke="#61432f" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <g id="cafe-plant">
+                      <circle r="13" fill="#b8794f"/>
+                      <path d="M0 3C-15-2-18-15-8-17-2-12 0-5 0 3m1 0C11-10 22-8 18 2 13 6 6 5 1 3m-2 1C-11 17-22 13-16 4-11 1-5 2-2 4m3 0C-2-12 7-20 12-12 12-6 7 0 1 4m-2 0C5 13 1 23-8 18-11 13-8 7-2 4" fill="#49764c"/>
+                      <circle cy="3" r="3" fill="#e1bd7b"/>
+                    </g>
+                  </defs>
+                  <rect x="24" y="22" width="1152" height="656" rx="28" fill="#4b392b" opacity=".16" filter="url(#cafe-shadow)"/>
+                  <rect x="30" y="22" width="1140" height="650" rx="18" fill="#e8e0d1" stroke="#6b5540" stroke-width="8"/>
+                  <rect x="58" y="50" width="1084" height="594" rx="8" fill="url(#cafe-wood)" stroke="#f0e2c9" stroke-width="8"/>
+                  <path d="M60 55h1080M60 638h1080" stroke="#f5eee2" stroke-width="10"/>
+                  <g opacity=".95">
+                    <rect x="152" y="27" width="120" height="29" rx="4" fill="#a9c1c0" stroke="#6e655c" stroke-width="6"/>
+                    <path d="M212 30v22M810 30v22" stroke="#f4ead8" stroke-width="5"/>
+                    <rect x="796" y="27" width="120" height="29" rx="4" fill="#a9c1c0" stroke="#6e655c" stroke-width="6"/>
+                    <rect x="1000" y="27" width="112" height="29" rx="4" fill="#a9c1c0" stroke="#6e655c" stroke-width="6"/>
+                  </g>
+                  <g filter="url(#cafe-shadow)">
+                    <path d="M347 153C214 153 126 232 126 350s88 197 221 197h20v-61h-24c-93 0-151-53-151-136s58-136 151-136h24v-61z" fill="#493225"/>
+                    <path d="M350 168C226 168 146 239 146 350s80 182 204 182h8v-34h-12c-103 0-166-57-166-148s63-148 166-148h12v-34z" fill="url(#cafe-counter)" stroke="#f5e8d1" stroke-width="6"/>
+                    <path d="M337 188C244 188 182 248 182 350s62 162 155 162h17v-17h-15c-83 0-137-53-137-145s54-145 137-145h15v-17z" fill="#704a31"/>
+                    <path d="M333 207C255 207 204 259 204 350s51 143 129 143h28v-27h-25c-66 0-105-42-105-116s39-116 105-116h25v-27z" fill="#d7bb8e"/>
+                    <path d="M210 265c21-26 48-37 84-37m-84 207c22 27 49 37 84 37" fill="none" stroke="#fff5e3" stroke-opacity=".62" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="224" y="302" width="82" height="68" rx="10" fill="#514437" stroke="#d7c6a9" stroke-width="5"/>
+                    <rect x="236" y="314" width="58" height="28" rx="4" fill="#b9b09b"/>
+                    <path d="M244 354h42m-31 10h20" stroke="#e9ddc9" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="226" y="400" width="30" height="22" rx="5" fill="#f5eee2" stroke="#9e8264" stroke-width="3"/>
+                    <path d="M256 404c9 0 10 14 0 14m-25-18v4" fill="none" stroke="#9e8264" stroke-width="3"/>
+                    <rect x="270" y="411" width="30" height="22" rx="5" fill="#f5eee2" stroke="#9e8264" stroke-width="3"/>
+                    <path d="M300 415c9 0 10 14 0 14m-25-18v4" fill="none" stroke="#9e8264" stroke-width="3"/>
+                    <rect x="208" y="468" width="104" height="21" rx="10" fill="#7e5638"/>
+                  </g>
+                  <g fill="#65513f" stroke="#d2c0a3" stroke-width="6">
+                    <rect x="394" y="214" width="52" height="44" rx="14"/>
+                    <rect x="407" y="322" width="52" height="44" rx="14"/>
+                    <rect x="394" y="430" width="52" height="44" rx="14"/>
+                  </g>
+                  <g filter="url(#cafe-shadow)">
+                    <g transform="translate(664 198)"><use href="#cafe-table-set"/></g>
+                    <g transform="translate(664 354)"><use href="#cafe-table-set"/></g>
+                    <g transform="translate(664 510)"><use href="#cafe-table-set"/></g>
+                  </g>
+                  <g fill="#d9c8ac" stroke="#77593f" stroke-width="5">
+                    <rect x="642" y="112" width="44" height="38" rx="13"/>
+                    <rect x="642" y="246" width="44" height="38" rx="13"/>
+                    <rect x="642" y="268" width="44" height="38" rx="13"/>
+                    <rect x="642" y="402" width="44" height="38" rx="13"/>
+                    <rect x="642" y="424" width="44" height="38" rx="13"/>
+                    <rect x="642" y="558" width="44" height="38" rx="13"/>
+                    <rect x="558" y="176" width="40" height="44" rx="13"/>
+                    <rect x="730" y="176" width="40" height="44" rx="13"/>
+                    <rect x="558" y="332" width="40" height="44" rx="13"/>
+                    <rect x="730" y="332" width="40" height="44" rx="13"/>
+                    <rect x="558" y="488" width="40" height="44" rx="13"/>
+                    <rect x="730" y="488" width="40" height="44" rx="13"/>
+                  </g>
+                  <g filter="url(#cafe-shadow)">
+                    <g>
+                      <rect x="906" y="104" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="132" width="186" height="70" rx="18" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                      <rect x="930" y="146" width="138" height="40" rx="12" fill="#ddcbb0"/>
+                      <rect x="906" y="255" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="283" width="186" height="70" rx="18" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                      <rect x="930" y="297" width="138" height="40" rx="12" fill="#ddcbb0"/>
+                      <rect x="906" y="406" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="434" width="186" height="70" rx="18" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                      <rect x="930" y="448" width="138" height="40" rx="12" fill="#ddcbb0"/>
+                      <rect x="906" y="557" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="585" width="186" height="42" rx="16" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                    </g>
+                    <g fill="#604c3b">
+                      <rect x="827" y="145" width="58" height="58" rx="7"/><rect x="827" y="296" width="58" height="58" rx="7"/><rect x="827" y="447" width="58" height="58" rx="7"/>
+                    </g>
+                    <g fill="#ba9970" stroke="#eee0c8" stroke-width="5">
+                      <rect x="839" y="157" width="34" height="34" rx="5"/><rect x="839" y="308" width="34" height="34" rx="5"/><rect x="839" y="459" width="34" height="34" rx="5"/>
+                    </g>
+                  </g>
+                  <g transform="translate(111 112)"><use href="#cafe-plant"/></g>
+                  <g transform="translate(1103 532)"><use href="#cafe-plant"/></g>
+                  <g transform="translate(548 586)"><use href="#cafe-plant"/></g>
+                  <path d="M500 650v22m195-22v22" stroke="#49382b" stroke-width="7"/>
+                  <path d="M512 650h171" stroke="#efe5d7" stroke-width="7"/>
+                  <text x="60" y="87" fill="#f6e8cd" font-size="17" font-family="Georgia,serif" letter-spacing="3">CHEMISTRY CAFE</text>
+                  <text x="1002" y="86" fill="#f6e8cd" font-size="12" font-family="Georgia,serif" letter-spacing="2">EST. 2025</text>
+                </svg>
+                <button class="seat-button" type="button" data-seat="1" aria-label="Choose seat 1 at the counter" aria-pressed="false" style="left:35%;top:32%"><span>1</span></button>
+                <button class="seat-button" type="button" data-seat="2" aria-label="Choose seat 2 at the counter" aria-pressed="false" style="left:35%;top:50%"><span>2</span></button>
+                <button class="seat-button" type="button" data-seat="3" aria-label="Choose seat 3 at the counter" aria-pressed="false" style="left:35%;top:68%"><span>3</span></button>
+                <button class="seat-button" type="button" data-seat="4" aria-label="Choose seat 4 at the first table" aria-pressed="false" style="left:47%;top:28%"><span>4</span></button>
+                <button class="seat-button" type="button" data-seat="5" aria-label="Choose seat 5 at the first table" aria-pressed="false" style="left:63%;top:28%"><span>5</span></button>
+                <button class="seat-button" type="button" data-seat="6" aria-label="Choose seat 6 at the second table" aria-pressed="false" style="left:47%;top:51%"><span>6</span></button>
+                <button class="seat-button" type="button" data-seat="7" aria-label="Choose seat 7 at the second table" aria-pressed="false" style="left:63%;top:51%"><span>7</span></button>
+                <button class="seat-button" type="button" data-seat="8" aria-label="Choose seat 8 by the booths" aria-pressed="false" style="left:78%;top:72%"><span>8</span></button>
+              </div>
+            </div>
+            <div class="cafe-footer">
+              <p class="seat-counter" id="seat-counter">Select a seat to begin. Seats are personal, not reserved.</p>
+              <button class="button button-primary" id="enter-menu" type="button" disabled>Browse today's menu <span aria-hidden="true">→</span></button>
             </div>
           </div>
         </section>
 
-        <section class="page workspace-page" id="units-page" aria-labelledby="units-title" hidden>
-          <button class="back-link" type="button" data-page="home">← Back to home</button>
-          <div class="workspace-heading">
-            <h1 id="units-title">Unit review</h1>
+        <section class="page menu-page" id="menu-page" aria-labelledby="menu-title" hidden>
+          <div class="menu-paper">
+            <div class="menu-topline">
+              <button class="back-link" type="button" data-page="home">← Cafe floor</button>
+              <span class="form-hint" id="menu-seat-label"></span>
+              <button class="button button-outline button-small" id="open-question-bank" type="button" hidden>Question bank</button>
+            </div>
+            <div class="menu-title-block">
+              <span class="cafe-kicker">CHEMISTRY CAFE · STUDY MENU</span>
+              <h1 id="menu-title">Today's menu</h1>
+              <p>Choose a unit to review. When you are ready, check out with a 10-question challenge.</p>
+              <div class="menu-ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
+            </div>
+            <p class="form-message page-status" id="menu-status" role="status" aria-live="polite"></p>
+            <form class="unit-editor" id="unit-form" hidden>
+              <input id="unit-name" type="text" maxlength="100" placeholder="Add a new study special" aria-label="New unit name" required />
+              <button class="button button-primary" type="submit">Add to menu</button>
+            </form>
+            <div class="unit-menu" id="unit-menu-list"><div class="empty-state"><strong>Preparing today's menu…</strong></div></div>
+            <footer class="menu-footer">PREPARED FRESH FOR CURIOUS MINDS</footer>
           </div>
+        </section>
+
+        <section class="page workspace-page" id="unit-study-page" aria-labelledby="unit-study-title" hidden>
+          <div class="seat-toolbar">
+            <button class="back-link" type="button" data-page="menu">← Back to menu</button>
+            <span class="form-hint" id="study-seat-label"></span>
+          </div>
+          <div class="workspace-heading">
+            <h1 id="unit-study-title">Unit review</h1>
+          </div>
+          <p class="form-message page-status" id="unit-study-status" role="status" aria-live="polite"></p>
           <div class="resource-layout">
             <form class="editor-card resource-editor" id="resource-form" hidden>
               <div class="form-heading"><h2>Add a file</h2></div>
+              <label for="resource-unit">Unit</label>
+              <select id="resource-unit" name="unit_id" required></select>
               <label for="resource-title">Display name <span class="optional">(optional)</span></label>
               <input id="resource-title" name="title" type="text" placeholder="e.g. Atomic structure slides" maxlength="120" />
               <label for="resource-file">PowerPoint or PDF</label>
@@ -394,10 +742,24 @@ button:disabled { cursor: wait; opacity: .65; }
               <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file <span aria-hidden="true">→</span></button></div>
             </form>
             <section class="saved-section resource-list-section" aria-labelledby="resource-list-title">
-              <div class="saved-heading"><h2 id="resource-list-title">Files</h2><span class="count-badge" id="resource-count">0</span></div>
+              <div class="saved-heading"><h2 id="resource-list-title">Study materials</h2><span class="count-badge" id="resource-count">0</span></div>
               <p class="form-message" id="resource-status" role="status" aria-live="polite"></p>
               <div class="resource-list" id="resource-list"><div class="empty-state"><strong>Loading files...</strong></div></div>
             </section>
+          </div>
+          <section class="unit-review-block" aria-labelledby="unit-questions-title">
+            <div class="question-list-intro"><h2 id="unit-questions-title">Review questions</h2><span class="count-badge" id="unit-question-count">0</span></div>
+            <div class="question-list" id="unit-questions-list"><div class="empty-state"><strong>Choose a unit to review.</strong></div></div>
+          </section>
+          <section class="challenge-card" id="challenge-card" hidden aria-labelledby="challenge-title">
+            <h2 id="challenge-title">Unit checkout challenge</h2>
+            <p class="challenge-progress" id="challenge-progress"></p>
+            <div id="challenge-content"></div>
+            <div class="challenge-result" id="challenge-result" hidden></div>
+          </section>
+          <div class="unit-challenge-action">
+            <button class="button button-primary" id="start-challenge" type="button">Checkout: start 10-question challenge</button>
+            <p class="form-hint" id="challenge-eligibility"></p>
           </div>
         </section>
 
@@ -407,12 +769,15 @@ button:disabled { cursor: wait; opacity: .65; }
             <h1 id="questions-title">Regents questions</h1>
             <button class="button button-primary" id="new-question-button" type="button" hidden>Add question</button>
           </div>
+          <p class="form-message page-status" id="bank-status">Teacher question bank: add questions and assign each to one unit.</p>
           <form class="editor-card question-editor" id="question-form" hidden>
             <div class="form-heading"><h2 id="question-form-title">Add question</h2></div>
             <div class="question-form-grid">
               <div class="question-fields">
                 <label for="question-topic">Unit or topic <span class="optional">(optional)</span></label>
                 <input id="question-topic" name="topic" type="text" placeholder="e.g. Chemical bonding" maxlength="80" />
+                <label for="question-unit">Unit</label>
+                <select id="question-unit" name="unit_id" required></select>
                 <label for="question-type">Question type</label>
                 <select id="question-type" name="question_type"><option value="multiple_choice">Multiple choice</option><option value="short_response">Short response</option></select>
                 <label for="question-prompt">Question</label>
@@ -439,7 +804,7 @@ button:disabled { cursor: wait; opacity: .65; }
                 <div id="short-response-fields" hidden>
                   <label for="accepted-answers">Accepted answers <span class="optional">one per line</span></label>
                   <textarea id="accepted-answers" name="accepted_answers" rows="3" maxlength="2000" placeholder="Example: NaCl&#10;sodium chloride"></textarea>
-                  <p class="form-hint">Answers are checked without regard to capitalization or spaces at the beginning/end.</p>
+                  <p class="form-hint">Capitalization matters. Leading and trailing spaces are ignored.</p>
                   <label for="question-hint">Hint shown only after an incorrect answer</label>
                   <textarea id="question-hint" name="hint" rows="3" maxlength="500" placeholder="Give a small clue, not the answer."></textarea>
                 </div>
@@ -523,10 +888,12 @@ const RESOURCE_LIMIT = 50 * 1024 * 1024;
 const VIDEO_LIMIT = 100 * 1024 * 1024;
 const pages = {
   home: document.getElementById("home-page"),
-  units: document.getElementById("units-page"),
+  menu: document.getElementById("menu-page"),
+  unitStudy: document.getElementById("unit-study-page"),
   questions: document.getElementById("questions-page"),
   leaderboard: document.getElementById("leaderboard-page"),
 };
+const DEFAULT_UNIT_ID = "00000000-0000-4000-8000-000000000001";
 let client = null;
 let currentUser = null;
 let currentProfile = null;
@@ -535,6 +902,10 @@ let authMode = "signin";
 let questionLoadRevision = 0;
 let resources = [];
 let questions = [];
+let units = [];
+let selectedUnit = null;
+let selectedSeat = null;
+let activeChallenge = null;
 let editingQuestion = null;
 let codeContent = { resources: [], questions: [] };
 let codeContentError = null;
@@ -567,6 +938,7 @@ function readCodeContent() {
     const fileName = resource.file_name || new URL(fileUrl).pathname.split("/").pop() || resource.title;
     return {
       ...resource,
+      unit_id: resource.unit_id || DEFAULT_UNIT_ID,
       id: `code-resource-${resource.id}`,
       title: resource.title || fileName,
       file_name: fileName,
@@ -587,6 +959,7 @@ function readCodeContent() {
     const codeQuestion = {
       ...question,
       id: `code-question-${question.id}`,
+      unit_id: question.unit_id || DEFAULT_UNIT_ID,
       question_type: questionType,
       correct_option: correctOption,
       image_url: question.image ? contentFileUrl(question.image, `Code question "${question.id}" image`) : null,
@@ -634,6 +1007,7 @@ function createSupabaseDatabaseAdapter(supabaseClient) {
           file_path: record.file_path,
           file_name: record.file_name,
           file_type: record.file_type,
+          unit_id: record.unit_id,
           created_by: currentUser.id,
         }));
       },
@@ -749,13 +1123,18 @@ function showStatus(id, message, isError = false) {
 }
 
 function showPage(name) {
+  if (name === "questions" && !isTeacher) {
+    showPage("menu");
+    return;
+  }
   Object.entries(pages).forEach(([pageName, page]) => {
     const active = pageName === name;
     page.hidden = !active;
     page.classList.toggle("active", active);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (name === "units") renderResources();
+  if (name === "menu") renderUnitMenu();
+  if (name === "unitStudy") renderUnitStudy();
   if (name === "questions") renderQuestions();
   if (name === "leaderboard") loadLeaderboard();
 }
@@ -766,6 +1145,336 @@ document.querySelectorAll("[data-page]").forEach((button) => {
     showPage(button.dataset.page);
   });
 });
+
+document.getElementById("header-leaderboard").addEventListener("click", () => showPage("leaderboard"));
+document.getElementById("open-question-bank").addEventListener("click", () => {
+  if (isTeacher) showPage("questions");
+});
+document.getElementById("enter-menu").addEventListener("click", () => showPage("menu"));
+function applySeatSelection(seatNumber) {
+  selectedSeat = Number(seatNumber) || null;
+  document.querySelectorAll(".seat-button").forEach((seat) => {
+    const isSelected = Number(seat.dataset.seat) === selectedSeat;
+    seat.classList.toggle("is-selected", isSelected);
+    seat.setAttribute("aria-pressed", String(isSelected));
+  });
+  document.getElementById("enter-menu").disabled = !selectedSeat;
+  if (selectedSeat) {
+    document.getElementById("seat-counter").textContent = `Seat ${selectedSeat} is yours. Other students may choose the same seat.`;
+    document.getElementById("menu-seat-label").textContent = `Your seat: ${selectedSeat}`;
+    document.getElementById("study-seat-label").textContent = `Your seat: ${selectedSeat}`;
+  }
+}
+document.querySelectorAll(".seat-button").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const seatNumber = Number(button.dataset.seat);
+    applySeatSelection(seatNumber);
+    try {
+      window.localStorage.setItem("chemistryCafeSeat", String(seatNumber));
+      if (currentUser) {
+        throwIfSupabaseError(await client.supabase.from("profiles")
+          .update({ seat_number: seatNumber }).eq("id", currentUser.id));
+      }
+    } catch (error) {
+      document.getElementById("seat-counter").textContent = `Could not save your seat: ${error.message}`;
+    }
+  });
+});
+
+document.getElementById("unit-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!client || !isTeacher || !currentUser) return;
+  const input = document.getElementById("unit-name");
+  const name = input.value.trim();
+  if (!name) return;
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled = true;
+  showStatus("menu-status", "");
+  try {
+    const result = await client.supabase.from("units").insert({
+      name,
+      created_by: currentUser.id,
+    });
+    throwIfSupabaseError(result);
+    input.value = "";
+    await loadUnits();
+  } catch (error) {
+    showStatus("menu-status", `Could not add unit: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function openUnit(unit) {
+  selectedUnit = unit;
+  document.getElementById("unit-study-title").textContent = unit.name;
+  document.getElementById("unit-questions-title").textContent = `${unit.name} review questions`;
+  document.getElementById("challenge-title").textContent = `${unit.name} checkout challenge`;
+  document.getElementById("challenge-card").hidden = true;
+  document.getElementById("start-challenge").disabled = false;
+  document.getElementById("start-challenge").hidden = false;
+  document.getElementById("challenge-content").replaceChildren();
+  document.getElementById("challenge-result").replaceChildren();
+  document.getElementById("challenge-result").hidden = true;
+  activeChallenge = null;
+  showPage("unitStudy");
+}
+
+function renderUnitMenu() {
+  const list = document.getElementById("unit-menu-list");
+  if (!list) return;
+  const form = document.getElementById("unit-form");
+  form.hidden = !isTeacher;
+  if (!units.length) {
+    list.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.append(textElement("strong", "", "No units yet"));
+    if (isTeacher) empty.append(textElement("p", "", "Add a unit to create the study menu."));
+    list.append(empty);
+    return;
+  }
+  list.replaceChildren(...units.map((unit, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "unit-menu-card";
+    const number = textElement("span", "unit-menu-number", String(index + 1).padStart(2, "0"));
+    const copy = document.createElement("span");
+    copy.className = "menu-unit-copy";
+    const title = document.createElement("h2");
+    title.textContent = unit.name;
+    const description = document.createElement("p");
+    description.textContent = "Review the notes, then try the Regents questions.";
+    const count = document.createElement("span");
+    count.className = "unit-question-count";
+    const questionCount = questions.filter((question) => question.unit_id === unit.id && isValidQuestion(question)).length;
+    count.textContent = `${questionCount} ${questionCount === 1 ? "QUESTION" : "QUESTIONS"}`;
+    copy.append(title, description);
+    card.append(number, copy, count, textElement("span", "menu-arrow", "›"));
+    card.addEventListener("click", () => openUnit(unit));
+    return card;
+  }));
+}
+
+function renderUnitStudy() {
+  if (!selectedUnit) return;
+  document.getElementById("resource-form").hidden = !isTeacher;
+  const unitResources = resources.filter((resource) => resource.unit_id === selectedUnit.id);
+  const resourceList = document.getElementById("resource-list");
+  const resourceCount = document.getElementById("resource-count");
+  resourceCount.textContent = String(unitResources.length);
+  if (unitResources.length) resourceList.replaceChildren(...unitResources.map(createResourceCard));
+  else setEmpty(resourceList, null, "No study materials for this unit yet", isTeacher ? "Upload a file for this unit above." : "");
+
+  const unitQuestions = questions.filter((question) => question.unit_id === selectedUnit.id && isValidQuestion(question));
+  const questionList = document.getElementById("unit-questions-list");
+  const questionCount = document.getElementById("unit-question-count");
+  questionCount.textContent = String(unitQuestions.length);
+  if (unitQuestions.length) questionList.replaceChildren(...unitQuestions.map(createQuestionCard));
+  else setEmpty(questionList, null, "No review questions for this unit yet", "");
+
+  const challengeButton = document.getElementById("start-challenge");
+  const challengeQuestionCount = unitQuestions.filter((question) => !question.is_code_content).length;
+  const challengeEligible = challengeQuestionCount >= 10;
+  challengeButton.disabled = !challengeEligible || !currentUser;
+  document.getElementById("challenge-eligibility").textContent = !currentUser
+    ? "Sign in to take a scored challenge."
+    : challengeEligible
+      ? "Answer 10 questions. Score 9 or more to earn the unit point."
+      : `${10 - challengeQuestionCount} more complete questions needed to unlock checkout.`;
+  updateUnitSelects();
+}
+
+function renderChallengeQuestion() {
+  const content = document.getElementById("challenge-content");
+  const progress = document.getElementById("challenge-progress");
+  const challenge = activeChallenge;
+  if (!challenge) return;
+  const question = challenge.questions[challenge.index];
+  if (!question) {
+    progress.textContent = "All 10 answers are submitted. Check out to see your score and explanations.";
+    content.replaceChildren();
+    const finish = document.createElement("button");
+    finish.className = "button button-primary";
+    finish.type = "button";
+    finish.textContent = "Check out and see results";
+    finish.addEventListener("click", finishUnitChallenge);
+    const actions = document.createElement("div");
+    actions.className = "challenge-actions";
+    actions.append(finish);
+    content.append(actions);
+    return;
+  }
+  progress.textContent = `Question ${challenge.index + 1} of ${challenge.questions.length}`;
+  content.replaceChildren();
+  const prompt = textElement("p", "challenge-question", question.prompt);
+  content.append(prompt);
+  if (question.image_url) {
+    const image = document.createElement("img");
+    image.className = "challenge-question-image";
+    image.src = question.image_url;
+    image.alt = question.topic ? `Question image for ${question.topic}` : "Question image";
+    content.append(image);
+  }
+  const form = document.createElement("form");
+  form.className = "challenge-answer-form";
+  if (question.question_type === "short_response") {
+    const answer = document.createElement("textarea");
+    answer.name = "answer";
+    answer.maxLength = 1000;
+    answer.required = true;
+    answer.setAttribute("aria-label", "Short response");
+    form.append(answer);
+  } else {
+    ["a", "b", "c", "d"].forEach((letter) => {
+      const label = document.createElement("label");
+      label.className = "challenge-choice";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "answer";
+      radio.value = letter.toUpperCase();
+      radio.required = true;
+      label.append(radio, textElement("span", "", `${letter.toUpperCase()}. ${question[`choice_${letter}`] || ""}`));
+      form.append(label);
+    });
+  }
+  const submit = document.createElement("button");
+  submit.className = "button button-primary";
+  submit.type = "submit";
+  submit.textContent = "Submit answer";
+  const actions = document.createElement("div");
+  actions.className = "challenge-actions";
+  actions.append(submit);
+  form.append(actions);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const selected = question.question_type === "short_response"
+      ? String(form.elements.answer.value || "").trim()
+      : String(new FormData(form).get("answer") || "");
+    if (!selected) return;
+    submit.disabled = true;
+    showStatus("unit-study-status", "");
+    try {
+      const result = throwIfSupabaseError(await client.supabase.rpc("submit_unit_challenge_answer", {
+        p_challenge_id: challenge.challenge_id,
+        p_question_id: question.id,
+        p_answer: selected,
+      }));
+      if (Number(result.answered_count) !== challenge.index + 1) {
+        throw new Error("The challenge did not record the expected answer.");
+      }
+      challenge.index += 1;
+      renderChallengeQuestion();
+    } catch (error) {
+      showStatus("unit-study-status", `Could not submit this challenge answer: ${error.message}`, true);
+      submit.disabled = false;
+    }
+  });
+  content.append(form);
+}
+
+async function startUnitChallenge() {
+  if (!client || !currentUser || !selectedUnit || activeChallenge) return;
+  const button = document.getElementById("start-challenge");
+  button.disabled = true;
+  showStatus("unit-study-status", "");
+  try {
+    const data = throwIfSupabaseError(await client.supabase.rpc("start_unit_challenge", {
+      p_unit_id: selectedUnit.id,
+    }));
+    if (!data || !Array.isArray(data.questions) || data.questions.length !== 10 || !data.challenge_id) {
+      throw new Error("The server returned an invalid challenge.");
+    }
+    const questionsWithImages = await Promise.all(data.questions.map(async (question) => ({
+      ...question,
+      image_url: question.image_path ? await localMediaUrl(question.image_path) : null,
+    })));
+    activeChallenge = {
+      challenge_id: data.challenge_id,
+      questions: questionsWithImages,
+      index: 0,
+    };
+    document.getElementById("challenge-card").hidden = false;
+    document.getElementById("challenge-result").hidden = true;
+    document.getElementById("challenge-result").replaceChildren();
+    button.hidden = true;
+    renderChallengeQuestion();
+  } catch (error) {
+    showStatus("unit-study-status", `Could not start the challenge: ${error.message}`, true);
+    button.disabled = false;
+  }
+}
+
+async function finishUnitChallenge(event) {
+  const button = event.currentTarget;
+  button.disabled = true;
+  showStatus("unit-study-status", "");
+  try {
+    const result = throwIfSupabaseError(await client.supabase.rpc("finish_unit_challenge", {
+      p_challenge_id: activeChallenge.challenge_id,
+    }));
+    if (!result || !Array.isArray(result.review) || result.review.length !== 10) {
+      throw new Error("The server returned an incomplete challenge review.");
+    }
+    const summary = document.createElement("div");
+    summary.append(textElement("h2", "", `Checkout score: ${result.score}/${result.total}`));
+    summary.append(textElement("p", "challenge-feedback",
+      result.passed
+        ? (result.point_awarded ? "Challenge passed - you earned one point for this unit!" : "Challenge passed. Your unit point was already earned.")
+        : "You need 9 correct answers to pass. Review the explanations and try again later."));
+    const reviewItems = await Promise.all(result.review.map(async (item, index) => {
+      const wrapper = document.createElement("article");
+      wrapper.className = "challenge-result-item";
+      wrapper.append(textElement("h3", "", `Question ${index + 1}: ${item.is_correct ? "Correct" : "Review"}`));
+      wrapper.append(textElement("p", "challenge-question", item.prompt));
+      const question = {
+        ...item,
+        is_code_content: false,
+        image_url: item.image_path ? await localMediaUrl(item.image_path) : null,
+        teaching_image_url: item.teaching_image_path ? await localMediaUrl(item.teaching_image_path) : null,
+      };
+      if (question.image_url) {
+        const promptImage = document.createElement("img");
+        promptImage.className = "challenge-question-image";
+        promptImage.src = question.image_url;
+        promptImage.alt = question.topic ? `Question image for ${question.topic}` : "Question image";
+        wrapper.append(promptImage);
+      }
+      const selected = item.selected_answer;
+      const reviewResult = {
+        is_correct: item.is_correct,
+        correct_option: item.correct_option,
+        accepted_answers: item.accepted_answers,
+        explanation: item.explanation,
+        explanation_video_url: item.explanation_video_url,
+        explanation_video_path: item.explanation_video_path,
+        hint: item.hint,
+      };
+      if (reviewResult.explanation_video_path) {
+        reviewResult.explanation_video_storage_url = await localMediaUrl(reviewResult.explanation_video_path);
+      }
+      const feedback = document.createElement("div");
+      feedback.className = `answer-feedback ${item.is_correct ? "answer-correct" : "answer-incorrect"}`;
+      renderAnswerFeedback(question, selected, reviewResult, feedback);
+      wrapper.append(feedback);
+      return wrapper;
+    }));
+    const review = document.getElementById("challenge-result");
+    review.replaceChildren(summary, ...reviewItems);
+    review.hidden = false;
+    document.getElementById("challenge-content").replaceChildren();
+    document.getElementById("challenge-progress").textContent = "Challenge complete. Review your answers below.";
+    document.getElementById("start-challenge").hidden = false;
+    document.getElementById("start-challenge").disabled = false;
+    activeChallenge = null;
+    loadLeaderboard().catch(() => {});
+  } catch (error) {
+    showStatus("unit-study-status", `Could not finish the challenge: ${error.message}`, true);
+    button.disabled = false;
+  }
+}
+
+document.getElementById("start-challenge").addEventListener("click", startUnitChallenge);
 
 function newId() {
   if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
@@ -800,10 +1509,12 @@ function fileFromForm(data, name) {
 function setTeacherControls() {
   document.getElementById("login-open").hidden = Boolean(currentUser);
   document.getElementById("user-panel").hidden = !currentUser;
-  document.getElementById("resource-form").hidden = !isTeacher;
+  document.getElementById("resource-form").hidden = !isTeacher || !selectedUnit;
+  document.getElementById("unit-form").hidden = !isTeacher;
   document.getElementById("new-question-button").hidden = !isTeacher;
+  document.getElementById("open-question-bank").hidden = !isTeacher;
   if (!isTeacher) document.getElementById("question-form").hidden = true;
-  document.getElementById("units-page").classList.toggle("teacher-view", isTeacher);
+  document.getElementById("unit-study-page").classList.toggle("teacher-view", isTeacher);
   const roleLabel = currentUser ? (isTeacher ? "TEACHER" : "STUDENT") : "";
   const name = (currentProfile && (currentProfile.display_name || currentProfile.real_name))
     || (currentUser && currentUser.email)
@@ -858,6 +1569,39 @@ function setEmpty(list, count, title, detail) {
   if (count) count.textContent = "0";
 }
 
+function updateUnitSelects() {
+  const questionSelect = document.getElementById("question-unit");
+  const resourceSelect = document.getElementById("resource-unit");
+  [questionSelect, resourceSelect].forEach((select) => {
+    if (!select) return;
+    const previousValue = select.value;
+    select.replaceChildren(new Option("Choose a unit", ""));
+    units.forEach((unit) => select.add(new Option(unit.name, unit.id)));
+    const preferred = selectedUnit && selectedUnit.id;
+    const value = units.some((unit) => unit.id === previousValue) ? previousValue : preferred;
+    if (value) select.value = value;
+  });
+}
+
+async function loadUnits() {
+  if (!client) return;
+  showStatus("menu-status", "");
+  try {
+    const result = await client.supabase.from("units").select("id, name, created_at").order("name");
+    units = throwIfSupabaseError(result) || [];
+    updateUnitSelects();
+    renderUnitMenu();
+    if (selectedUnit) {
+      selectedUnit = units.find((unit) => unit.id === selectedUnit.id) || null;
+      if (selectedUnit) renderUnitStudy();
+    }
+  } catch (error) {
+    units = [];
+    showStatus("menu-status", `Could not load units: ${error.message}`, true);
+    renderUnitMenu();
+  }
+}
+
 let leaderboard = [];
 
 function renderLeaderboard() {
@@ -868,20 +1612,18 @@ function renderLeaderboard() {
   count.textContent = String(leaderboard.length);
   if (note) {
     note.textContent = isTeacher
-      ? "Ranked by correct questions. You can see students' real names."
-      : "Ranked by correct questions. Students are shown by display name.";
+      ? "Public rankings show student nicknames. You can see students' real names."
+      : "Public rankings show student nicknames. Earn one point for each unit challenge passed.";
   }
   if (!leaderboard.length) {
     list.replaceChildren();
     const empty = document.createElement("div");
     empty.className = "leaderboard-empty";
-    empty.textContent = !currentUser
-      ? "Sign in to view the leaderboard."
-      : client ? "No scores yet. Answer Regents questions to appear here." : "Leaderboard unavailable.";
+    empty.textContent = client ? "No scores yet. Pass a unit challenge to earn a point." : "Leaderboard unavailable.";
     list.append(empty);
     return;
   }
-  const maxScore = Math.max(1, ...leaderboard.map((entry) => Number(entry.correct_questions || 0)));
+  const maxScore = Math.max(1, ...leaderboard.map((entry) => Number(entry.points || 0)));
   list.replaceChildren(...leaderboard.map((entry, index) => {
     const row = document.createElement("article");
     row.className = "leaderboard-row" + (index < 3 ? " is-top" : "");
@@ -899,13 +1641,13 @@ function renderLeaderboard() {
 
     const score = document.createElement("div");
     score.className = "leader-score";
-    score.append(textElement("div", "leader-points", String(entry.correct_questions || 0)));
-    score.append(textElement("div", "leader-points-label", "correct questions"));
+    score.append(textElement("div", "leader-points", String(entry.points || 0)));
+    score.append(textElement("div", "leader-points-label", Number(entry.points || 0) === 1 ? "challenge point" : "challenge points"));
     const bar = document.createElement("div");
     bar.className = "score-bar";
     const fill = document.createElement("div");
     fill.className = "score-bar-fill";
-    const pct = Math.max(6, Math.round((Number(entry.correct_questions || 0) / maxScore) * 100));
+    const pct = Math.max(6, Math.round((Number(entry.points || 0) / maxScore) * 100));
     fill.style.width = `${pct}%`;
     bar.append(fill);
     score.append(bar);
@@ -922,12 +1664,6 @@ async function loadLeaderboard() {
   if (!client) {
     leaderboard = [];
     showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
-    renderLeaderboard();
-    return;
-  }
-  if (!currentUser) {
-    leaderboard = [];
-    showStatus("leaderboard-status", "Sign in to view the leaderboard.");
     renderLeaderboard();
     return;
   }
@@ -954,11 +1690,12 @@ async function loadResources() {
       return {
         ...resource,
         id: doc.id,
-        file_url: await localMediaUrl(resource.file_path),
+        file_url: resource.file_path ? await localMediaUrl(resource.file_path) : resource.file_url,
       };
     }));
     resources = [...codeContent.resources, ...savedResources];
-    renderResources();
+    renderUnitMenu();
+    renderUnitStudy();
   } catch (error) {
     showStatus("resource-status", `Could not load files: ${error.message}`, true);
     setEmpty(list, count, "Materials unavailable", "Check the connection or ask your teacher for help.");
@@ -1003,14 +1740,7 @@ function createResourceCard(resource) {
 }
 
 function renderResources() {
-  const list = document.getElementById("resource-list");
-  const count = document.getElementById("resource-count");
-  count.textContent = String(resources.length);
-  if (!resources.length) {
-    setEmpty(list, null, "No files yet", "");
-    return;
-  }
-  list.replaceChildren(...resources.map(createResourceCard));
+  renderUnitStudy();
 }
 
 async function uploadMedia(path, file) {
@@ -1058,12 +1788,17 @@ document.getElementById("resource-form").addEventListener("submit", async (event
   const form = event.currentTarget;
   const data = new FormData(form);
   const file = fileFromForm(data, "file");
+  const unitId = String(data.get("unit_id") || "");
   if (!file || !validResourceFile(file)) {
     showStatus("resource-message", "Choose a PowerPoint (.ppt or .pptx) or PDF file.", true);
     return;
   }
   if (file.size > RESOURCE_LIMIT) {
     showStatus("resource-message", "This file is larger than 50 MB. Choose a smaller file.", true);
+    return;
+  }
+  if (!units.some((unit) => unit.id === unitId)) {
+    showStatus("resource-message", "Choose a unit for this file.", true);
     return;
   }
   const id = newId();
@@ -1077,6 +1812,7 @@ document.getElementById("resource-form").addEventListener("submit", async (event
     try {
       await client.db.collection("unit_resources").doc(id).set({
         id,
+        unit_id: unitId,
         title,
         file_path: media.path,
         file_url: media.url,
@@ -1094,8 +1830,10 @@ document.getElementById("resource-form").addEventListener("submit", async (event
     }
     form.reset();
     document.getElementById("resource-file-name").textContent = "No file selected";
+    document.getElementById("resource-unit").value = unitId;
     resources.unshift({
       id,
+      unit_id: unitId,
       title,
       file_path: media.path,
       file_url: media.url,
@@ -1103,7 +1841,7 @@ document.getElementById("resource-form").addEventListener("submit", async (event
       file_type: file.type || "application/octet-stream",
       created_at: new Date().toISOString(),
     });
-    renderResources();
+    renderUnitStudy();
   } catch (error) {
     showStatus("resource-message", `Could not upload this file: ${error.message}`, true);
   } finally {
@@ -1118,7 +1856,8 @@ async function deleteResource(resource, button) {
   try {
     await client.db.collection("unit_resources").doc(resource.id).delete();
     resources = resources.filter((item) => item.id !== resource.id);
-    renderResources();
+    renderUnitMenu();
+    renderUnitStudy();
     try {
       await removeMedia([resource.file_path]);
     } catch (cleanupError) {
@@ -1151,6 +1890,8 @@ async function loadQuestions() {
     }));
     questions = [...codeContent.questions, ...savedQuestions];
     renderQuestions();
+    renderUnitMenu();
+    renderUnitStudy();
   } catch (error) {
     if (revision !== questionLoadRevision) return;
     showStatus("questions-status", `Could not load Regents questions: ${error.message}`, true);
@@ -1318,7 +2059,7 @@ function createQuestionCard(question) {
 }
 
 function normalizeShortAnswer(answer) {
-  return String(answer || "").trim().toLowerCase();
+  return String(answer || "").trim();
 }
 
 async function checkAnswer(question, selectedAnswer, card, form, feedback, submit) {
@@ -1397,10 +2138,13 @@ function renderAnswerFeedback(question, selectedAnswer, result, container) {
   const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
     correct ? "Correct - nice work!" : "Not quite. Review this one.");
   container.append(heading);
-  if (!correct) {
-    if (question.question_type !== "short_response") {
-      const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
-      container.append(textElement("p", "correct-answer", `Correct answer: ${result.correct_option}. ${correctChoice}`));
+  if (question.question_type === "short_response") {
+    const correctAnswer = Array.isArray(result.accepted_answers) ? result.accepted_answers[0] : "";
+    if (correctAnswer) container.append(textElement("p", "correct-answer", `Correct answer: ${correctAnswer}`));
+  } else {
+    const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
+    if (result.correct_option) {
+      container.append(textElement("p", "correct-answer", `Correct answer: ${result.correct_option}. ${correctChoice || ""}`));
     }
   }
   if (result.explanation) {
@@ -1488,6 +2232,10 @@ async function openQuestionEditor(question) {
   const form = document.getElementById("question-form");
   editingQuestion = question || null;
   form.reset();
+  updateUnitSelects();
+  form.elements.unit_id.value = (question && question.unit_id)
+    || (selectedUnit && selectedUnit.id)
+    || "";
   showStatus("question-message", "");
   document.getElementById("question-form-title").textContent = question ? "Edit question" : "Add question";
   document.getElementById("question-submit-label").textContent = question ? "Save changes" : "Save question";
@@ -1509,6 +2257,7 @@ async function openQuestionEditor(question) {
       updateQuestionTypeFields();
       form.elements.topic.value = question.topic || "";
       form.elements.prompt.value = question.prompt;
+      form.elements.unit_id.value = question.unit_id || DEFAULT_UNIT_ID;
       form.elements.choice_a.value = question.choice_a;
       form.elements.choice_b.value = question.choice_b;
       form.elements.choice_c.value = question.choice_c;
@@ -1537,6 +2286,7 @@ function closeQuestionEditor() {
   const form = document.getElementById("question-form");
   form.reset();
   form.hidden = true;
+  if (selectedUnit) document.getElementById("question-unit").value = selectedUnit.id;
   document.getElementById("question-image-name").textContent = "No file selected";
   document.getElementById("teaching-image-name").textContent = "No file selected";
   document.getElementById("explanation-video-name").textContent = "No file selected";
@@ -1634,6 +2384,11 @@ document.getElementById("question-form").addEventListener("submit", async (event
   const teachingImageFile = fileFromForm(data, "teaching_image");
   const videoFile = fileFromForm(data, "video");
   const videoUrl = data.get("explanation_url").trim();
+  const unitId = String(data.get("unit_id") || "");
+  if (!units.some((unit) => unit.id === unitId)) {
+    showStatus("question-message", "Choose a unit for this question.", true);
+    return;
+  }
   if ([imageFile, teachingImageFile].some((file) => file && (!file.type.startsWith("image/") || file.size > IMAGE_LIMIT))) {
     showStatus("question-message", "Choose image files smaller than 15 MB.", true);
     return;
@@ -1675,6 +2430,7 @@ document.getElementById("question-form").addEventListener("submit", async (event
     const media = await uploadQuestion(questionId, imageFile, teachingImageFile, videoFile, videoUrl, editingQuestion, editingQuestion && editingQuestion.solution);
     uploadedPaths = media.uploaded;
     const questionRecord = {
+      unit_id: unitId,
       topic: data.get("topic").trim(),
       question_type: questionType,
       prompt: data.get("prompt").trim(),
@@ -1739,6 +2495,8 @@ async function deleteQuestion(question, button) {
     await client.db.collection("questions").doc(question.id).delete();
     questions = questions.filter((item) => item.id !== question.id);
     renderQuestions();
+    renderUnitMenu();
+    renderUnitStudy();
     try {
       await removeMedia([question.image_path, question.teaching_image_path, solution && solution.explanation_video_path]);
     } catch (cleanupError) {
@@ -1895,14 +2653,18 @@ async function syncAuth(user, profileInfo) {
           p_display_name: profile.display_name,
           p_real_name: profile.real_name,
         }));
-        const profileResult = await client.supabase
-          .from("profiles")
-          .select("id, email, display_name, real_name")
-          .eq("id", currentUser.id)
-          .maybeSingle();
-        currentProfile = throwIfSupabaseError(profileResult);
       }
+      const profileResult = await client.supabase
+        .from("profiles")
+        .select("id, email, display_name, real_name, seat_number")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+      currentProfile = throwIfSupabaseError(profileResult);
     }
+    const savedSeat = currentProfile && currentProfile.seat_number
+      ? currentProfile.seat_number
+      : Number(window.localStorage.getItem("chemistryCafeSeat"));
+    applySeatSelection(savedSeat);
     if (wasTeacher && !isTeacher) closeQuestionEditor();
     setTeacherControls();
     renderResources();
@@ -2005,7 +2767,9 @@ async function connectSupabase() {
         });
       }, 0);
     });
-    await Promise.all([loadResources(), loadQuestions(), loadLeaderboard()]);
+    const savedSeat = Number(window.localStorage.getItem("chemistryCafeSeat"));
+    applySeatSelection(savedSeat);
+    await Promise.all([loadUnits(), loadResources(), loadQuestions(), loadLeaderboard()]);
     if (codeContentError) {
       setConnectionMessage(`Could not load content from index.html: ${codeContentError.message}`);
     }
