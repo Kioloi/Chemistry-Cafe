@@ -313,10 +313,11 @@ button:disabled { cursor: wait; opacity: .65; }
 }
 
 @media (max-width: 560px) {
-  .topbar { width: calc(100% - 32px); gap: 8px; padding: 10px 0; }
+  .topbar { width: calc(100% - 32px); flex-wrap: wrap; gap: 8px; padding: 10px 0; }
   .brand { gap: 8px; font-size: 20px; }
   .brand-mark { width: 42px; height: 42px; }
-  .account-controls { margin-left: auto; }
+  .account-controls { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+  .user-panel { flex-wrap: wrap; justify-content: flex-end; }
   .teacher-login { min-height: 36px; padding: 0 9px; font-size: 13px; }
   .page { padding-top: 22px; }
   .home-page { padding-top: 0; }
@@ -848,6 +849,7 @@ body { background: #f4f5f6; color: var(--ink); }
           <button class="button button-outline teacher-login" id="login-open" type="button">Sign in</button>
           <div class="user-panel" id="user-panel" hidden>
             <span class="user-identity"><strong id="user-email"></strong><small id="user-role"></small></span>
+            <button class="button button-outline button-small" id="leave-seat-button" type="button" hidden>Leave seat</button>
             <button class="button button-outline button-small" id="logout-button" type="button">Log out</button>
           </div>
         </div>
@@ -861,7 +863,7 @@ body { background: #f4f5f6; color: var(--ink); }
             <div class="cafe-welcome">
               <span class="cafe-kicker">CHEMISTRY CAFE</span>
               <h1 class="home-title">Find your seat</h1>
-              <p class="home-intro">Choose a table, then browse today's study menu.</p>
+              <p class="home-intro">Choose a table to browse the menu. Leave your seat or sign out to free it; closed visits expire within two minutes.</p>
             </div>
             <div class="floorplan-scroll">
               <div class="floorplan-canvas">
@@ -1215,6 +1217,7 @@ let selectedUnit = null;
 let selectedSeat = null;
 let occupiedSeats = new Set();
 let seatAvailabilityLoaded = false;
+let seatRenewalPending = false;
 let activeChallenge = null;
 let editingQuestion = null;
 let codeContent = { resources: [], questions: [] };
@@ -1490,6 +1493,7 @@ function renderSeatMap() {
 
 function applySeatSelection(seatNumber) {
   selectedSeat = currentUser ? (Number(seatNumber) || null) : null;
+  document.getElementById("leave-seat-button").hidden = !selectedSeat;
   const guest = !currentUser;
   const enterButton = document.getElementById("enter-menu");
   enterButton.disabled = !guest && !selectedSeat;
@@ -1534,6 +1538,40 @@ async function loadSeatOccupancy() {
     renderSeatMap();
   }
 }
+
+async function renewCafeSeatReservation() {
+  if (!client || !currentUser || !selectedSeat || seatRenewalPending) return;
+  const userId = currentUser.id;
+  const seatNumber = selectedSeat;
+  seatRenewalPending = true;
+  try {
+    const renewedSeat = throwIfSupabaseError(await client.supabase.rpc("renew_cafe_seat_reservation"));
+    if (!currentUser || currentUser.id !== userId || selectedSeat !== seatNumber) return;
+    if (Number(renewedSeat) !== seatNumber) {
+      currentProfile = { ...(currentProfile || {}), seat_number: null, seat_expires_at: null };
+      applySeatSelection(null);
+      setConnectionMessage("Your seat reservation expired. Choose an open seat to continue.");
+      await loadSeatOccupancy();
+    }
+  } catch (error) {
+    setConnectionMessage(`Could not renew your seat reservation: ${error.message}`);
+  } finally {
+    seatRenewalPending = false;
+  }
+}
+
+async function leaveCafeSeat() {
+  if (!client || !currentUser || !selectedSeat) return;
+  const seatNumber = selectedSeat;
+  const releasedSeat = throwIfSupabaseError(await client.supabase.rpc("release_cafe_seat"));
+  if (releasedSeat != null && Number(releasedSeat) !== seatNumber) {
+    throw new Error("The seat release was not confirmed.");
+  }
+  occupiedSeats.delete(seatNumber);
+  currentProfile = { ...(currentProfile || {}), seat_number: null, seat_expires_at: null };
+  applySeatSelection(null);
+}
+
 document.querySelectorAll(".seat-button").forEach((button) => {
   button.addEventListener("click", async () => {
     if (!currentUser || !client || !seatAvailabilityLoaded) return;
@@ -1548,7 +1586,11 @@ document.querySelectorAll(".seat-button").forEach((button) => {
       if (Number(reservedSeat) !== seatNumber) throw new Error("The reservation was not confirmed.");
       if (previousSeat && previousSeat !== seatNumber) occupiedSeats.delete(previousSeat);
       occupiedSeats.add(seatNumber);
-      currentProfile = { ...(currentProfile || {}), seat_number: seatNumber };
+      currentProfile = {
+        ...(currentProfile || {}),
+        seat_number: seatNumber,
+        seat_expires_at: new Date(Date.now() + 120000).toISOString(),
+      };
       applySeatSelection(seatNumber);
     } catch (error) {
       await loadSeatOccupancy();
@@ -1557,6 +1599,25 @@ document.querySelectorAll(".seat-button").forEach((button) => {
     }
   });
 });
+
+document.getElementById("leave-seat-button").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  try {
+    await leaveCafeSeat();
+  } catch (error) {
+    setConnectionMessage(`Could not leave your seat: ${error.message}`);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+window.setInterval(() => {
+  renewCafeSeatReservation();
+  if (client && !document.hidden && !document.getElementById("home-page").hidden) {
+    loadSeatOccupancy();
+  }
+}, 30000);
 
 document.getElementById("unit-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -1887,6 +1948,7 @@ function fileFromForm(data, name) {
 function setTeacherControls() {
   document.getElementById("login-open").hidden = Boolean(currentUser);
   document.getElementById("user-panel").hidden = !currentUser;
+  document.getElementById("leave-seat-button").hidden = !selectedSeat;
   document.getElementById("resource-form").hidden = !isTeacher || !selectedUnit;
   document.getElementById("unit-form").hidden = !isTeacher;
   document.getElementById("new-question-button").hidden = !isTeacher;
@@ -3083,9 +3145,9 @@ async function deleteQuestion(question, button) {
 function setAuthDialog(open, mode = "signin") {
   const dialog = document.getElementById("auth-dialog");
   if (open && client) {
-    document.getElementById("login-form").reset();
+    if (!dialog.open) document.getElementById("login-form").reset();
     setAuthMode(mode);
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   } else if (open) {
     setConnectionMessage("Supabase is unavailable, so sign-in cannot open.");
   } else {
@@ -3198,9 +3260,20 @@ document.getElementById("login-form").addEventListener("submit", async (event) =
 
 document.getElementById("logout-button").addEventListener("click", async () => {
   if (!client) return;
+  let releaseErrorMessage = "";
   try {
+    if (selectedSeat) {
+      try {
+        await leaveCafeSeat();
+      } catch (releaseError) {
+        releaseErrorMessage = `Could not release your seat before sign-out: ${releaseError.message}. It will expire automatically.`;
+      }
+    }
     await client.auth.signOut();
     await syncAuth(null);
+    if (releaseErrorMessage) {
+      window.setTimeout(() => setConnectionMessage(releaseErrorMessage), 0);
+    }
   } catch (error) {
     setConnectionMessage(`Could not sign out: ${error.message}`);
   }
@@ -3228,12 +3301,15 @@ async function syncAuth(user, profileInfo) {
       }
       const profileResult = await client.supabase
         .from("profiles")
-        .select("id, email, display_name, real_name, seat_number")
+        .select("id, email, display_name, real_name, seat_number, seat_expires_at")
         .eq("id", currentUser.id)
         .maybeSingle();
       currentProfile = throwIfSupabaseError(profileResult);
     }
-    const savedSeat = currentProfile && currentProfile.seat_number;
+    const savedSeatExpiresAt = currentProfile && Date.parse(currentProfile.seat_expires_at || "");
+    const savedSeat = currentProfile && savedSeatExpiresAt > Date.now()
+      ? currentProfile.seat_number
+      : null;
     applySeatSelection(savedSeat);
     if (selectedUnit && !activeChallenge) renderUnitStudy();
     if (wasTeacher && !isTeacher) {
@@ -3253,7 +3329,10 @@ async function syncAuth(user, profileInfo) {
       clearStudentAnalytics();
       if (pages.studentAnalytics && !pages.studentAnalytics.hidden) showPage("menu");
     }
-    applySeatSelection(currentProfile && currentProfile.seat_number);
+    const savedSeatExpiresAt = currentProfile && Date.parse(currentProfile.seat_expires_at || "");
+    applySeatSelection(
+      currentProfile && savedSeatExpiresAt > Date.now() ? currentProfile.seat_number : null,
+    );
     if (selectedUnit && !activeChallenge) renderUnitStudy();
     setTeacherControls();
     renderResources();
@@ -3295,7 +3374,9 @@ async function connectSupabase() {
           return result.data;
         },
         async resetPassword(email) {
-          const redirectTo = (window.location && /^https?:/i.test(window.location.origin)) ? window.location.href : undefined;
+          const redirectTo = window.location.protocol === "http:" || window.location.protocol === "https:"
+            ? new URL(window.location.pathname, window.location.origin).href
+            : undefined;
           const options = redirectTo ? { redirectTo } : undefined;
           const result = await supabaseClient.auth.resetPasswordForEmail(email, options);
           if (result.error) throw result.error;
@@ -3327,19 +3408,12 @@ async function connectSupabase() {
         },
       },
     };
-    const sessionResult = await supabaseClient.auth.getSession();
-    if (sessionResult.error) throw sessionResult.error;
-    await syncAuth(sessionResult.data.session ? sessionResult.data.session.user : null);
-        supabaseClient.auth.onAuthStateChange((event, session) => {
+    supabaseClient.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
         window.setTimeout(() => {
           setAuthDialog(true, "recovery");
           showStatus("auth-message", "Enter a new password for your account.");
-          try {
-            if (window.history && window.history.replaceState) {
-              window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
-            }
-          } catch (e) {}
+          window.history.replaceState(null, document.title, window.location.pathname);
         }, 0);
       }
       window.setTimeout(() => {
@@ -3348,6 +3422,20 @@ async function connectSupabase() {
         });
       }, 0);
     });
+    const recoveryUrlParams = new URLSearchParams(
+      `${window.location.search.slice(1)}&${window.location.hash.slice(1)}`,
+    );
+    const recoveryUrlError = recoveryUrlParams.get("error_code") || recoveryUrlParams.get("error");
+    if (recoveryUrlError === "otp_expired" || recoveryUrlError === "access_denied") {
+      window.setTimeout(() => {
+        setAuthDialog(true, "signin");
+        showStatus("auth-message", "This password reset link is invalid or expired. Request a new reset email.", true);
+        window.history.replaceState(null, document.title, window.location.pathname);
+      }, 0);
+    }
+    const sessionResult = await supabaseClient.auth.getSession();
+    if (sessionResult.error) throw sessionResult.error;
+    await syncAuth(sessionResult.data.session ? sessionResult.data.session.user : null);
     applySeatSelection(currentProfile && currentProfile.seat_number);
     await Promise.all([loadSeatOccupancy(), loadUnits(), loadResources(), loadQuestions(), loadLeaderboard()]);
     if (codeContentError) {
