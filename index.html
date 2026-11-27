@@ -3,11 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#30231a" />
+    <meta name="theme-color" content="#f4f5f6" />
     <title>Chemistry Cafe</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <style>
 :root {
   color-scheme: light;
@@ -116,7 +113,7 @@ button:disabled { cursor: wait; opacity: .65; }
 }
 .home-title { margin: 0 0 6px; color: var(--ink); font-size: 30px; font-weight: 600; }
 .home-intro { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
-.restaurant-room { position: relative; overflow: hidden; padding: 28px 28px 24px; border: 8px solid #3c271b; border-radius: 12px; background: repeating-linear-gradient(0deg, #a97546 0, #a97546 9px, #b8814d 10px, #b8814d 18px); box-shadow: inset 0 0 0 5px #d5aa72, 0 16px 38px #32251e24; }
+.restaurant-room { position: relative; overflow: hidden; padding: 28px 28px 24px; border: 8px solid #3c271b; border-radius: 12px; background: #d9d8d4; box-shadow: none; }
 .restaurant-room::before { position: absolute; inset: 0 0 auto; height: 22px; background: #422b1c; content: ""; }
 .restaurant-room::after { position: absolute; inset: auto 0 0; height: 12px; background: #543821; content: ""; }
 .restaurant-sign { position: relative; z-index: 1; width: fit-content; margin: 0 auto 24px; padding: 7px 18px; border: 2px solid #e7bd77; border-radius: 4px; background: #34251d; color: #ffe3a7; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -128,7 +125,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .seat-counter { margin: 22px 0 0; color: #fff3da; font-size: 11px; text-align: center; }
 .seat-footer { display: flex; justify-content: center; margin-top: 20px; }
 .unit-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.unit-menu-card { position: relative; min-height: 170px; padding: 18px; border: 1px solid #d9c4a4; border-radius: 7px; background: linear-gradient(145deg, #fffdf8, #f8f0e2); color: var(--ink); text-align: left; box-shadow: 0 4px 12px #362b1b10; }
+.unit-menu-card { position: relative; min-height: 170px; padding: 18px; border: 1px solid #d9c4a4; border-radius: 7px; background: #fff; color: var(--ink); text-align: left; box-shadow: none; }
 .unit-menu-card:hover { border-color: #b48b55; transform: translateY(-2px); }
 .unit-menu-card h2 { margin: 0 0 8px; font-size: 17px; }
 .unit-menu-card p { margin: 0; color: var(--muted); font-size: 12px; }
@@ -364,7 +361,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .leader-points { color: var(--accent-dark); font-size: 18px; font-weight: 600; line-height: 1; }
 .leader-points-label { margin-top: 2px; color: var(--muted); font-size: 11px; }
 .score-bar { height: 6px; margin-top: 8px; border-radius: 999px; background: #e8edf7; overflow: hidden; }
-.score-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #7fa2f0); animation: barGrow .6s ease both; animation-delay: calc(var(--i, 0) * 45ms + 80ms); }
+.score-bar-fill { height: 100%; border-radius: inherit; background: #4b5158; animation: none; }
 .leaderboard-empty { padding: 18px 4px; color: var(--muted); font-size: 13px; }
 @media (max-width: 560px) {
   .leaderboard-row { grid-template-columns: 34px 1fr; }
@@ -401,7 +398,7 @@ body { background: #e9e1d4; color: #33271f; }
 .user-identity small { color: #d7b781; }
 .connection-banner { position: relative; z-index: 3; }
 .home-page.page.active, .menu-page.page.active { animation: none; }
-.home-page { min-height: calc(100vh - 72px); background: radial-gradient(ellipse at 50% 20%, #faf6ef 0, #eee5d7 62%, #e1d3c0 100%); }
+.home-page { min-height: calc(100vh - 72px); background: #f4f5f6; }
 .home-layout {
   width: min(1320px, calc(100% - 48px));
   min-height: calc(100vh - 72px);
@@ -453,9 +450,7 @@ body { background: #e9e1d4; color: #33271f; }
   min-height: calc(100vh - 72px);
   margin: 0;
   padding: clamp(22px, 5vh, 52px) 18px;
-  background:
-    radial-gradient(ellipse at 12% 18%, #855b3c70 0 1px, transparent 2px),
-    repeating-linear-gradient(5deg, #785338 0 4px, #855d3f 5px, #765034 9px);
+  background: #f4f5f6;
 }
 .menu-paper {
   width: min(820px, 100%);
@@ -464,10 +459,8 @@ body { background: #e9e1d4; color: #33271f; }
   padding: clamp(24px, 5vw, 54px) clamp(22px, 7vw, 76px) 24px;
   border: 1px solid #c9b18b;
   outline: 7px solid #f1e5d0;
-  background:
-    linear-gradient(#fffaf0f2, #f8efdfef),
-    repeating-linear-gradient(0deg, transparent 0 4px, #a87d4820 5px);
-  box-shadow: 0 15px 48px #29190e66, inset 0 0 0 1px #fffdf6;
+  background: #fff;
+  box-shadow: none;
 }
 .menu-topline { min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .menu-topline .back-link { color: #70573f; font-family: Georgia, "Times New Roman", serif; }
@@ -509,9 +502,9 @@ body { background: #e9e1d4; color: #33271f; }
   .cafe-welcome { display: block; padding: 4px 4px 8px; }
   .cafe-kicker { display: block; margin-bottom: 5px; }
   .home-intro { margin-top: 3px; }
-  .floorplan-scroll { display: block; overflow: visible; }
-  .floorplan-canvas { width: 100%; max-width: none; }
-  .floorplan-canvas .seat-button { width: 30px; min-height: 30px; border-width: 2px; font-size: 11px; }
+  .floorplan-scroll { display: block; overflow-x: auto; overflow-y: hidden; }
+  .floorplan-canvas { width: max(400px, 100%); max-width: none; }
+  .floorplan-canvas .seat-button { width: 22px; min-height: 22px; border-width: 2px; font-size: 10px; }
   .cafe-footer { flex-wrap: wrap; gap: 9px; padding: 5px 0; }
   .menu-page .unit-menu-card { grid-template-columns: 28px minmax(0, 1fr) auto 15px; gap: 8px; }
   .menu-page .unit-menu-card h2 { font-size: 16px; }
@@ -530,6 +523,314 @@ body { background: #e9e1d4; color: #33271f; }
   .cafe-footer .seat-counter { width: 100%; text-align: center; }
 }
 
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #20252b;
+  background: #f4f5f6;
+  --ink: #20252b;
+  --muted: #59616b;
+  --quiet: #6b737d;
+  --accent: #3d6b66;
+  --accent-dark: #2e514d;
+  --accent-soft: #e8f0ee;
+  --line: #d3d7dc;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius: 8px;
+}
+
+*, *::before, *::after {
+  box-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+  background-image: none !important;
+}
+
+body { background: #f4f5f6; color: var(--ink); }
+.topbar {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px max(24px, calc((100% - 1120px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.brand { gap: var(--space-2); color: var(--ink); font-family: inherit; font-size: 18px; letter-spacing: 0; }
+.brand-mark { width: 32px; height: 32px; color: var(--ink); }
+.topbar .button-outline { border-color: var(--line); background: #fff; color: var(--ink); }
+.topbar .button-outline:hover { background: var(--accent-soft); }
+.user-identity strong { color: var(--ink); }
+.user-identity small { color: var(--muted); }
+.button, .editor-card, .leaderboard-card, .leaderboard-row, .challenge-card, .challenge-result,
+.auth-dialog, .file-picker, .short-response-input, .editor-card input, .editor-card textarea,
+.editor-card select, .auth-form input, .choice-editor input, .question-image, .explanation-video,
+.explanation-video-frame, .study-card, .unit-menu-card, .resource-card, .question-card {
+  border-radius: var(--radius);
+}
+.button { min-height: 40px; padding: 0 14px; border-width: 1px; font-size: 13px; font-weight: 600; }
+.button:hover { border-color: #68717b; }
+.button-primary, .cafe-footer .button-primary, .menu-page .button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.button-primary:hover, .cafe-footer .button-primary:hover, .menu-page .button-primary:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+.button-secondary, .button-outline { border-color: var(--line); background: #fff; color: var(--ink); }
+.button-secondary:hover, .button-outline:hover { background: var(--accent-soft); }
+.button:disabled { opacity: .55; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.connection-banner {
+  border-color: #b7bcc2;
+  border-radius: var(--radius);
+  background: #fff;
+  color: #20252b;
+}
+.page { padding: var(--space-8) 0; }
+.home-page { min-height: calc(100vh - 64px); background: #f4f5f6; }
+.home-layout {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 0;
+  align-content: start;
+  gap: var(--space-6);
+  padding: var(--space-8) 0;
+}
+.cafe-welcome { display: block; text-align: left; }
+.cafe-kicker { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.home-title { margin: var(--space-2) 0; color: var(--ink); font-family: inherit; font-size: 28px; font-weight: 600; }
+.home-intro { margin: 0; color: var(--muted); font-family: inherit; font-size: 14px; }
+.floorplan-scroll {
+  display: grid;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #f0f3f2;
+}
+.floorplan-canvas { width: min(100%, 1080px); }
+.cafe-floorplan { filter: saturate(.48); }
+.floorplan-canvas .seat-button {
+  width: 34px;
+  min-height: 34px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #586e69;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+}
+.floorplan-canvas .seat-button:not(:disabled):hover { transform: translate(-50%, -50%); background: var(--accent-dark); }
+.floorplan-canvas .seat-button.is-selected { transform: translate(-50%, -50%); border-color: #fff; background: var(--accent); }
+.floorplan-canvas .seat-button.is-occupied { border-color: #fff; background: #a4a9ae; color: #20252b; opacity: 1; }
+.floorplan-canvas .seat-button.is-signin-required { opacity: .65; }
+.cafe-footer { justify-content: flex-start; gap: var(--space-4); }
+.cafe-footer .seat-counter { color: var(--muted); font-family: inherit; font-size: 13px; text-align: left; }
+.menu-page {
+  min-height: calc(100vh - 64px);
+  padding: var(--space-8) 24px;
+  background: #f4f5f6;
+}
+.menu-paper {
+  width: min(1040px, 100%);
+  min-height: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: 0;
+  background: #fff;
+}
+.menu-topline { justify-content: flex-start; gap: var(--space-4); }
+.menu-topline .form-hint { margin-left: auto; color: var(--muted); }
+.menu-topline .back-link { color: var(--muted); font-family: inherit; }
+.menu-title-block { padding: var(--space-6) 0 var(--space-4); text-align: left; }
+.menu-title-block h1 { margin: var(--space-2) 0; color: var(--ink); font-family: inherit; font-size: 28px; font-weight: 600; }
+.menu-title-block p { max-width: 600px; margin: 0; color: var(--muted); font-family: inherit; font-size: 14px; line-height: 1.5; }
+.menu-page .unit-editor { margin: var(--space-3) 0 var(--space-4); }
+.menu-page .unit-editor input { border-color: var(--line); border-radius: var(--radius); background: #fff; }
+.menu-page .unit-menu { gap: 0; margin-top: var(--space-3); border-top: 1px solid var(--line); }
+.menu-page .unit-menu-card {
+  min-height: 76px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+}
+.menu-page .unit-menu-card:hover { background: #f3f7f6; }
+.menu-page .unit-menu-card h2 { color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 600; }
+.menu-page .unit-menu-card p { margin-top: var(--space-1); color: var(--muted); font-family: inherit; font-size: 13px; }
+.menu-page .unit-question-count { display: block; width: fit-content; margin-top: var(--space-2); padding: 3px 8px; border-radius: 6px; background: #edf3f2; color: #355d58; font-size: 12px; letter-spacing: 0; text-align: left; text-transform: none; }
+.menu-page .empty-state { padding: var(--space-6) var(--space-2); color: var(--muted); text-align: left; }
+.workspace-page { width: min(1040px, calc(100% - 48px)); padding-top: var(--space-6); }
+.back-link { color: var(--muted); font-size: 13px; }
+.back-link:hover { color: var(--ink); text-decoration: underline; }
+.seat-toolbar { justify-content: flex-start; gap: var(--space-4); margin-bottom: var(--space-4); }
+.seat-toolbar .form-hint { margin: 0 0 0 auto; }
+.workspace-heading { margin: var(--space-4) 0 var(--space-6); }
+.workspace-heading h1 { color: var(--ink); font-size: 26px; font-weight: 600; }
+.resource-layout { gap: var(--space-6); }
+.teacher-view .resource-layout { grid-template-columns: minmax(260px, .7fr) minmax(0, 1fr); gap: var(--space-6); }
+.editor-card, .leaderboard-card, .challenge-card, .challenge-result {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: var(--space-4);
+}
+.form-heading { margin-bottom: var(--space-3); }
+.form-heading h2, .saved-heading h2, .question-list-intro h2 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.editor-card > label:not(.file-picker), .auth-form > label, .question-fields > label, .answer-fields > label, .field-label {
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--ink);
+  font-size: 13px;
+}
+.editor-card input:not([type="file"]), .editor-card textarea, .editor-card select,
+.auth-form input, .choice-editor input, .short-response-input {
+  border: 1px solid #aeb4bb;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+.editor-card input:not([type="file"]), .auth-form input, .choice-editor input { height: 40px; padding: 0 12px; }
+.editor-card textarea { padding: var(--space-2) var(--space-3); }
+.editor-card select { height: 40px; padding: 0 var(--space-3); }
+.editor-card input:focus, .editor-card textarea:focus, .editor-card select:focus,
+.auth-form input:focus, .choice-editor input:focus { border-color: var(--accent); box-shadow: none; }
+.editor-card input::placeholder, .editor-card textarea::placeholder, .auth-form input::placeholder,
+.choice-editor input::placeholder { color: #737b84; }
+.optional, .form-hint { color: var(--muted); font-size: 12px; }
+.form-footer { gap: var(--space-3); margin-top: var(--space-4); }
+.form-actions { gap: var(--space-2); }
+.form-message { color: #8b2424; font-size: 13px; }
+.status-error { border-color: #b56b6b; border-radius: var(--radius); background: #fff; color: #7c2020; }
+.saved-section { padding: 0; }
+.saved-heading { justify-content: flex-start; gap: var(--space-3); padding-bottom: var(--space-2); }
+.count-badge { color: var(--muted); font-size: 13px; font-weight: 400; }
+.empty-state { min-height: 64px; color: var(--muted); }
+.empty-state strong { color: var(--muted); font-size: 14px; }
+.empty-state p { color: var(--muted); font-size: 13px; }
+.resource-list, .question-list { gap: 0; padding-top: var(--space-2); }
+.resource-card { gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.resource-title { font-size: 14px; }
+.resource-meta, .leader-meta { color: var(--muted); font-size: 13px; }
+.resource-actions { gap: var(--space-2); }
+.choice-editor { gap: var(--space-2); margin: var(--space-2) 0; }
+.choice-editor > span, .choice-letter {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f4f5f6;
+  color: var(--ink);
+}
+.file-picker { min-height: 60px; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px dashed #9ba2aa; background: #fff; }
+.file-picker:hover { border-color: var(--ink); background: #f7f8f9; }
+.file-picker strong { font-size: 13px; }
+.file-picker small, .file-name { color: var(--muted); font-size: 12px; }
+.question-list-intro { justify-content: flex-start; gap: var(--space-3); margin: var(--space-6) 0 0; padding-bottom: var(--space-2); }
+.question-card { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.entry-title { color: var(--muted); }
+.question-prompt { color: var(--ink); font-size: 15px; }
+.entry-action { border-radius: 6px; color: var(--muted); font-size: 12px; }
+.entry-action:hover { border-color: var(--line); background: #f4f5f6; color: var(--ink); }
+.entry-action.delete-action:hover { border-color: #b56b6b; background: #fff; color: #7c2020; }
+.mcq-choice { gap: var(--space-3); padding: var(--space-2); }
+.mcq-choice:hover { background: #f4f5f6; }
+.mcq-choice:has(input:checked) { border-bottom-color: var(--accent); background: #edf3f2; }
+.mcq-choice input { accent-color: var(--accent); }
+.choice-text { color: var(--ink); font-size: 14px; }
+.text-button { color: var(--ink); font-size: 13px; }
+.answer-feedback { border-color: #a8c0b2; border-radius: var(--radius); background: #edf4ef; }
+.answer-incorrect .answer-feedback { border-color: #d3b5a8; background: #f7f0ec; }
+.feedback-good, .feedback-review { color: var(--ink); }
+.correct-answer, .explanation-copy, .ai-explain-output { color: var(--muted); font-size: 13px; }
+.skipped-message { border-radius: var(--radius); background: #f0f1f2; color: var(--ink); }
+.auth-dialog { padding: var(--space-6); }
+.auth-dialog::backdrop { background: rgba(25, 30, 36, .35); }
+.dialog-close { width: auto; padding: 0 var(--space-2); border-radius: var(--radius); color: var(--muted); font-size: 12px; }
+.dialog-close:hover { background: var(--accent-soft); color: var(--ink); }
+.leaderboard-card { padding: var(--space-4); }
+.leaderboard-list { gap: 0; }
+.leaderboard-row {
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.leaderboard-row.is-top { border-color: var(--line); background: #f1f5f3; }
+.rank-badge { width: auto; height: auto; display: block; border-radius: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; text-align: left; }
+.leaderboard-row.is-top .rank-badge { background: transparent; color: var(--accent-dark); }
+.leader-name { color: var(--ink); font-size: 14px; }
+.leader-real { color: var(--muted); }
+.leader-score { grid-column: 2; min-width: 0; text-align: left; }
+.leader-points { color: var(--accent-dark); font-size: 14px; }
+.leader-points-label { display: inline; margin-left: var(--space-1); color: var(--muted); font-size: 12px; }
+.score-bar { width: min(180px, 100%); height: 6px; margin-top: var(--space-2); border-radius: 4px; background: #e0e2e5; }
+.score-bar-fill { border-radius: 0; background: var(--accent); }
+.leaderboard-empty { padding: var(--space-4) 0; color: var(--muted); }
+.analytics-controls { max-width: 560px; display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: var(--space-3); margin: var(--space-4) 0 var(--space-6); }
+.analytics-controls label { color: var(--ink); font-size: 13px; font-weight: 600; }
+.analytics-controls select { width: 100%; height: 40px; padding: 0 var(--space-3); border: 1px solid #aeb4bb; border-radius: var(--radius); background: #fff; color: var(--ink); font: inherit; }
+.analytics-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
+.analytics-stat { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.analytics-stat-label { color: var(--muted); font-size: 12px; }
+.analytics-stat-value { display: block; margin-top: var(--space-1); color: var(--ink); font-size: 20px; font-weight: 600; }
+.analytics-section { margin-top: var(--space-6); }
+.analytics-section h2 { margin: 0 0 var(--space-3); font-size: 18px; font-weight: 600; }
+.analytics-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.analytics-table { width: 100%; border-collapse: collapse; text-align: left; }
+.analytics-table th, .analytics-table td { padding: var(--space-3); border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13px; }
+.analytics-table th { background: #f0f3f2; color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.analytics-table tr:last-child td { border-bottom: 0; }
+.analytics-table td:first-child { min-width: 180px; }
+.analytics-table .analytics-number { text-align: right; white-space: nowrap; }
+.analytics-topic { color: var(--ink); font-weight: 600; }
+.analytics-prompt { min-width: 240px; max-width: 520px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.analytics-low { color: #7b3b32; }
+.analytics-high { color: #355d58; }
+.challenge-card { margin-top: var(--space-6); }
+.challenge-card h2 { margin-bottom: var(--space-2); font-size: 18px; }
+.challenge-actions { gap: var(--space-2); }
+.unit-challenge-action { margin-top: var(--space-6); }
+.unit-challenge-action .form-hint { margin-top: var(--space-2); }
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 16px; }
+  .home-layout { width: calc(100% - 32px); padding: var(--space-6) 0; }
+  .floorplan-scroll { padding: var(--space-2); }
+  .floorplan-canvas { width: max(400px, 100%); max-width: none; }
+  .floorplan-canvas .seat-button { width: 22px; min-height: 22px; border-width: 2px; font-size: 10px; }
+  .cafe-footer { justify-content: flex-start; }
+  .cafe-footer .seat-counter { text-align: left; }
+  .menu-page { padding: var(--space-4) 12px; }
+  .menu-paper { padding: var(--space-4); }
+  .menu-page .unit-menu-card { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .workspace-page { width: calc(100% - 32px); }
+  .teacher-view .resource-layout { grid-template-columns: 1fr; }
+  .analytics-table { min-width: 620px; }
+}
+@media (max-width: 440px) {
+  .topbar { min-height: 60px; padding: 8px 12px; }
+  .brand { gap: 6px; font-size: 16px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .account-controls { gap: 6px; }
+  .account-controls .button { padding: 0 9px; font-size: 11px; }
+  .home-page, .home-layout, .menu-page { min-height: calc(100vh - 60px); }
+  .cafe-footer .seat-counter { text-align: left; }
+  .workspace-page { width: calc(100% - 24px); }
+  .analytics-controls { grid-template-columns: 1fr; gap: var(--space-2); }
+}
+
     </style>
 
   </head>
@@ -538,9 +839,7 @@ body { background: #e9e1d4; color: #33271f; }
       <header class="topbar">
         <div class="brand">
           <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M13 11h22v4l-3 3v15a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8V18l-2-3z" fill="#f3e8d1" stroke="#382a20" stroke-width="2"/>
-            <path d="M17 27h14v6a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#9d6841"/>
-            <path d="M17 15h14M21 7c-2 2 2 3 0 5m7-5c-2 2 2 3 0 5" fill="none" stroke="#f3e8d1" stroke-linecap="round" stroke-width="2"/>
+            <path d="M18 3h12M21 3v10l-8.3 14.2A3.2 3.2 0 0 0 15.5 32h17a3.2 3.2 0 0 0 2.8-4.8L27 13V3M17 23h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
           </svg>
           <span>Chemistry Cafe</span>
         </div>
@@ -560,7 +859,7 @@ body { background: #e9e1d4; color: #33271f; }
         <section class="page home-page active" id="home-page">
           <div class="home-layout">
             <div class="cafe-welcome">
-              <span class="cafe-kicker">CHEMISTRY CAFE · TABLE SERVICE</span>
+              <span class="cafe-kicker">CHEMISTRY CAFE</span>
               <h1 class="home-title">Find your seat</h1>
               <p class="home-intro">Choose a table, then browse today's study menu.</p>
             </div>
@@ -570,53 +869,30 @@ body { background: #e9e1d4; color: #33271f; }
                   <title id="cafe-plan-title">Top-down floor plan of Chemistry Cafe</title>
                   <desc id="cafe-plan-desc">A warm wood cafe with a curved counter, round tables, booth seating, windows, and plants.</desc>
                   <defs>
-                    <pattern id="cafe-wood" width="180" height="42" patternUnits="userSpaceOnUse">
-                      <rect width="180" height="42" fill="#aa744b"/>
-                      <path d="M0 1h180M0 40h180M48 1v19m68 0v20m38-40v20M12 20h150" stroke="#70492f" stroke-opacity=".35" stroke-width="2"/>
-                      <path d="M8 9h52m18 0h44m-96 22h42m49 0h42" stroke="#d6aa73" stroke-opacity=".3" stroke-width="3"/>
-                    </pattern>
-                    <linearGradient id="cafe-counter" x1="0" x2="1" y1="0" y2="1">
-                      <stop offset="0" stop-color="#f6eee0"/>
-                      <stop offset=".48" stop-color="#d8c6a9"/>
-                      <stop offset="1" stop-color="#a88e6e"/>
-                    </linearGradient>
-                    <linearGradient id="cafe-booth" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0" stop-color="#eadcc4"/>
-                      <stop offset="1" stop-color="#b99b77"/>
-                    </linearGradient>
-                    <radialGradient id="cafe-table">
-                      <stop offset="0" stop-color="#e7c797"/>
-                      <stop offset="1" stop-color="#9b6840"/>
-                    </radialGradient>
-                    <filter id="cafe-shadow" x="-30%" y="-30%" width="160%" height="170%">
-                      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#392417" flood-opacity=".28"/>
-                    </filter>
                     <g id="cafe-table-set">
-                      <ellipse cx="0" cy="8" rx="60" ry="55" fill="#4a3022" opacity=".22"/>
-                      <circle r="53" fill="url(#cafe-table)" stroke="#65432c" stroke-width="5"/>
-                      <circle r="45" fill="none" stroke="#e9c997" stroke-opacity=".72" stroke-width="2"/>
-                      <circle cx="0" cy="-2" r="7" fill="#fbf4e7"/>
-                      <path d="M-25 34h50" stroke="#61432f" stroke-width="5" stroke-linecap="round"/>
+                      <circle r="53" fill="#b9b7b2" stroke="#777873" stroke-width="5"/>
+                      <circle r="45" fill="none" stroke="#e5e4e1" stroke-width="2"/>
+                      <circle cx="0" cy="-2" r="7" fill="#f5f5f3"/>
+                      <path d="M-25 34h50" stroke="#777873" stroke-width="5" stroke-linecap="round"/>
                     </g>
                     <g id="cafe-plant">
-                      <circle r="13" fill="#b8794f"/>
-                      <path d="M0 3C-15-2-18-15-8-17-2-12 0-5 0 3m1 0C11-10 22-8 18 2 13 6 6 5 1 3m-2 1C-11 17-22 13-16 4-11 1-5 2-2 4m3 0C-2-12 7-20 12-12 12-6 7 0 1 4m-2 0C5 13 1 23-8 18-11 13-8 7-2 4" fill="#49764c"/>
-                      <circle cy="3" r="3" fill="#e1bd7b"/>
+                      <circle r="13" fill="#a5a49e"/>
+                      <path d="M0 3C-15-2-18-15-8-17-2-12 0-5 0 3m1 0C11-10 22-8 18 2 13 6 6 5 1 3m-2 1C-11 17-22 13-16 4-11 1-5 2-2 4m3 0C-2-12 7-20 12-12 12-6 7 0 1 4m-2 0C5 13 1 23-8 18-11 13-8 7-2 4" fill="#777873"/>
+                      <circle cy="3" r="3" fill="#deddd9"/>
                     </g>
                   </defs>
-                  <rect x="24" y="22" width="1152" height="656" rx="28" fill="#4b392b" opacity=".16" filter="url(#cafe-shadow)"/>
-                  <rect x="30" y="22" width="1140" height="650" rx="18" fill="#e8e0d1" stroke="#6b5540" stroke-width="8"/>
-                  <rect x="58" y="50" width="1084" height="594" rx="8" fill="url(#cafe-wood)" stroke="#f0e2c9" stroke-width="8"/>
-                  <path d="M60 55h1080M60 638h1080" stroke="#f5eee2" stroke-width="10"/>
+                  <rect x="30" y="22" width="1140" height="650" rx="18" fill="#efefed" stroke="#777873" stroke-width="8"/>
+                  <rect x="58" y="50" width="1084" height="594" rx="8" fill="#d9d8d4" stroke="#f5f5f3" stroke-width="8"/>
+                  <path d="M60 55h1080M60 638h1080" stroke="#f5f5f3" stroke-width="10"/>
                   <g opacity=".95">
                     <rect x="152" y="27" width="120" height="29" rx="4" fill="#a9c1c0" stroke="#6e655c" stroke-width="6"/>
                     <path d="M212 30v22M810 30v22" stroke="#f4ead8" stroke-width="5"/>
                     <rect x="796" y="27" width="120" height="29" rx="4" fill="#a9c1c0" stroke="#6e655c" stroke-width="6"/>
                     <rect x="1000" y="27" width="112" height="29" rx="4" fill="#a9c1c0" stroke="#6e655c" stroke-width="6"/>
                   </g>
-                  <g filter="url(#cafe-shadow)">
+                  <g>
                     <path d="M347 153C214 153 126 232 126 350s88 197 221 197h20v-61h-24c-93 0-151-53-151-136s58-136 151-136h24v-61z" fill="#493225"/>
-                    <path d="M350 168C226 168 146 239 146 350s80 182 204 182h8v-34h-12c-103 0-166-57-166-148s63-148 166-148h12v-34z" fill="url(#cafe-counter)" stroke="#f5e8d1" stroke-width="6"/>
+                    <path d="M350 168C226 168 146 239 146 350s80 182 204 182h8v-34h-12c-103 0-166-57-166-148s63-148 166-148h12v-34z" fill="#b6b5b0" stroke="#f5f5f3" stroke-width="6"/>
                     <path d="M337 188C244 188 182 248 182 350s62 162 155 162h17v-17h-15c-83 0-137-53-137-145s54-145 137-145h15v-17z" fill="#704a31"/>
                     <path d="M333 207C255 207 204 259 204 350s51 143 129 143h28v-27h-25c-66 0-105-42-105-116s39-116 105-116h25v-27z" fill="#d7bb8e"/>
                     <path d="M210 265c21-26 48-37 84-37m-84 207c22 27 49 37 84 37" fill="none" stroke="#fff5e3" stroke-opacity=".62" stroke-width="7" stroke-linecap="round"/>
@@ -635,38 +911,38 @@ body { background: #e9e1d4; color: #33271f; }
                     <rect x="394" y="430" width="52" height="44" rx="14"/>
                     <rect x="394" y="508" width="52" height="44" rx="14"/>
                   </g>
-                  <g filter="url(#cafe-shadow)">
-                    <g transform="translate(664 198)"><use href="#cafe-table-set"/></g>
-                    <g transform="translate(664 354)"><use href="#cafe-table-set"/></g>
-                    <g transform="translate(664 510)"><use href="#cafe-table-set"/></g>
+                  <g>
+                    <g transform="translate(664 150)"><use href="#cafe-table-set"/></g>
+                    <g transform="translate(664 350)"><use href="#cafe-table-set"/></g>
+                    <g transform="translate(664 550)"><use href="#cafe-table-set"/></g>
                   </g>
                   <g fill="#d9c8ac" stroke="#77593f" stroke-width="5">
-                    <rect x="642" y="112" width="44" height="38" rx="13"/>
-                    <rect x="642" y="246" width="44" height="38" rx="13"/>
-                    <rect x="642" y="268" width="44" height="38" rx="13"/>
-                    <rect x="642" y="402" width="44" height="38" rx="13"/>
-                    <rect x="642" y="424" width="44" height="38" rx="13"/>
-                    <rect x="642" y="558" width="44" height="38" rx="13"/>
-                    <rect x="558" y="176" width="40" height="44" rx="13"/>
-                    <rect x="730" y="176" width="40" height="44" rx="13"/>
-                    <rect x="558" y="332" width="40" height="44" rx="13"/>
-                    <rect x="730" y="332" width="40" height="44" rx="13"/>
-                    <rect x="558" y="488" width="40" height="44" rx="13"/>
-                    <rect x="730" y="488" width="40" height="44" rx="13"/>
+                    <rect x="642" y="64" width="44" height="38" rx="13"/>
+                    <rect x="642" y="198" width="44" height="38" rx="13"/>
+                    <rect x="642" y="264" width="44" height="38" rx="13"/>
+                    <rect x="642" y="398" width="44" height="38" rx="13"/>
+                    <rect x="642" y="464" width="44" height="38" rx="13"/>
+                    <rect x="642" y="598" width="44" height="38" rx="13"/>
+                    <rect x="558" y="128" width="40" height="44" rx="13"/>
+                    <rect x="730" y="128" width="40" height="44" rx="13"/>
+                    <rect x="558" y="328" width="40" height="44" rx="13"/>
+                    <rect x="730" y="328" width="40" height="44" rx="13"/>
+                    <rect x="558" y="528" width="40" height="44" rx="13"/>
+                    <rect x="730" y="528" width="40" height="44" rx="13"/>
                   </g>
-                  <g filter="url(#cafe-shadow)">
+                  <g>
                     <g>
                       <rect x="906" y="104" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
-                      <rect x="906" y="132" width="186" height="70" rx="18" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="132" width="186" height="70" rx="18" fill="#b8b7b2" stroke="#858680" stroke-width="5"/>
                       <rect x="930" y="146" width="138" height="40" rx="12" fill="#ddcbb0"/>
                       <rect x="906" y="255" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
-                      <rect x="906" y="283" width="186" height="70" rx="18" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="283" width="186" height="70" rx="18" fill="#b8b7b2" stroke="#858680" stroke-width="5"/>
                       <rect x="930" y="297" width="138" height="40" rx="12" fill="#ddcbb0"/>
                       <rect x="906" y="406" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
-                      <rect x="906" y="434" width="186" height="70" rx="18" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="434" width="186" height="70" rx="18" fill="#b8b7b2" stroke="#858680" stroke-width="5"/>
                       <rect x="930" y="448" width="138" height="40" rx="12" fill="#ddcbb0"/>
                       <rect x="906" y="557" width="186" height="28" rx="13" fill="#eee5d7" stroke="#826c55" stroke-width="5"/>
-                      <rect x="906" y="585" width="186" height="42" rx="16" fill="url(#cafe-booth)" stroke="#826c55" stroke-width="5"/>
+                      <rect x="906" y="585" width="186" height="42" rx="16" fill="#b8b7b2" stroke="#858680" stroke-width="5"/>
                     </g>
                     <g fill="#604c3b">
                       <rect x="827" y="145" width="58" height="58" rx="7"/><rect x="827" y="296" width="58" height="58" rx="7"/><rect x="827" y="447" width="58" height="58" rx="7"/>
@@ -680,25 +956,23 @@ body { background: #e9e1d4; color: #33271f; }
                   <g transform="translate(548 586)"><use href="#cafe-plant"/></g>
                   <path d="M500 650v22m195-22v22" stroke="#49382b" stroke-width="7"/>
                   <path d="M512 650h171" stroke="#efe5d7" stroke-width="7"/>
-                  <text x="60" y="87" fill="#f6e8cd" font-size="17" font-family="Georgia,serif" letter-spacing="3">CHEMISTRY CAFE</text>
-                  <text x="1002" y="86" fill="#f6e8cd" font-size="12" font-family="Georgia,serif" letter-spacing="2">EST. 2025</text>
                 </svg>
                 <button class="seat-button" type="button" data-seat="1" aria-pressed="false" style="left:35%;top:31%"><span>1</span></button>
                 <button class="seat-button" type="button" data-seat="2" aria-pressed="false" style="left:35%;top:46%"><span>2</span></button>
                 <button class="seat-button" type="button" data-seat="3" aria-pressed="false" style="left:35%;top:61.5%"><span>3</span></button>
                 <button class="seat-button" type="button" data-seat="4" aria-pressed="false" style="left:35%;top:76%"><span>4</span></button>
-                <button class="seat-button" type="button" data-seat="5" aria-pressed="false" style="left:55.3%;top:18.7%"><span>5</span></button>
-                <button class="seat-button" type="button" data-seat="6" aria-pressed="false" style="left:55.3%;top:37.8%"><span>6</span></button>
-                <button class="seat-button" type="button" data-seat="7" aria-pressed="false" style="left:48.2%;top:28.3%"><span>7</span></button>
-                <button class="seat-button" type="button" data-seat="8" aria-pressed="false" style="left:62.5%;top:28.3%"><span>8</span></button>
-                <button class="seat-button" type="button" data-seat="9" aria-pressed="false" style="left:55.3%;top:41%"><span>9</span></button>
-                <button class="seat-button" type="button" data-seat="10" aria-pressed="false" style="left:55.3%;top:60%"><span>10</span></button>
-                <button class="seat-button" type="button" data-seat="11" aria-pressed="false" style="left:48.2%;top:50.5%"><span>11</span></button>
-                <button class="seat-button" type="button" data-seat="12" aria-pressed="false" style="left:62.5%;top:50.5%"><span>12</span></button>
-                <button class="seat-button" type="button" data-seat="13" aria-pressed="false" style="left:55.3%;top:63.3%"><span>13</span></button>
-                <button class="seat-button" type="button" data-seat="14" aria-pressed="false" style="left:55.3%;top:82.4%"><span>14</span></button>
-                <button class="seat-button" type="button" data-seat="15" aria-pressed="false" style="left:48.2%;top:72.9%"><span>15</span></button>
-                <button class="seat-button" type="button" data-seat="16" aria-pressed="false" style="left:62.5%;top:72.9%"><span>16</span></button>
+                <button class="seat-button" type="button" data-seat="5" aria-pressed="false" style="left:55.3%;top:11.9%"><span>5</span></button>
+                <button class="seat-button" type="button" data-seat="6" aria-pressed="false" style="left:55.3%;top:30.9%"><span>6</span></button>
+                <button class="seat-button" type="button" data-seat="7" aria-pressed="false" style="left:48.2%;top:21.4%"><span>7</span></button>
+                <button class="seat-button" type="button" data-seat="8" aria-pressed="false" style="left:62.5%;top:21.4%"><span>8</span></button>
+                <button class="seat-button" type="button" data-seat="9" aria-pressed="false" style="left:55.3%;top:40.6%"><span>9</span></button>
+                <button class="seat-button" type="button" data-seat="10" aria-pressed="false" style="left:55.3%;top:59.4%"><span>10</span></button>
+                <button class="seat-button" type="button" data-seat="11" aria-pressed="false" style="left:48.2%;top:50%"><span>11</span></button>
+                <button class="seat-button" type="button" data-seat="12" aria-pressed="false" style="left:62.5%;top:50%"><span>12</span></button>
+                <button class="seat-button" type="button" data-seat="13" aria-pressed="false" style="left:55.3%;top:69.1%"><span>13</span></button>
+                <button class="seat-button" type="button" data-seat="14" aria-pressed="false" style="left:55.3%;top:88%"><span>14</span></button>
+                <button class="seat-button" type="button" data-seat="15" aria-pressed="false" style="left:48.2%;top:78.6%"><span>15</span></button>
+                <button class="seat-button" type="button" data-seat="16" aria-pressed="false" style="left:62.5%;top:78.6%"><span>16</span></button>
                 <button class="seat-button" type="button" data-seat="17" aria-pressed="false" style="left:80%;top:24%"><span>17</span></button>
                 <button class="seat-button" type="button" data-seat="18" aria-pressed="false" style="left:88%;top:24%"><span>18</span></button>
                 <button class="seat-button" type="button" data-seat="19" aria-pressed="false" style="left:80%;top:45.5%"><span>19</span></button>
@@ -711,7 +985,7 @@ body { background: #e9e1d4; color: #33271f; }
             </div>
             <div class="cafe-footer">
               <p class="seat-counter" id="seat-counter">Choose an open seat, or browse as a guest.</p>
-              <button class="button button-primary" id="enter-menu" type="button" disabled>Browse today's menu <span aria-hidden="true">→</span></button>
+              <button class="button button-primary" id="enter-menu" type="button" disabled>Browse today's menu</button>
             </div>
           </div>
         </section>
@@ -719,15 +993,15 @@ body { background: #e9e1d4; color: #33271f; }
         <section class="page menu-page" id="menu-page" aria-labelledby="menu-title" hidden>
           <div class="menu-paper">
             <div class="menu-topline">
-              <button class="back-link" type="button" data-page="home">← Cafe floor</button>
+              <button class="back-link" type="button" data-page="home">Cafe floor</button>
               <span class="form-hint" id="menu-seat-label"></span>
               <button class="button button-outline button-small" id="open-question-bank" type="button" hidden>Question bank</button>
+              <button class="button button-outline button-small" id="open-student-analytics" type="button" hidden>Student performance</button>
             </div>
             <div class="menu-title-block">
               <span class="cafe-kicker">CHEMISTRY CAFE · STUDY MENU</span>
               <h1 id="menu-title">Today's menu</h1>
               <p>Choose a unit to review. When you are ready, check out with a 10-question challenge.</p>
-              <div class="menu-ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
             </div>
             <p class="form-message page-status" id="menu-status" role="status" aria-live="polite"></p>
             <form class="unit-editor" id="unit-form" hidden>
@@ -735,13 +1009,12 @@ body { background: #e9e1d4; color: #33271f; }
               <button class="button button-primary" type="submit">Add to menu</button>
             </form>
             <div class="unit-menu" id="unit-menu-list"><div class="empty-state"><strong>Preparing today's menu…</strong></div></div>
-            <footer class="menu-footer">PREPARED FRESH FOR CURIOUS MINDS</footer>
           </div>
         </section>
 
         <section class="page workspace-page" id="unit-study-page" aria-labelledby="unit-study-title" hidden>
           <div class="seat-toolbar">
-            <button class="back-link" type="button" data-page="menu">← Back to menu</button>
+            <button class="back-link" type="button" data-page="menu">Back to menu</button>
             <span class="form-hint" id="study-seat-label"></span>
           </div>
           <div class="workspace-heading">
@@ -757,8 +1030,8 @@ body { background: #e9e1d4; color: #33271f; }
               <input id="resource-title" name="title" type="text" placeholder="e.g. Atomic structure slides" maxlength="120" />
               <label for="resource-file">PowerPoint or PDF</label>
               <input class="visually-hidden" id="resource-file" name="file" type="file" accept=".ppt,.pptx,.pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf" required />
-              <label class="file-picker" for="resource-file"><span class="upload-icon">↑</span><span><strong>Choose a file</strong><small>PPT, PPTX, or PDF · up to 50 MB</small></span><span class="file-name" id="resource-file-name">No file selected</span></label>
-              <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file <span aria-hidden="true">→</span></button></div>
+              <label class="file-picker" for="resource-file"><span><strong>Choose a file</strong><small>PPT, PPTX, or PDF · up to 50 MB</small></span><span class="file-name" id="resource-file-name">No file selected</span></label>
+              <div class="form-footer"><span class="form-message" id="resource-message" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Upload file</button></div>
             </form>
             <section class="saved-section resource-list-section" aria-labelledby="resource-list-title">
               <div class="saved-heading"><h2 id="resource-list-title">Study materials</h2><span class="count-badge" id="resource-count">0</span></div>
@@ -783,7 +1056,7 @@ body { background: #e9e1d4; color: #33271f; }
         </section>
 
         <section class="page workspace-page" id="questions-page" aria-labelledby="questions-title" hidden>
-          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <button class="back-link" type="button" data-page="home">Back to home</button>
           <div class="workspace-heading question-heading">
             <h1 id="questions-title">Regents questions</h1>
             <button class="button button-primary" id="new-question-button" type="button" hidden>Add question</button>
@@ -803,11 +1076,11 @@ body { background: #e9e1d4; color: #33271f; }
                 <textarea id="question-prompt" name="prompt" rows="4" placeholder="Type the Regents-style question..." maxlength="5000" required></textarea>
                 <label for="question-image">Question image <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="question-image" name="image" type="file" accept="image/*" />
-                <label class="file-picker" for="question-image"><span class="upload-icon">↑</span><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
+                <label class="file-picker" for="question-image"><span><strong>Add an image</strong><small>PNG, JPG, or WebP · up to 15 MB</small></span><span class="file-name" id="question-image-name">No file selected</span></label>
                 <p class="form-hint" id="question-image-hint"></p>
                 <label for="teaching-image">Teaching image <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="teaching-image" name="teaching_image" type="file" accept="image/*" />
-                <label class="file-picker" for="teaching-image"><span class="upload-icon">↑</span><span><strong>Add an image for review</strong><small>Shown below the question after an incorrect answer · up to 15 MB</small></span><span class="file-name" id="teaching-image-name">No file selected</span></label>
+                <label class="file-picker" for="teaching-image"><span><strong>Add an image for review</strong><small>Shown below the question after an incorrect answer · up to 15 MB</small></span><span class="file-name" id="teaching-image-name">No file selected</span></label>
                 <p class="form-hint" id="teaching-image-hint"></p>
               </div>
               <div class="answer-fields">
@@ -833,11 +1106,11 @@ body { background: #e9e1d4; color: #33271f; }
                 <input id="explanation-url" name="explanation_url" type="url" placeholder="https://..." />
                 <label for="explanation-video">Or upload a short video <span class="optional">(optional)</span></label>
                 <input class="visually-hidden" id="explanation-video" name="video" type="file" accept="video/mp4,video/webm" />
-                <label class="file-picker" for="explanation-video"><span class="upload-icon">▶</span><span><strong>Add an explanation video</strong><small>MP4 or WebM · up to 100 MB</small></span><span class="file-name" id="explanation-video-name">No file selected</span></label>
+                <label class="file-picker" for="explanation-video"><span><strong>Add an explanation video</strong><small>MP4 or WebM · up to 100 MB</small></span><span class="file-name" id="explanation-video-name">No file selected</span></label>
                 <p class="form-hint" id="explanation-video-hint"></p>
               </div>
             </div>
-            <div class="form-footer"><span class="form-message" id="question-message" role="status" aria-live="polite"></span><div class="form-actions"><button class="button button-outline" id="cancel-question" type="button">Cancel</button><button class="button button-primary" type="submit"><span id="question-submit-label">Save question</span> <span aria-hidden="true">→</span></button></div></div>
+            <div class="form-footer"><span class="form-message" id="question-message" role="status" aria-live="polite"></span><div class="form-actions"><button class="button button-outline" id="cancel-question" type="button">Cancel</button><button class="button button-primary" type="submit"><span id="question-submit-label">Save question</span></button></div></div>
           </form>
           <p class="form-message page-status" id="questions-status" role="status" aria-live="polite"></p>
           <section aria-labelledby="question-list-title">
@@ -846,7 +1119,7 @@ body { background: #e9e1d4; color: #33271f; }
           </section>
         </section>
         <section class="page workspace-page" id="leaderboard-page" aria-labelledby="leaderboard-title" hidden>
-          <button class="back-link" type="button" data-page="home">← Back to home</button>
+          <button class="back-link" type="button" data-page="home">Back to home</button>
           <div class="workspace-heading">
             <h1 id="leaderboard-title">Leaderboard</h1>
           </div>
@@ -857,12 +1130,27 @@ body { background: #e9e1d4; color: #33271f; }
             <div class="leaderboard-list" id="leaderboard-list"><div class="leaderboard-empty">Loading leaderboard...</div></div>
           </section>
         </section>
+        <section class="page workspace-page" id="student-analytics-page" aria-labelledby="student-analytics-title" hidden>
+          <button class="back-link" type="button" data-page="menu">Back to menu</button>
+          <div class="workspace-heading">
+            <h1 id="student-analytics-title">Student performance</h1>
+          </div>
+          <p class="leaderboard-note">Signed-in review and checkout attempts, including retries. Guest and code-managed questions are not included.</p>
+          <p class="form-message page-status" id="student-analytics-status" role="status" aria-live="polite"></p>
+          <div class="analytics-controls">
+            <label for="analytics-student-select">Student</label>
+            <select id="analytics-student-select" aria-label="Select a student"></select>
+          </div>
+          <div id="student-analytics-content">
+            <div class="empty-state"><strong>Select a student to view performance.</strong></div>
+          </div>
+        </section>
       </main>
     </div>
     <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
       <div class="dialog-top">
         <h2 id="auth-title">Sign in</h2>
-        <button class="dialog-close" id="auth-close" type="button" aria-label="Close">×</button>
+        <button class="dialog-close" id="auth-close" type="button" aria-label="Close">Close</button>
       </div>
       <form class="auth-form" id="login-form">
         <div id="email-field">
@@ -911,6 +1199,7 @@ const pages = {
   unitStudy: document.getElementById("unit-study-page"),
   questions: document.getElementById("questions-page"),
   leaderboard: document.getElementById("leaderboard-page"),
+  studentAnalytics: document.getElementById("student-analytics-page"),
 };
 const DEFAULT_UNIT_ID = "00000000-0000-4000-8000-000000000001";
 let client = null;
@@ -1144,7 +1433,7 @@ function showStatus(id, message, isError = false) {
 }
 
 function showPage(name) {
-  if (name === "questions" && !isTeacher) {
+  if ((name === "questions" || name === "studentAnalytics") && !isTeacher) {
     showPage("menu");
     return;
   }
@@ -1158,6 +1447,7 @@ function showPage(name) {
   if (name === "unitStudy") renderUnitStudy();
   if (name === "questions") renderQuestions();
   if (name === "leaderboard") loadLeaderboard();
+  if (name === "studentAnalytics") loadStudentPerformance();
 }
 
 document.querySelectorAll("[data-page]").forEach((button) => {
@@ -1170,6 +1460,12 @@ document.querySelectorAll("[data-page]").forEach((button) => {
 document.getElementById("header-leaderboard").addEventListener("click", () => showPage("leaderboard"));
 document.getElementById("open-question-bank").addEventListener("click", () => {
   if (isTeacher) showPage("questions");
+});
+document.getElementById("open-student-analytics").addEventListener("click", () => {
+  if (isTeacher) showPage("studentAnalytics");
+});
+document.getElementById("analytics-student-select").addEventListener("change", (event) => {
+  loadStudentQuestionPerformance(event.currentTarget.value);
 });
 document.getElementById("enter-menu").addEventListener("click", () => showPage("menu"));
 function renderSeatMap() {
@@ -1197,7 +1493,7 @@ function applySeatSelection(seatNumber) {
   const guest = !currentUser;
   const enterButton = document.getElementById("enter-menu");
   enterButton.disabled = !guest && !selectedSeat;
-  enterButton.textContent = guest ? "Browse menu as guest →" : "Browse today's menu →";
+  enterButton.textContent = guest ? "Browse menu as guest" : "Browse today's menu";
   document.getElementById("seat-counter").textContent = guest
     ? "Guests can browse and review. Sign in to reserve a seat and earn challenge points."
     : selectedSeat
@@ -1315,11 +1611,10 @@ function renderUnitMenu() {
     list.append(empty);
     return;
   }
-  list.replaceChildren(...units.map((unit, index) => {
+  list.replaceChildren(...units.map((unit) => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "unit-menu-card";
-    const number = textElement("span", "unit-menu-number", String(index + 1).padStart(2, "0"));
     const copy = document.createElement("span");
     copy.className = "menu-unit-copy";
     const title = document.createElement("h2");
@@ -1329,9 +1624,9 @@ function renderUnitMenu() {
     const count = document.createElement("span");
     count.className = "unit-question-count";
     const questionCount = questions.filter((question) => question.unit_id === unit.id && isValidQuestion(question)).length;
-    count.textContent = `${questionCount} ${questionCount === 1 ? "QUESTION" : "QUESTIONS"}`;
+    count.textContent = `${questionCount} ${questionCount === 1 ? "question" : "questions"}`;
     copy.append(title, description);
-    card.append(number, copy, count, textElement("span", "menu-arrow", "›"));
+    card.append(copy, count);
     card.addEventListener("click", () => openUnit(unit));
     return card;
   }));
@@ -1503,7 +1798,7 @@ async function finishUnitChallenge(event) {
     summary.append(textElement("h2", "", `Checkout score: ${result.score}/${result.total}`));
     summary.append(textElement("p", "challenge-feedback",
       result.passed
-        ? (result.point_awarded ? "Challenge passed - you earned one point for this unit!" : "Challenge passed. Your unit point was already earned.")
+        ? (result.point_awarded ? "Challenge passed - you earned one point for this unit." : "Challenge passed. Your unit point was already earned.")
         : "You need 9 correct answers to pass. Review the explanations and try again later."));
     const reviewItems = await Promise.all(result.review.map(async (item, index) => {
       const wrapper = document.createElement("article");
@@ -1596,6 +1891,7 @@ function setTeacherControls() {
   document.getElementById("unit-form").hidden = !isTeacher;
   document.getElementById("new-question-button").hidden = !isTeacher;
   document.getElementById("open-question-bank").hidden = !isTeacher;
+  document.getElementById("open-student-analytics").hidden = !isTeacher;
   if (!isTeacher) document.getElementById("question-form").hidden = true;
   document.getElementById("unit-study-page").classList.toggle("teacher-view", isTeacher);
   const roleLabel = currentUser ? (isTeacher ? "TEACHER" : "STUDENT") : "";
@@ -1686,6 +1982,8 @@ async function loadUnits() {
 }
 
 let leaderboard = [];
+let studentPerformance = [];
+let studentAnalyticsRequest = 0;
 
 function renderLeaderboard() {
   const list = document.getElementById("leaderboard-list");
@@ -1761,6 +2059,197 @@ async function loadLeaderboard() {
     renderLeaderboard();
   }
 }
+
+function analyticsTable(headers, rows) {
+  const table = document.createElement("table");
+  table.className = "analytics-table";
+  const head = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  headers.forEach((header) => headerRow.append(textElement("th", "", header)));
+  head.append(headerRow);
+  const body = document.createElement("tbody");
+  rows.forEach((cells) => {
+    const row = document.createElement("tr");
+    cells.forEach((cell, index) => {
+      const td = document.createElement("td");
+      if (typeof cell === "string" || typeof cell === "number") td.textContent = String(cell);
+      else if (cell) td.append(cell);
+      if (index > 0) td.classList.add("analytics-number");
+      row.append(td);
+    });
+    body.append(row);
+  });
+  table.append(head, body);
+  const wrap = document.createElement("div");
+  wrap.className = "analytics-table-wrap";
+  wrap.append(table);
+  return wrap;
+}
+
+function percentage(correct, total) {
+  return total ? `${Math.round((correct / total) * 100)}%` : "—";
+}
+
+function renderStudentQuestionPerformance(student, questions) {
+  const content = document.getElementById("student-analytics-content");
+  content.replaceChildren();
+
+  const total = Number(student.total_attempts) || 0;
+  const correct = Number(student.correct_attempts) || 0;
+  const incorrect = Number(student.incorrect_attempts) || 0;
+  const summary = document.createElement("div");
+  summary.className = "analytics-summary";
+  [
+    ["Correct", `${percentage(correct, total)} (${correct})`],
+    ["Incorrect", `${percentage(incorrect, total)} (${incorrect})`],
+    ["Total attempts", String(total)],
+  ].forEach(([label, value]) => {
+    const stat = document.createElement("div");
+    stat.className = "analytics-stat";
+    stat.append(textElement("div", "analytics-stat-label", label));
+    stat.append(textElement("strong", "analytics-stat-value", value));
+    summary.append(stat);
+  });
+  content.append(summary);
+
+  if (!total) {
+    content.append(textElement("div", "empty-state", "No signed-in question attempts recorded yet."));
+    return;
+  }
+
+  const topics = new Map();
+  questions.forEach((question) => {
+    const key = `${question.unit_name} · ${question.topic}`;
+    const topic = topics.get(key) || { attempts: 0, correct: 0, incorrect: 0 };
+    topic.attempts += Number(question.total_attempts) || 0;
+    topic.correct += Number(question.correct_attempts) || 0;
+    topic.incorrect += Number(question.incorrect_attempts) || 0;
+    topics.set(key, topic);
+  });
+  const topicRows = [...topics.entries()]
+    .sort((a, b) => (a[1].correct / a[1].attempts) - (b[1].correct / b[1].attempts))
+    .map(([name, topic]) => [
+      textElement("span", "analytics-topic", name),
+      topic.attempts,
+      percentage(topic.correct, topic.attempts),
+      percentage(topic.incorrect, topic.attempts),
+    ]);
+  const topicSection = document.createElement("section");
+  topicSection.className = "analytics-section";
+  topicSection.append(textElement("h2", "", "Topic breakdown"));
+  topicSection.append(analyticsTable(["Unit / topic", "Attempts", "Correct", "Incorrect"], topicRows));
+  content.append(topicSection);
+
+  const questionRows = questions.map((question) => {
+    const prompt = textElement("div", "analytics-prompt", question.prompt || "Question text unavailable");
+    prompt.prepend(textElement("div", "analytics-topic", `${question.unit_name} · ${question.topic}`));
+    const attempts = Number(question.total_attempts) || 0;
+    const correctAttempts = Number(question.correct_attempts) || 0;
+    const incorrectAttempts = Number(question.incorrect_attempts) || 0;
+    const correctRate = attempts ? Math.round((correctAttempts / attempts) * 100) : 0;
+    const incorrectRate = attempts ? Math.round((incorrectAttempts / attempts) * 100) : 0;
+    return [
+      prompt,
+      attempts,
+      correctAttempts,
+      incorrectAttempts,
+      textElement("span", correctRate < 50 ? "analytics-low" : "analytics-high", `${correctRate}%`),
+      textElement("span", incorrectRate >= 50 ? "analytics-low" : "", `${incorrectRate}%`),
+    ];
+  });
+  const questionSection = document.createElement("section");
+  questionSection.className = "analytics-section";
+  questionSection.append(textElement("h2", "", "Question performance"));
+  questionSection.append(analyticsTable(
+    ["Question", "Attempts", "Correct", "Incorrect", "Correct %", "Incorrect %"],
+    questionRows,
+  ));
+  content.append(questionSection);
+}
+
+async function loadStudentQuestionPerformance(studentId) {
+  if (!client || !isTeacher || !studentId) return;
+  const revision = ++studentAnalyticsRequest;
+  const content = document.getElementById("student-analytics-content");
+  content.replaceChildren(textElement("div", "empty-state", "Loading student performance..."));
+  showStatus("student-analytics-status", "");
+  try {
+    const result = throwIfSupabaseError(await client.supabase.rpc("get_teacher_student_question_stats", {
+      p_student_id: studentId,
+    }));
+    if (!Array.isArray(result)) throw new Error("The student performance response is invalid.");
+    if (revision !== studentAnalyticsRequest || !isTeacher) return;
+    const student = studentPerformance.find((entry) => entry.student_id === studentId);
+    if (!student) throw new Error("The selected student is no longer available.");
+    renderStudentQuestionPerformance(student, result);
+  } catch (error) {
+    if (revision !== studentAnalyticsRequest) return;
+    content.replaceChildren(textElement("div", "empty-state", "Student performance is unavailable."));
+    showStatus("student-analytics-status", `Could not load student performance: ${error.message}`, true);
+  }
+}
+
+async function loadStudentPerformance() {
+  if (!isTeacher) {
+    showPage("menu");
+    return;
+  }
+  const revision = ++studentAnalyticsRequest;
+  const select = document.getElementById("analytics-student-select");
+  const content = document.getElementById("student-analytics-content");
+  if (!client) {
+    content.replaceChildren(textElement("div", "empty-state", "Student performance is unavailable."));
+    showStatus("student-analytics-status", "Check your Supabase setup and internet connection.", true);
+    return;
+  }
+  showStatus("student-analytics-status", "");
+  try {
+    const result = throwIfSupabaseError(await client.supabase.rpc("get_teacher_student_summary"));
+    if (revision !== studentAnalyticsRequest || !isTeacher) return;
+    if (!Array.isArray(result)) throw new Error("The student list response is invalid.");
+    studentPerformance = result;
+    const previousStudent = select.value;
+    select.replaceChildren(new Option("Choose a student", ""));
+    studentPerformance.forEach((student) => {
+      const label = student.real_name
+        ? `${student.student_name} (${student.real_name})`
+        : student.student_name;
+      select.add(new Option(label, student.student_id));
+    });
+    const selectedStudentId = studentPerformance.some((student) => student.student_id === previousStudent)
+      ? previousStudent
+      : studentPerformance.length
+        ? studentPerformance[0].student_id
+        : "";
+    select.value = selectedStudentId;
+    select.disabled = !selectedStudentId;
+    if (!selectedStudentId) {
+      content.replaceChildren(textElement("div", "empty-state", "No student accounts are available."));
+      return;
+    }
+    await loadStudentQuestionPerformance(selectedStudentId);
+  } catch (error) {
+    if (revision !== studentAnalyticsRequest || !isTeacher) return;
+    studentPerformance = [];
+    select.replaceChildren(new Option("Choose a student", ""));
+    select.disabled = true;
+    content.replaceChildren(textElement("div", "empty-state", "Student performance is unavailable."));
+    showStatus("student-analytics-status", `Could not load student list: ${error.message}`, true);
+  }
+}
+
+function clearStudentAnalytics() {
+  studentAnalyticsRequest += 1;
+  studentPerformance = [];
+  const select = document.getElementById("analytics-student-select");
+  select.replaceChildren(new Option("Choose a student", ""));
+  select.disabled = true;
+  document.getElementById("student-analytics-content").replaceChildren(
+    textElement("div", "empty-state", "Sign in with a teacher account to view student performance."),
+  );
+  showStatus("student-analytics-status", "");
+}
+
 async function loadResources() {
   if (!client) return;
   const list = document.getElementById("resource-list");
@@ -2219,7 +2708,7 @@ function renderAnswerFeedback(question, selectedAnswer, result, container) {
   const correct = Boolean(result.is_correct);
   container.replaceChildren();
   const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
-    correct ? "Correct - nice work!" : "Not quite. Review this one.");
+    correct ? "Correct. Review the explanation." : "Not quite. Review this one.");
   container.append(heading);
   if (question.question_type === "short_response") {
     const correctAnswer = Array.isArray(result.accepted_answers) ? result.accepted_answers[0] : "";
@@ -2747,7 +3236,11 @@ async function syncAuth(user, profileInfo) {
     const savedSeat = currentProfile && currentProfile.seat_number;
     applySeatSelection(savedSeat);
     if (selectedUnit && !activeChallenge) renderUnitStudy();
-    if (wasTeacher && !isTeacher) closeQuestionEditor();
+    if (wasTeacher && !isTeacher) {
+      closeQuestionEditor();
+      clearStudentAnalytics();
+      if (pages.studentAnalytics && !pages.studentAnalytics.hidden) showPage("menu");
+    }
     setTeacherControls();
     renderResources();
     renderQuestions();
@@ -2755,7 +3248,11 @@ async function syncAuth(user, profileInfo) {
     setConnectionMessage("", false);
     return true;
   } catch (error) {
-    if (wasTeacher && !isTeacher) closeQuestionEditor();
+    if (wasTeacher && !isTeacher) {
+      closeQuestionEditor();
+      clearStudentAnalytics();
+      if (pages.studentAnalytics && !pages.studentAnalytics.hidden) showPage("menu");
+    }
     applySeatSelection(currentProfile && currentProfile.seat_number);
     if (selectedUnit && !activeChallenge) renderUnitStudy();
     setTeacherControls();
