@@ -2349,7 +2349,7 @@ async function confirmLeaderboardChange() {
     leaderboardSelectionMode = false;
     selectedLeaderboardStudents.clear();
     const loaded = restoring
-      ? await loadHiddenLeaderboardStudents()
+      ? (await Promise.all([loadLeaderboard(), loadHiddenLeaderboardStudents()])).every(Boolean)
       : await loadLeaderboard();
     if (loaded) {
       showStatus("leaderboard-status", restoring
