@@ -168,8 +168,19 @@ button:disabled { cursor: wait; opacity: .65; }
 .study-card strong { font-size: 19px; font-weight: 600; }
 .study-card span { color: var(--muted); font-size: 14px; }
 .workspace-page { width: min(1040px, calc(100% - 48px)); margin: 0 auto; padding-top: 24px; }
-.back-link { padding: 4px 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
-.back-link:hover { color: var(--accent-dark); text-decoration: underline; }
+.back-link {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid #d8d3ca;
+  border-radius: 6px;
+  background: #faf9f7;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+.back-link:hover { border-color: #bbb5aa; background: #fff; color: var(--accent-dark); }
 .workspace-heading { margin: 24px 0 30px; }
 .workspace-heading h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.2; }
 .question-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -349,6 +360,14 @@ button:disabled { cursor: wait; opacity: .65; }
 .study-card:nth-child(2) { animation-delay: .1s; }
 .study-card:nth-child(3) { animation-delay: .16s; }
 .leaderboard-card { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 18px; }
+.leaderboard-toolbar { display: flex; align-items: stretch; flex-direction: column; gap: 0; }
+.leaderboard-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; width: 100%; margin: 10px 0 0; }
+.leaderboard-actions .button { min-height: 29px; padding: 0 8px; font-size: 10px; }
+.leaderboard-name-row { display: flex; align-items: center; gap: 8px; }
+.leaderboard-select-checkbox { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.leaderboard-confirmation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; padding: 12px; border: 1px solid #e3c9b9; border-radius: 6px; background: #fff8f4; }
+.leaderboard-confirmation p { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.5; }
+.leaderboard-confirmation-actions { display: flex; flex: 0 0 auto; gap: 8px; }
 .leaderboard-note { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .leaderboard-list { display: grid; gap: 10px; }
 .leaderboard-row { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; animation: fadeUp .35s ease both; animation-delay: calc(var(--i, 0) * 45ms); }
@@ -367,6 +386,8 @@ button:disabled { cursor: wait; opacity: .65; }
 @media (max-width: 560px) {
   .leaderboard-row { grid-template-columns: 34px 1fr; }
   .leader-score { grid-column: 2; text-align: left; min-width: 0; }
+  .leaderboard-toolbar { align-items: stretch; }
+  .leaderboard-confirmation { align-items: flex-start; flex-direction: column; }
   .seat-grid { grid-template-columns: repeat(2, minmax(100px, 1fr)); gap: 12px; }
   .restaurant-room { padding: 28px 14px 20px; }
   .unit-editor { flex-direction: column; }
@@ -863,7 +884,7 @@ body { background: #f4f5f6; color: var(--ink); }
             <div class="cafe-welcome">
               <span class="cafe-kicker">CHEMISTRY CAFE</span>
               <h1 class="home-title">Find your seat</h1>
-              <p class="home-intro">Choose a table to browse the menu. Leave your seat or sign out to free it; closed visits expire within two minutes.</p>
+              <p class="home-intro">Choose a table to browse the menu. Leave your seat or sign out to free it; closed visits expire within two minutes. Students who do not sign in for 30 days will be removed from the leaderboard, not deleted.</p>
             </div>
             <div class="floorplan-scroll">
               <div class="floorplan-canvas">
@@ -995,7 +1016,7 @@ body { background: #f4f5f6; color: var(--ink); }
         <section class="page menu-page" id="menu-page" aria-labelledby="menu-title" hidden>
           <div class="menu-paper">
             <div class="menu-topline">
-              <button class="back-link" type="button" data-page="home">Cafe floor</button>
+              <button class="back-link" type="button" data-page="home">← Back to cafe floor</button>
               <span class="form-hint" id="menu-seat-label"></span>
               <button class="button button-outline button-small" id="open-question-bank" type="button" hidden>Question bank</button>
               <button class="button button-outline button-small" id="open-student-analytics" type="button" hidden>Student performance</button>
@@ -1016,7 +1037,7 @@ body { background: #f4f5f6; color: var(--ink); }
 
         <section class="page workspace-page" id="unit-study-page" aria-labelledby="unit-study-title" hidden>
           <div class="seat-toolbar">
-            <button class="back-link" type="button" data-page="menu">Back to menu</button>
+            <button class="back-link" type="button" data-page="menu">← Back to menu</button>
             <span class="form-hint" id="study-seat-label"></span>
           </div>
           <div class="workspace-heading">
@@ -1127,7 +1148,22 @@ body { background: #f4f5f6; color: var(--ink); }
           </div>
           <p class="form-message page-status" id="leaderboard-status" role="status" aria-live="polite"></p>
           <section class="leaderboard-card" aria-labelledby="leaderboard-list-title">
-            <div class="saved-heading"><h2 id="leaderboard-list-title">Rankings</h2><span class="count-badge" id="leaderboard-count">0</span></div>
+            <div class="leaderboard-toolbar">
+              <div class="saved-heading"><h2 id="leaderboard-list-title">Rankings</h2><span class="count-badge" id="leaderboard-count">0</span></div>
+              <div class="leaderboard-actions" id="leaderboard-actions" hidden>
+                <button class="button button-outline button-small" id="leaderboard-select-students" type="button">Select students</button>
+                <button class="button button-outline button-small" id="leaderboard-delete" type="button">Delete all</button>
+                <button class="button button-outline button-small" id="leaderboard-restore" type="button" hidden>Restore selected</button>
+                <button class="button button-outline button-small" id="leaderboard-hidden-toggle" type="button">View hidden students</button>
+              </div>
+            </div>
+            <div class="leaderboard-confirmation" id="leaderboard-confirmation" hidden role="alert">
+              <p id="leaderboard-confirmation-message"></p>
+              <div class="leaderboard-confirmation-actions">
+                <button class="button button-outline button-small" id="leaderboard-confirm-cancel" type="button">Cancel</button>
+                <button class="button button-primary button-small" id="leaderboard-confirm-submit" type="button">Confirm</button>
+              </div>
+            </div>
             <p class="leaderboard-note" id="leaderboard-note">Ranked by correct questions. Students appear as display names; teachers can also see real names.</p>
             <div class="leaderboard-list" id="leaderboard-list"><div class="leaderboard-empty">Loading leaderboard...</div></div>
           </section>
@@ -1449,7 +1485,13 @@ function showPage(name) {
   if (name === "menu") renderUnitMenu();
   if (name === "unitStudy") renderUnitStudy();
   if (name === "questions") renderQuestions();
-  if (name === "leaderboard") loadLeaderboard();
+  if (name === "leaderboard") {
+    showingHiddenLeaderboard = false;
+    leaderboardSelectionMode = false;
+    pendingLeaderboardRemoval = null;
+    selectedLeaderboardStudents.clear();
+    loadLeaderboard();
+  }
   if (name === "studentAnalytics") loadStudentPerformance();
 }
 
@@ -1461,6 +1503,33 @@ document.querySelectorAll("[data-page]").forEach((button) => {
 });
 
 document.getElementById("header-leaderboard").addEventListener("click", () => showPage("leaderboard"));
+document.getElementById("leaderboard-select-students").addEventListener("click", () => {
+  if (!isTeacher) return;
+  leaderboardSelectionMode = !leaderboardSelectionMode;
+  selectedLeaderboardStudents.clear();
+  pendingLeaderboardRemoval = null;
+  if (!leaderboardSelectionMode) showStatus("leaderboard-status", "");
+  renderLeaderboard();
+});
+document.getElementById("leaderboard-delete").addEventListener("click", requestLeaderboardRemoval);
+document.getElementById("leaderboard-restore").addEventListener("click", requestLeaderboardRestore);
+document.getElementById("leaderboard-hidden-toggle").addEventListener("click", () => {
+  if (!isTeacher) return;
+  if (showingHiddenLeaderboard) {
+    showingHiddenLeaderboard = false;
+    leaderboardSelectionMode = false;
+    selectedLeaderboardStudents.clear();
+    pendingLeaderboardRemoval = null;
+    renderLeaderboard();
+  } else {
+    loadHiddenLeaderboardStudents();
+  }
+});
+document.getElementById("leaderboard-confirm-cancel").addEventListener("click", () => {
+  pendingLeaderboardRemoval = null;
+  renderLeaderboard();
+});
+document.getElementById("leaderboard-confirm-submit").addEventListener("click", confirmLeaderboardChange);
 document.getElementById("open-question-bank").addEventListener("click", () => {
   if (isTeacher) showPage("questions");
 });
@@ -2044,30 +2113,71 @@ async function loadUnits() {
 }
 
 let leaderboard = [];
+let hiddenLeaderboardStudents = [];
+let leaderboardSelectionMode = false;
+let showingHiddenLeaderboard = false;
+let pendingLeaderboardRemoval = null;
+const selectedLeaderboardStudents = new Set();
 let studentPerformance = [];
 let studentAnalyticsRequest = 0;
+
+function updateLeaderboardActions() {
+  const actions = document.getElementById("leaderboard-actions");
+  const selectButton = document.getElementById("leaderboard-select-students");
+  const deleteButton = document.getElementById("leaderboard-delete");
+  const restoreButton = document.getElementById("leaderboard-restore");
+  const hiddenButton = document.getElementById("leaderboard-hidden-toggle");
+  if (!actions || !selectButton || !deleteButton || !restoreButton || !hiddenButton) return;
+  actions.hidden = !isTeacher;
+  selectButton.hidden = false;
+  deleteButton.hidden = showingHiddenLeaderboard;
+  restoreButton.hidden = !showingHiddenLeaderboard;
+  selectButton.textContent = leaderboardSelectionMode ? "Cancel selection" : "Select students";
+  deleteButton.textContent = leaderboardSelectionMode
+    ? `Delete selected (${selectedLeaderboardStudents.size})`
+    : "Delete all";
+  deleteButton.disabled = leaderboardSelectionMode && selectedLeaderboardStudents.size === 0;
+  restoreButton.textContent = `Restore selected (${selectedLeaderboardStudents.size})`;
+  restoreButton.disabled = selectedLeaderboardStudents.size === 0;
+  hiddenButton.textContent = showingHiddenLeaderboard ? "Back to rankings" : "View hidden students";
+}
 
 function renderLeaderboard() {
   const list = document.getElementById("leaderboard-list");
   const count = document.getElementById("leaderboard-count");
   const note = document.getElementById("leaderboard-note");
+  const title = document.getElementById("leaderboard-list-title");
   if (!list || !count) return;
-  count.textContent = String(leaderboard.length);
+  const entries = showingHiddenLeaderboard ? hiddenLeaderboardStudents : leaderboard;
+  updateLeaderboardActions();
+  if (title) title.textContent = showingHiddenLeaderboard ? "Hidden students" : "Rankings";
+  count.textContent = String(entries.length);
   if (note) {
-    note.textContent = isTeacher
-      ? "Public rankings show student nicknames. You can see students' real names."
-      : "Public rankings show student nicknames. Earn one point for each unit challenge passed.";
+    note.textContent = showingHiddenLeaderboard
+      ? "Select students removed by a teacher to restore them. Accounts inactive for 30 days return after signing in."
+      : isTeacher
+        ? "Public rankings show student nicknames. You can see real names. Removing students hides them from rankings but keeps their study records."
+        : "Public rankings show student nicknames. Earn one point for each unit challenge passed.";
   }
-  if (!leaderboard.length) {
+  const confirmation = document.getElementById("leaderboard-confirmation");
+  if (confirmation) confirmation.hidden = !pendingLeaderboardRemoval;
+  if (!entries.length) {
     list.replaceChildren();
     const empty = document.createElement("div");
     empty.className = "leaderboard-empty";
-    empty.textContent = client ? "No scores yet. Pass a unit challenge to earn a point." : "Leaderboard unavailable.";
+    empty.textContent = !client
+      ? "Leaderboard unavailable."
+      : showingHiddenLeaderboard
+        ? "No hidden students."
+        : "No scores yet. Pass a unit challenge to earn a point.";
     list.append(empty);
     return;
   }
-  const maxScore = Math.max(1, ...leaderboard.map((entry) => Number(entry.points || 0)));
-  list.replaceChildren(...leaderboard.map((entry, index) => {
+  const maxScore = Math.max(1, ...entries.map((entry) => Number(entry.points || 0)));
+  if (isTeacher && leaderboardSelectionMode && !showingHiddenLeaderboard && leaderboard.some((entry) => !entry.user_id)) {
+    showStatus("leaderboard-status", "Student selection is unavailable because the Supabase setup is out of date. Run the latest supabase-setup.sql in the SQL Editor, then refresh the website. You do not need to enter student IDs.", true);
+  }
+  list.replaceChildren(...entries.map((entry, index) => {
     const row = document.createElement("article");
     row.className = "leaderboard-row" + (index < 3 ? " is-top" : "");
     row.style.setProperty("--i", String(index));
@@ -2076,10 +2186,38 @@ function renderLeaderboard() {
 
     const main = document.createElement("div");
     main.className = "leader-main";
-    main.append(textElement("div", "leader-name", entry.display_name || "Student"));
+    const nameRow = document.createElement("div");
+    nameRow.className = "leaderboard-name-row";
+    if (isTeacher && leaderboardSelectionMode) {
+      const restoreAllowed = !showingHiddenLeaderboard || entry.hidden_reason === "Removed by teacher";
+      const checkbox = document.createElement("input");
+      checkbox.className = "leaderboard-select-checkbox";
+      checkbox.type = "checkbox";
+      checkbox.disabled = !entry.user_id || Boolean(pendingLeaderboardRemoval) || !restoreAllowed;
+      checkbox.checked = Boolean(entry.user_id && selectedLeaderboardStudents.has(entry.user_id));
+      checkbox.setAttribute("aria-label", `Select ${entry.display_name || "student"} for ${showingHiddenLeaderboard ? "restoration" : "removal"} from leaderboard`);
+      if (!entry.user_id) checkbox.title = "Update the Supabase setup to enable account selection. No student ID entry is needed.";
+      else if (!restoreAllowed) checkbox.title = "This account returns to the leaderboard after signing in.";
+      checkbox.addEventListener("change", () => {
+        if (!entry.user_id) {
+          checkbox.checked = false;
+          showStatus("leaderboard-status", "Student selection is unavailable because the Supabase setup is out of date. Run the latest supabase-setup.sql in the SQL Editor, then refresh the website. You do not need to enter student IDs.", true);
+          return;
+        }
+        if (checkbox.checked) selectedLeaderboardStudents.add(entry.user_id);
+        else selectedLeaderboardStudents.delete(entry.user_id);
+        updateLeaderboardActions();
+      });
+      nameRow.append(checkbox);
+    }
+    nameRow.append(textElement("div", "leader-name", entry.display_name || "Student"));
+    main.append(nameRow);
     main.append(textElement("div", "leader-meta", `${entry.correct_questions || 0} correct questions · ${entry.correct_attempts || 0}/${entry.total_attempts || 0} correct attempts · ${entry.accuracy || 0}% accuracy`));
     if (isTeacher && entry.real_name) {
       main.append(textElement("div", "leader-real", `Real name: ${entry.real_name}`));
+    }
+    if (showingHiddenLeaderboard && entry.hidden_reason) {
+      main.append(textElement("div", "leader-real", `Hidden because: ${entry.hidden_reason}`));
     }
 
     const score = document.createElement("div");
@@ -2108,17 +2246,121 @@ async function loadLeaderboard() {
     leaderboard = [];
     showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
     renderLeaderboard();
-    return;
+    return false;
   }
   showStatus("leaderboard-status", "");
   try {
     const data = throwIfSupabaseError(await client.supabase.rpc("get_leaderboard"));
     leaderboard = Array.isArray(data) ? data : [];
+    const visibleStudentIds = new Set(leaderboard.map((entry) => entry.user_id).filter(Boolean));
+    selectedLeaderboardStudents.forEach((userId) => {
+      if (!visibleStudentIds.has(userId)) selectedLeaderboardStudents.delete(userId);
+    });
     renderLeaderboard();
+    return true;
   } catch (error) {
     leaderboard = [];
     showStatus("leaderboard-status", `Could not load leaderboard: ${error.message}`, true);
     renderLeaderboard();
+    return false;
+  }
+}
+
+async function loadHiddenLeaderboardStudents() {
+  if (!isTeacher) return false;
+  if (!client) {
+    showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
+    return false;
+  }
+  showStatus("leaderboard-status", "");
+  try {
+    const data = throwIfSupabaseError(await client.supabase.rpc("get_hidden_leaderboard_students"));
+    hiddenLeaderboardStudents = Array.isArray(data) ? data : [];
+    showingHiddenLeaderboard = true;
+    leaderboardSelectionMode = false;
+    selectedLeaderboardStudents.clear();
+    pendingLeaderboardRemoval = null;
+    renderLeaderboard();
+    return true;
+  } catch (error) {
+    showStatus("leaderboard-status", `Could not load hidden students: ${error.message}`, true);
+    return false;
+  }
+}
+
+function requestLeaderboardRemoval() {
+  if (!isTeacher || showingHiddenLeaderboard) return;
+  const deletingSelected = leaderboardSelectionMode;
+  if (deletingSelected && selectedLeaderboardStudents.size === 0) return;
+  pendingLeaderboardRemoval = deletingSelected ? "selected" : "all";
+  const message = document.getElementById("leaderboard-confirmation-message");
+  if (message) {
+    message.textContent = deletingSelected
+      ? `Are you sure you want to delete ${selectedLeaderboardStudents.size} selected student${selectedLeaderboardStudents.size === 1 ? "" : "s"} from the leaderboard? Their study records will be kept.`
+      : "Are you sure you want to delete all students from the leaderboard? Their study records will be kept.";
+  }
+  renderLeaderboard();
+}
+
+function requestLeaderboardRestore() {
+  if (!isTeacher || !showingHiddenLeaderboard || selectedLeaderboardStudents.size === 0) return;
+  pendingLeaderboardRemoval = "restore";
+  const message = document.getElementById("leaderboard-confirmation-message");
+  if (message) {
+    message.textContent = `Are you sure you want to restore ${selectedLeaderboardStudents.size} selected student${selectedLeaderboardStudents.size === 1 ? "" : "s"} to the leaderboard?`;
+  }
+  renderLeaderboard();
+}
+
+async function confirmLeaderboardChange() {
+  if (!isTeacher) return;
+  if (!pendingLeaderboardRemoval) return;
+  const restoring = pendingLeaderboardRemoval === "restore";
+  if (restoring !== showingHiddenLeaderboard) return;
+  if (!client) {
+    showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
+    return;
+  }
+  const deletingSelected = pendingLeaderboardRemoval === "selected";
+  const selectedIds = Array.from(selectedLeaderboardStudents);
+  if ((deletingSelected || restoring) && selectedIds.length === 0) return;
+
+  const deleteButton = document.getElementById("leaderboard-delete");
+  const restoreButton = document.getElementById("leaderboard-restore");
+  const confirmButton = document.getElementById("leaderboard-confirm-submit");
+  if (deleteButton) deleteButton.disabled = true;
+  if (restoreButton) restoreButton.disabled = true;
+  if (confirmButton) confirmButton.disabled = true;
+  showStatus("leaderboard-status", "");
+  try {
+    const result = restoring
+      ? throwIfSupabaseError(await client.supabase.rpc("restore_leaderboard_students", {
+          p_user_ids: selectedIds,
+        }))
+      : throwIfSupabaseError(await client.supabase.rpc("hide_leaderboard_students", {
+          p_user_ids: deletingSelected ? selectedIds : [],
+          p_hide_all: !deletingSelected,
+        }));
+    const hiddenCount = Number(result);
+    if (!Number.isInteger(hiddenCount) || hiddenCount < 0) {
+      throw new Error("The server returned an invalid update count.");
+    }
+    pendingLeaderboardRemoval = null;
+    leaderboardSelectionMode = false;
+    selectedLeaderboardStudents.clear();
+    const loaded = restoring
+      ? await loadHiddenLeaderboardStudents()
+      : await loadLeaderboard();
+    if (loaded) {
+      showStatus("leaderboard-status", restoring
+        ? `Restored ${hiddenCount} student${hiddenCount === 1 ? "" : "s"} to the leaderboard.`
+        : `Removed ${hiddenCount} student${hiddenCount === 1 ? "" : "s"} from the leaderboard. Their study records were kept.`);
+    }
+  } catch (error) {
+    showStatus("leaderboard-status", `${restoring ? "Could not restore students" : "Could not remove leaderboard students"}: ${error.message}`, true);
+  } finally {
+    if (confirmButton) confirmButton.disabled = false;
+    updateLeaderboardActions();
   }
 }
 
