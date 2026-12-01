@@ -908,6 +908,35 @@ body {
   -webkit-backdrop-filter: blur(20px) saturate(155%);
 }
 
+.resource-list, .question-list { gap: 12px; padding-top: 12px; }
+.resource-card {
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 0;
+  text-align: left;
+}
+.resource-icon {
+  min-width: 42px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 255, 255, .36);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .12);
+  color: #f5faf9;
+  text-align: center;
+}
+.resource-card .button { text-decoration: none; }
+.question-card {
+  padding: 18px;
+  border-bottom: 0;
+  text-align: left;
+}
+.entry-card-top { align-items: flex-start; }
+.entry-title { min-width: 0; color: rgba(245, 250, 249, .74); }
+.question-prompt { margin-top: 8px; }
+
 .connection-banner { color: #f5faf9; }
 .floorplan-scroll { padding: clamp(10px, 2vw, 18px); }
 .cafe-floorplan { filter: saturate(.62) contrast(.96); }
@@ -1076,6 +1105,8 @@ body {
   .menu-page .unit-menu-card { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
   .workspace-page { width: calc(100% - 28px); }
   .editor-card, .leaderboard-card, .challenge-card, .challenge-result { padding: 14px; }
+  .resource-card, .question-card { padding: 14px; }
+  .resource-card { gap: 10px; }
   .analytics-table { min-width: 580px; }
 }
 @media (max-width: 440px) {
