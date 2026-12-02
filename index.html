@@ -2178,14 +2178,13 @@ function rewardSetupError(error) {
 function updateDailyRewardSummary(earned, target, signedIn = Boolean(currentUser)) {
   const summary = document.getElementById("daily-reward-summary");
   if (!summary) return;
-  summary.hidden = isTeacher;
-  if (isTeacher) return;
+  summary.hidden = !signedIn || isTeacher;
+  if (!signedIn || isTeacher) return;
   const dailyEarned = Math.max(0, Number(earned) || 0);
   const dailyTarget = Math.max(0, Number(target) || 0);
   document.getElementById("daily-reward-amount").textContent = formatCurrency(dailyEarned);
-  document.getElementById("daily-reward-progress").textContent = signedIn
-    ? `${formatCurrency(dailyEarned)} earned today · daily goal ${formatCurrency(dailyTarget)}${dailyEarned >= dailyTarget ? " reached — keep going!" : ""}`
-    : `Sign in to earn rewards. Daily goal: ${formatCurrency(dailyTarget)}.`;
+  document.getElementById("daily-reward-progress").textContent =
+    `${formatCurrency(dailyEarned)} earned today · daily goal ${formatCurrency(dailyTarget)}${dailyEarned >= dailyTarget ? " reached — keep going!" : ""}`;
   const progress = dailyTarget > 0 ? Math.min(100, (dailyEarned / dailyTarget) * 100) : 0;
   document.getElementById("daily-reward-fill").style.width = `${progress}%`;
 }
@@ -2193,8 +2192,8 @@ function updateDailyRewardSummary(earned, target, signedIn = Boolean(currentUser
 async function loadDailyRewardSummary() {
   const summary = document.getElementById("daily-reward-summary");
   if (!summary) return;
-  summary.hidden = isTeacher;
-  if (isTeacher) return;
+  summary.hidden = !currentUser || isTeacher;
+  if (!currentUser || isTeacher) return;
   if (!client) {
     summary.hidden = false;
     document.getElementById("daily-reward-progress").textContent = "Daily rewards are unavailable. Check your Supabase setup and connection.";
@@ -2204,10 +2203,6 @@ async function loadDailyRewardSummary() {
     const settings = throwIfSupabaseError(await client.supabase.rpc("get_daily_reward_settings"));
     if (!settings || !Number.isFinite(Number(settings.daily_target))) {
       throw new Error("The daily reward settings response is invalid.");
-    }
-    if (!currentUser) {
-      updateDailyRewardSummary(0, settings.daily_target, false);
-      return;
     }
     const earnings = throwIfSupabaseError(await client.supabase.rpc("get_student_daily_earnings"));
     if (!earnings || !Number.isFinite(Number(earnings.daily_earned)) || !Number.isFinite(Number(earnings.daily_target))) {
@@ -2272,6 +2267,19 @@ function renderUnitStudy() {
   updateUnitSelects();
 }
 
+function renderChallengeFeedback(content, challenge) {
+  if (challenge.lastFeedback) {
+    content.append(textElement("p", "challenge-feedback", challenge.lastFeedback));
+  }
+  if (challenge.lastAnswerReview) {
+    const { question, result } = challenge.lastAnswerReview;
+    const feedback = document.createElement("div");
+    feedback.className = `answer-feedback ${result.is_correct ? "answer-correct" : "answer-incorrect"}`;
+    renderAnswerFeedback(question, result, feedback);
+    content.append(feedback);
+  }
+}
+
 function renderChallengeQuestion() {
   const content = document.getElementById("challenge-content");
   const progress = document.getElementById("challenge-progress");
@@ -2281,9 +2289,7 @@ function renderChallengeQuestion() {
   if (!question) {
     progress.textContent = "All 10 answers are submitted. Check out to see your score and explanations.";
     content.replaceChildren();
-    if (challenge.lastFeedback) {
-      content.append(textElement("p", "challenge-feedback", challenge.lastFeedback));
-    }
+    renderChallengeFeedback(content, challenge);
     const finish = document.createElement("button");
     finish.className = "button button-primary";
     finish.type = "button";
@@ -2295,16 +2301,16 @@ function renderChallengeQuestion() {
     content.append(actions);
     return;
   }
-  progress.textContent = `Question ${challenge.index + 1} of ${challenge.questions.length} · ${formatCurrency(question.reward_amount || 0)} reward · ${Number(question.max_attempts || 2)} attempts`;
+  progress.textContent = `Question ${challenge.index + 1} of ${challenge.questions.length}${currentUser ? ` · ${formatCurrency(question.reward_amount || 0)} reward · ${Number(question.max_attempts || 2)} attempts` : ""}`;
   content.replaceChildren();
-  if (challenge.lastFeedback) {
-    content.append(textElement("p", "challenge-feedback", challenge.lastFeedback));
+  renderChallengeFeedback(content, challenge);
+  if (currentUser) {
+    content.append(textElement(
+      "span",
+      "question-reward-badge",
+      `${formatCurrency(question.reward_amount || 0)} when correct · ${Number(question.max_attempts || 2)} attempts per visit`,
+    ));
   }
-  content.append(textElement(
-    "span",
-    "question-reward-badge",
-    `${formatCurrency(question.reward_amount || 0)} when correct · ${Number(question.max_attempts || 2)} attempts per visit`,
-  ));
   const prompt = textElement("p", "challenge-question", question.prompt);
   content.append(prompt);
   if (question.image_url) {
@@ -2370,16 +2376,33 @@ function renderChallengeQuestion() {
       }
       const attemptsUsed = Number(result.attempts_used);
       const maxAttempts = Number(result.max_attempts);
+      challenge.lastAnswerReview = null;
       if (result.is_correct) {
-        challenge.lastFeedback = Number(result.reward_earned) > 0
-          ? `Question ${challenge.index + 1}: correct - you earned ${formatCurrency(result.reward_earned)}.`
-          : `Question ${challenge.index + 1}: correct. No reward was earned for this answer.`;
+        challenge.lastFeedback = "";
       } else if (result.can_retry) {
-        challenge.lastFeedback = `Question ${challenge.index + 1}: not quite (${attemptsUsed}/${maxAttempts}). Try again. A correct answer can earn ${formatCurrency(result.next_reward)}.`;
+        challenge.lastFeedback = currentUser
+          ? `Question ${challenge.index + 1}: not quite (${attemptsUsed}/${maxAttempts}). Try again. A correct answer can earn ${formatCurrency(result.next_reward)}.`
+          : `Question ${challenge.index + 1}: not quite (${attemptsUsed}/${maxAttempts}). Try again.`;
       } else {
-        challenge.lastFeedback = `Question ${challenge.index + 1}: no attempts remain in this challenge. You can try it again in Review Questions or another challenge.`;
+        challenge.lastFeedback = "";
       }
       if (result.question_complete) {
+        const reviewQuestion = { ...question };
+        if (result.teaching_image_path) {
+          try {
+            reviewQuestion.teaching_image_url = await localMediaUrl(result.teaching_image_path);
+          } catch (mediaError) {
+            showStatus("unit-study-status", `Answer recorded, but the teaching image could not be loaded: ${mediaError.message}`, true);
+          }
+        }
+        if (result.explanation_video_path) {
+          try {
+            result.explanation_video_storage_url = await localMediaUrl(result.explanation_video_path);
+          } catch (mediaError) {
+            showStatus("unit-study-status", `Answer recorded, but the explanation video could not be loaded: ${mediaError.message}`, true);
+          }
+        }
+        challenge.lastAnswerReview = { question: reviewQuestion, result };
         challenge.index += 1;
       }
       renderChallengeQuestion();
@@ -2412,6 +2435,7 @@ async function startUnitChallenge() {
       questions: questionsWithImages,
       index: 0,
       lastFeedback: "",
+      lastAnswerReview: null,
     };
     document.getElementById("challenge-card").hidden = false;
     document.getElementById("challenge-result").hidden = true;
@@ -2441,8 +2465,10 @@ async function finishUnitChallenge(event) {
       result.passed
         ? (result.point_awarded ? "Challenge passed - you earned one point for this unit." : "Challenge passed. Your unit point was already earned.")
         : "You need 9 correct answers to pass. Review the explanations and try again later."));
-    summary.append(textElement("p", "challenge-feedback",
-      `Virtual cash earned in this challenge: ${formatCurrency(result.question_reward_total)}.`));
+    if (currentUser) {
+      summary.append(textElement("p", "challenge-feedback",
+        `Virtual cash earned in this challenge: ${formatCurrency(result.question_reward_total)}.`));
+    }
     const reviewItems = await Promise.all(result.review.map(async (item, index) => {
       const wrapper = document.createElement("article");
       wrapper.className = "challenge-result-item";
@@ -3377,13 +3403,12 @@ function createQuestionCard(question, statusId = "questions-status") {
   card.append(textElement("p", "question-prompt", question.prompt));
   const attemptSessionId = newId();
   const rewardSettingsAvailable = question.reward_amount != null && question.max_attempts != null;
-  card.append(textElement(
-    "span",
-    "question-reward-badge",
-    rewardSettingsAvailable
+  if (currentUser) {
+    const rewardBadgeText = rewardSettingsAvailable
       ? `${formatCurrency(question.reward_amount)} when correct · ${Number(question.max_attempts)} attempts per visit`
-      : "Reward settings unavailable - update Supabase",
-  ));
+      : "Reward settings unavailable - update Supabase";
+    card.append(textElement("span", "question-reward-badge", rewardBadgeText));
+  }
   const isShortResponse = question.question_type === "short_response";
   if (question.image_url) {
     const image = document.createElement("img");
@@ -3523,9 +3548,11 @@ async function checkAnswer(question, selectedAnswer, card, form, feedback, submi
 
 function renderAnswerFeedback(question, result, container) {
   const correct = Boolean(result.is_correct);
+  const canRetry = Boolean(result.can_retry);
+  const showSolution = correct || !canRetry;
   container.replaceChildren();
   const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
-    correct ? "Correct. Review the explanation." : "Not quite. Review this one.");
+    correct ? "Correct. Review the explanation." : canRetry ? "Not quite. Try again." : "Not quite. Review this one.");
   container.append(heading);
   if (result.max_attempts && result.attempts_used > 0) {
     container.append(textElement("p", "correct-answer", `Attempts used: ${result.attempts_used}/${result.max_attempts}.`));
@@ -3546,28 +3573,28 @@ function renderAnswerFeedback(question, result, container) {
       container.append(textElement("p", "correct-answer",
         `Today's total: ${formatCurrency(result.daily_earned)} / ${formatCurrency(result.daily_target)} goal.`));
     }
-  } else if (!currentUser) {
-    container.append(textElement("p", "correct-answer", "Sign in to earn question rewards."));
   }
-  if (question.question_type === "short_response") {
-    const correctAnswer = Array.isArray(result.accepted_answers) ? result.accepted_answers[0] : "";
-    if (correctAnswer) container.append(textElement("p", "correct-answer", `Correct answer: ${correctAnswer}`));
-  } else {
-    const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
-    if (result.correct_option) {
-      container.append(textElement("p", "correct-answer", `Correct answer: ${result.correct_option}. ${correctChoice || ""}`));
+  if (showSolution) {
+    if (question.question_type === "short_response") {
+      const correctAnswer = Array.isArray(result.accepted_answers) ? result.accepted_answers[0] : "";
+      if (correctAnswer) container.append(textElement("p", "correct-answer", `Correct answer: ${correctAnswer}`));
+    } else {
+      const correctChoice = question[`choice_${String(result.correct_option).toLowerCase()}`];
+      if (result.correct_option) {
+        container.append(textElement("p", "correct-answer", `Correct answer: ${result.correct_option}. ${correctChoice || ""}`));
+      }
+    }
+    if (result.explanation) {
+      const explanation = document.createElement("p");
+      explanation.className = "explanation-copy";
+      explanation.textContent = result.explanation;
+      container.append(explanation);
     }
   }
-  if (result.explanation) {
-    const explanation = document.createElement("p");
-    explanation.className = "explanation-copy";
-    explanation.textContent = result.explanation;
-    container.append(explanation);
-  }
-  if (!correct && result.hint && question.question_type === "short_response") {
+  if (!correct && canRetry && result.hint && question.question_type === "short_response") {
     container.append(textElement("p", "correct-answer", `Hint: ${result.hint}`));
   }
-  if (!correct && question.teaching_image_url) {
+  if (showSolution && !correct && question.teaching_image_url) {
     container.append(textElement("p", "explanation-copy", "Review this teaching image:"));
     const image = document.createElement("img");
     image.className = "question-image";
@@ -3575,7 +3602,7 @@ function renderAnswerFeedback(question, result, container) {
     image.alt = question.topic ? `Teaching image for ${question.topic}` : "Teaching image for this question";
     container.append(image);
   }
-  if (result.explanation_video_path) {
+  if (showSolution && result.explanation_video_path && result.explanation_video_storage_url) {
     const video = document.createElement("video");
     video.className = "explanation-video";
     video.controls = true;
@@ -3584,7 +3611,7 @@ function renderAnswerFeedback(question, result, container) {
     video.setAttribute("aria-label", "Teacher's video explanation");
     container.append(video);
   }
-  if (result.explanation_video_url) {
+  if (showSolution && result.explanation_video_url) {
     const videoUrl = new URL(result.explanation_video_url);
     const host = videoUrl.hostname.toLowerCase().replace(/^www\./, "");
     let embedUrl = null;
@@ -4095,6 +4122,15 @@ async function syncAuth(user, profileInfo) {
   currentUser = user || null;
   currentProfile = null;
   isTeacher = false;
+  if (!currentUser) {
+    activeChallenge = null;
+    document.getElementById("challenge-card").hidden = true;
+    document.getElementById("challenge-content").replaceChildren();
+    const challengeResult = document.getElementById("challenge-result");
+    challengeResult.hidden = true;
+    challengeResult.replaceChildren();
+    document.getElementById("start-challenge").hidden = false;
+  }
   try {
     if (currentUser) {
       isTeacher = Boolean(throwIfSupabaseError(await client.supabase.rpc("is_teacher")));
