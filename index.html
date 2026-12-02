@@ -286,10 +286,6 @@ button:disabled { cursor: wait; opacity: .65; }
 .explanation-video-frame { width: min(100%, 560px); aspect-ratio: 16 / 9; margin-top: 12px; border: 0; border-radius: 5px; background: #222; }
 .video-link { display: inline-block; margin-top: 11px; color: var(--accent-dark); font-size: 12px; }
 .video-link:hover { text-decoration: underline; }
-.ai-explain { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-.ai-explain-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ai-explain-output { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
-.ai-explain-output.is-error { color: #9b2f38; }
 .skipped-message { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding: 10px 12px; border-radius: 5px; background: #f2f0f8; color: #514878; font-size: 11px; }
 .skipped-message .text-button { margin: 0; }
 .is-skipped { opacity: .8; }
@@ -748,7 +744,7 @@ body { background: #f4f5f6; color: var(--ink); }
 .answer-feedback { border-color: #a8c0b2; border-radius: var(--radius); background: #edf4ef; }
 .answer-incorrect .answer-feedback { border-color: #d3b5a8; background: #f7f0ec; }
 .feedback-good, .feedback-review { color: var(--ink); }
-.correct-answer, .explanation-copy, .ai-explain-output { color: var(--muted); font-size: 13px; }
+.correct-answer, .explanation-copy { color: var(--muted); font-size: 13px; }
 .skipped-message { border-radius: var(--radius); background: #f0f1f2; color: var(--ink); }
 .auth-dialog { padding: var(--space-6); }
 .auth-dialog::backdrop { background: rgba(25, 30, 36, .35); }
@@ -1045,7 +1041,7 @@ body {
 .analytics-topic, .analytics-prompt, .question-prompt, .choice-text,
 .resource-title, .leader-name, .leader-points, .analytics-stat-value,
 .feedback-good, .feedback-review, .correct-answer, .explanation-copy,
-.ai-explain-output, .challenge-question, .challenge-result-item p {
+.challenge-question, .challenge-result-item p {
   color: #f2f7f6;
 }
 .editor-card input:not([type="file"]), .editor-card textarea, .editor-card select,
@@ -1130,6 +1126,16 @@ body {
 }
 .leaderboard-row.is-top .rank-badge { background: rgba(118, 170, 163, .76); color: #fff; }
 .leader-name { color: #f5faf9; font-size: 17px; font-weight: 650; }
+.leaderboard-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.leaderboard-toolbar .saved-heading { flex: 1; }
+.leaderboard-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.leaderboard-actions .button { min-height: 30px; padding: 0 9px; font-size: 10px; }
+.leaderboard-confirmation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; padding: 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 16px; background: rgba(255,255,255,.12); }
+.leaderboard-confirmation p { margin: 0; color: #f5faf9; font-size: 13px; }
+.leaderboard-confirmation-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+.leaderboard-name-row { display: flex; align-items: center; gap: 10px; }
+.leaderboard-select-checkbox { width: 18px; height: 18px; flex: 0 0 auto; accent-color: #76aaa3; }
+.leaderboard-select-checkbox:disabled { cursor: not-allowed; }
 .leader-real { margin-top: 3px; color: rgba(241, 248, 246, .72); font-size: 12px; }
 .leader-score { min-width: 64px; display: flex; align-items: baseline; justify-content: flex-end; gap: 5px; text-align: right; }
 .leader-points { color: #f5faf9; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -1153,6 +1159,9 @@ body {
   .rank-badge { width: 46px; height: 46px; font-size: 20px; }
   .leader-score { grid-column: auto; min-width: 56px; }
   .leader-points { font-size: 22px; }
+  .leaderboard-toolbar { align-items: flex-start; flex-direction: column; }
+  .leaderboard-actions { width: 100%; justify-content: flex-start; }
+  .leaderboard-confirmation { align-items: flex-start; flex-direction: column; }
   .resource-card, .question-card { padding: 14px; }
   .resource-card { gap: 10px; }
   .analytics-table { min-width: 580px; }
@@ -1194,6 +1203,42 @@ body {
   .brand { gap: 3px; padding-left: 64px; font-size: 15px; }
   .brand-mark { top: -6px; width: 60px; height: 60px; }
 }
+.back-link {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: rgba(245, 250, 249, .92);
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.back-link:hover {
+  border-color: rgba(255, 255, 255, .62);
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+.daily-reward-summary, .daily-reward-settings {
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .1);
+  color: #f5faf9;
+  box-shadow: 0 8px 20px rgba(24, 45, 47, .12), inset 0 1px rgba(255, 255, 255, .2);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+}
+.daily-reward-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.daily-reward-heading h2 { margin: 0; color: #f5faf9; font-size: 15px; }
+.daily-reward-heading strong { color: #fff; font-size: 20px; font-variant-numeric: tabular-nums; }
+.daily-reward-summary p { margin: 8px 0 0; color: rgba(241, 248, 246, .8); font-size: 12px; }
+.daily-reward-track { height: 8px; overflow: hidden; margin-top: 10px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
+.daily-reward-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #c5e8df; transition: width .25s ease; }
+.daily-reward-settings .form-heading h2, .daily-reward-settings label { color: #f5faf9; }
+.question-reward-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 4px 9px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: rgba(255, 255, 255, .1); color: rgba(245, 250, 249, .92); font-size: 11px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -1232,7 +1277,7 @@ body {
             <div class="cafe-welcome">
               <span class="cafe-kicker">CHEMISTRY CAFE</span>
               <h1 class="home-title">Find your seat</h1>
-              <p class="home-intro">Choose a table to browse the menu. Leave your seat or sign out to free it; closed visits expire within two minutes.</p>
+              <p class="home-intro">Choose a table to browse the menu. Leave your seat or sign out to free it; closed visits expire within two minutes. Accounts inactive for 30 days are hidden from the leaderboard, not deleted, and return after signing in.</p>
             </div>
             <div class="floorplan-scroll">
               <div class="floorplan-canvas">
@@ -1392,6 +1437,15 @@ body {
             <h1 id="unit-study-title">Unit review</h1>
           </div>
           <p class="form-message page-status" id="unit-study-status" role="status" aria-live="polite"></p>
+          <section class="daily-reward-summary" id="daily-reward-summary" hidden aria-labelledby="daily-reward-title">
+            <div class="daily-reward-heading">
+              <h2 id="daily-reward-title">Today's question rewards</h2>
+              <strong id="daily-reward-amount">$0.00</strong>
+            </div>
+            <p id="daily-reward-progress">Loading daily earnings...</p>
+            <p>Virtual classroom rewards only; no real money.</p>
+            <div class="daily-reward-track" aria-hidden="true"><span id="daily-reward-fill"></span></div>
+          </section>
           <div class="resource-layout">
             <form class="editor-card resource-editor" id="resource-form" hidden>
               <div class="form-heading"><h2>Add a file</h2></div>
@@ -1433,6 +1487,13 @@ body {
             <button class="button button-primary" id="new-question-button" type="button" hidden>Add question</button>
           </div>
           <p class="form-message page-status" id="bank-status">Teacher question bank: add questions and assign each to one unit.</p>
+          <form class="editor-card daily-reward-settings" id="daily-reward-form" hidden>
+            <div class="form-heading"><h2>Student daily reward goal</h2></div>
+            <label for="daily-reward-target">Student daily virtual goal ($)</label>
+            <input id="daily-reward-target" name="daily_target" type="number" min="0" max="100000" step="0.01" value="1.00" required />
+            <p class="form-hint">Virtual classroom money only. This is a progress goal, not a daily earning limit; students can keep earning after reaching it.</p>
+            <div class="form-footer"><span class="form-message" id="daily-reward-settings-status" role="status" aria-live="polite"></span><button class="button button-primary" type="submit">Save daily goal</button></div>
+          </form>
           <form class="editor-card question-editor" id="question-form" hidden>
             <div class="form-heading"><h2 id="question-form-title">Add question</h2></div>
             <div class="question-form-grid">
@@ -1443,6 +1504,10 @@ body {
                 <select id="question-unit" name="unit_id" required></select>
                 <label for="question-type">Question type</label>
                 <select id="question-type" name="question_type"><option value="multiple_choice">Multiple choice</option><option value="short_response">Short response</option></select>
+                <label for="question-reward-amount">Virtual reward when correct ($)</label>
+                <input id="question-reward-amount" name="reward_amount" type="number" min="0" max="100000" step="0.01" value="0.10" required />
+                <label for="question-max-attempts">Maximum attempts per visit</label>
+                <input id="question-max-attempts" name="max_attempts" type="number" min="1" max="10" step="1" value="2" required />
                 <label for="question-prompt">Question</label>
                 <textarea id="question-prompt" name="prompt" rows="4" placeholder="Type the Regents-style question..." maxlength="5000" required></textarea>
                 <label for="question-image">Question image <span class="optional">(optional)</span></label>
@@ -1496,7 +1561,22 @@ body {
           </div>
           <p class="form-message page-status" id="leaderboard-status" role="status" aria-live="polite"></p>
           <section class="leaderboard-card" aria-labelledby="leaderboard-list-title">
-            <div class="saved-heading"><h2 id="leaderboard-list-title">Rankings</h2><span class="count-badge" id="leaderboard-count">0</span></div>
+            <div class="leaderboard-toolbar">
+              <div class="saved-heading"><h2 id="leaderboard-list-title">Rankings</h2><span class="count-badge" id="leaderboard-count">0</span></div>
+              <div class="leaderboard-actions" id="leaderboard-actions" hidden>
+                <button class="button button-outline button-small" id="leaderboard-select-students" type="button">Select students</button>
+                <button class="button button-outline button-small" id="leaderboard-delete" type="button">Delete all</button>
+                <button class="button button-outline button-small" id="leaderboard-restore" type="button" hidden>Restore selected</button>
+                <button class="button button-outline button-small" id="leaderboard-hidden-toggle" type="button">View hidden students</button>
+              </div>
+            </div>
+            <div class="leaderboard-confirmation" id="leaderboard-confirmation" hidden role="alert">
+              <p id="leaderboard-confirmation-message"></p>
+              <div class="leaderboard-confirmation-actions">
+                <button class="button button-outline button-small" id="leaderboard-confirm-cancel" type="button">Cancel</button>
+                <button class="button button-primary button-small" id="leaderboard-confirm-submit" type="button">Confirm</button>
+              </div>
+            </div>
             <p class="leaderboard-note" id="leaderboard-note">Ranked by correct questions. Students appear as display names; teachers can also see real names.</p>
             <div class="leaderboard-list" id="leaderboard-list"><div class="leaderboard-empty">Loading leaderboard...</div></div>
           </section>
@@ -1589,6 +1669,7 @@ let seatAvailabilityLoaded = false;
 let seatRenewalPending = false;
 let activeChallenge = null;
 let editingQuestion = null;
+let questionRewardsSchemaReady = null;
 let codeContent = { resources: [], questions: [] };
 let codeContentError = null;
 
@@ -1754,37 +1835,23 @@ async function localMediaUrl(path) {
   return client.storage.ref(path).getDownloadURL();
 }
 
-function isMissingRpcError(error, rpcName) {
-  const code = String(error && error.code || "").toUpperCase();
-  const message = String(error && error.message || "").toLowerCase();
-  return ["PGRST202", "42883"].includes(code) && message.includes(rpcName.toLowerCase());
-}
-
-async function checkSupabaseAnswer({ questionId, choice }) {
-  const result = await client.supabase.rpc("record_question_attempt", {
+async function checkSupabaseAnswer({ questionId, choice, attemptSessionId }) {
+  const data = throwIfSupabaseError(await client.supabase.rpc("record_question_attempt", {
     p_question_id: questionId,
     p_choice: choice,
-  });
-  let data;
-  if (result.error) {
-    if (!isMissingRpcError(result.error, "record_question_attempt")) throw result.error;
-    data = throwIfSupabaseError(await client.supabase.rpc("check_question_answer", {
-      p_question_id: questionId,
-      p_choice: choice,
-    }));
-  } else {
-    data = result.data;
-  }
+    p_attempt_session_id: attemptSessionId,
+  }));
   if (data.explanation_video_path) {
     data.explanation_video_storage_url = await localMediaUrl(data.explanation_video_path);
   }
   return { data };
 }
 
-async function checkSupabaseShortAnswer({ questionId, answer }) {
+async function checkSupabaseShortAnswer({ questionId, answer, attemptSessionId }) {
   const data = throwIfSupabaseError(await client.supabase.rpc("record_short_response_attempt", {
     p_question_id: questionId,
     p_answer: answer,
+    p_attempt_session_id: attemptSessionId,
   }));
   if (data.explanation_video_path) {
     data.explanation_video_storage_url = await localMediaUrl(data.explanation_video_path);
@@ -1816,8 +1883,14 @@ function showPage(name) {
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (name === "menu") renderUnitMenu();
-  if (name === "unitStudy") renderUnitStudy();
-  if (name === "questions") renderQuestions();
+  if (name === "unitStudy") {
+    renderUnitStudy();
+    loadDailyRewardSummary();
+  }
+  if (name === "questions") {
+    renderQuestions();
+    if (isTeacher) loadDailyRewardSettings();
+  }
   if (name === "leaderboard") loadLeaderboard();
   if (name === "studentAnalytics") loadStudentPerformance();
 }
@@ -1830,6 +1903,33 @@ document.querySelectorAll("[data-page]").forEach((button) => {
 });
 
 document.getElementById("header-leaderboard").addEventListener("click", () => showPage("leaderboard"));
+document.getElementById("leaderboard-select-students").addEventListener("click", () => {
+  if (!isTeacher) return;
+  leaderboardSelectionMode = !leaderboardSelectionMode;
+  selectedLeaderboardStudents.clear();
+  pendingLeaderboardRemoval = null;
+  if (!leaderboardSelectionMode) showStatus("leaderboard-status", "");
+  renderLeaderboard();
+});
+document.getElementById("leaderboard-delete").addEventListener("click", requestLeaderboardRemoval);
+document.getElementById("leaderboard-restore").addEventListener("click", requestLeaderboardRestore);
+document.getElementById("leaderboard-hidden-toggle").addEventListener("click", () => {
+  if (!isTeacher) return;
+  if (showingHiddenLeaderboard) {
+    showingHiddenLeaderboard = false;
+    leaderboardSelectionMode = false;
+    selectedLeaderboardStudents.clear();
+    pendingLeaderboardRemoval = null;
+    renderLeaderboard();
+  } else {
+    loadHiddenLeaderboardStudents();
+  }
+});
+document.getElementById("leaderboard-confirm-cancel").addEventListener("click", () => {
+  pendingLeaderboardRemoval = null;
+  renderLeaderboard();
+});
+document.getElementById("leaderboard-confirm-submit").addEventListener("click", confirmLeaderboardChange);
 document.getElementById("open-question-bank").addEventListener("click", () => {
   if (isTeacher) showPage("questions");
 });
@@ -2062,8 +2162,85 @@ function renderUnitMenu() {
   }));
 }
 
+function formatCurrency(value) {
+  const amount = Number(value);
+  return `$${(Number.isFinite(amount) ? amount : 0).toFixed(2)}`;
+}
+
+function rewardSetupError(error) {
+  const message = String(error && error.message || error);
+  if (/Could not find the function public\.(set_daily_reward_target|get_daily_reward_settings|get_student_daily_earnings|record_question_attempt|record_short_response_attempt)/i.test(message)) {
+    return "Supabase is missing the updated rewards functions, or its schema cache is stale. Run the complete updated supabase-setup.sql in the correct project, then reload the website.";
+  }
+  return message;
+}
+
+function updateDailyRewardSummary(earned, target, signedIn = Boolean(currentUser)) {
+  const summary = document.getElementById("daily-reward-summary");
+  if (!summary) return;
+  summary.hidden = isTeacher;
+  if (isTeacher) return;
+  const dailyEarned = Math.max(0, Number(earned) || 0);
+  const dailyTarget = Math.max(0, Number(target) || 0);
+  document.getElementById("daily-reward-amount").textContent = formatCurrency(dailyEarned);
+  document.getElementById("daily-reward-progress").textContent = signedIn
+    ? `${formatCurrency(dailyEarned)} earned today · daily goal ${formatCurrency(dailyTarget)}${dailyEarned >= dailyTarget ? " reached — keep going!" : ""}`
+    : `Sign in to earn rewards. Daily goal: ${formatCurrency(dailyTarget)}.`;
+  const progress = dailyTarget > 0 ? Math.min(100, (dailyEarned / dailyTarget) * 100) : 0;
+  document.getElementById("daily-reward-fill").style.width = `${progress}%`;
+}
+
+async function loadDailyRewardSummary() {
+  const summary = document.getElementById("daily-reward-summary");
+  if (!summary) return;
+  summary.hidden = isTeacher;
+  if (isTeacher) return;
+  if (!client) {
+    summary.hidden = false;
+    document.getElementById("daily-reward-progress").textContent = "Daily rewards are unavailable. Check your Supabase setup and connection.";
+    return;
+  }
+  try {
+    const settings = throwIfSupabaseError(await client.supabase.rpc("get_daily_reward_settings"));
+    if (!settings || !Number.isFinite(Number(settings.daily_target))) {
+      throw new Error("The daily reward settings response is invalid.");
+    }
+    if (!currentUser) {
+      updateDailyRewardSummary(0, settings.daily_target, false);
+      return;
+    }
+    const earnings = throwIfSupabaseError(await client.supabase.rpc("get_student_daily_earnings"));
+    if (!earnings || !Number.isFinite(Number(earnings.daily_earned)) || !Number.isFinite(Number(earnings.daily_target))) {
+      throw new Error("The daily earnings response is invalid.");
+    }
+    updateDailyRewardSummary(earnings.daily_earned, earnings.daily_target);
+  } catch (error) {
+    summary.hidden = false;
+    document.getElementById("daily-reward-progress").textContent = `Could not load daily rewards: ${rewardSetupError(error)}`;
+  }
+}
+
+async function loadDailyRewardSettings() {
+  if (!isTeacher || !client) return;
+  const input = document.getElementById("daily-reward-target");
+  if (!input) return;
+  showStatus("daily-reward-settings-status", "");
+  try {
+    const settings = throwIfSupabaseError(await client.supabase.rpc("get_daily_reward_settings"));
+    if (!settings || !Number.isFinite(Number(settings.daily_target))) {
+      throw new Error("The daily reward settings response is invalid.");
+    }
+    input.value = Number(settings.daily_target).toFixed(2);
+  } catch (error) {
+    showStatus("daily-reward-settings-status", `Could not load the daily goal: ${rewardSetupError(error)}`, true);
+  }
+}
+
 function renderUnitStudy() {
   if (!selectedUnit) return;
+  if (questionRewardsSchemaReady === false) {
+    showStatus("unit-study-status", "Question rewards are not set up in Supabase yet. Run the updated supabase-setup.sql script, then reload the website.", true);
+  }
   document.getElementById("resource-form").hidden = !isTeacher;
   const unitResources = resources.filter((resource) => resource.unit_id === selectedUnit.id);
   const resourceList = document.getElementById("resource-list");
@@ -2076,7 +2253,9 @@ function renderUnitStudy() {
   const questionList = document.getElementById("unit-questions-list");
   const questionCount = document.getElementById("unit-question-count");
   questionCount.textContent = String(unitQuestions.length);
-  if (unitQuestions.length) questionList.replaceChildren(...unitQuestions.map(createQuestionCard));
+  if (unitQuestions.length) {
+    questionList.replaceChildren(...unitQuestions.map((question) => createQuestionCard(question, "unit-study-status")));
+  }
   else setEmpty(questionList, null, "No review questions for this unit yet", "");
 
   const challengeButton = document.getElementById("start-challenge");
@@ -2102,6 +2281,9 @@ function renderChallengeQuestion() {
   if (!question) {
     progress.textContent = "All 10 answers are submitted. Check out to see your score and explanations.";
     content.replaceChildren();
+    if (challenge.lastFeedback) {
+      content.append(textElement("p", "challenge-feedback", challenge.lastFeedback));
+    }
     const finish = document.createElement("button");
     finish.className = "button button-primary";
     finish.type = "button";
@@ -2113,8 +2295,16 @@ function renderChallengeQuestion() {
     content.append(actions);
     return;
   }
-  progress.textContent = `Question ${challenge.index + 1} of ${challenge.questions.length}`;
+  progress.textContent = `Question ${challenge.index + 1} of ${challenge.questions.length} · ${formatCurrency(question.reward_amount || 0)} reward · ${Number(question.max_attempts || 2)} attempts`;
   content.replaceChildren();
+  if (challenge.lastFeedback) {
+    content.append(textElement("p", "challenge-feedback", challenge.lastFeedback));
+  }
+  content.append(textElement(
+    "span",
+    "question-reward-badge",
+    `${formatCurrency(question.reward_amount || 0)} when correct · ${Number(question.max_attempts || 2)} attempts per visit`,
+  ));
   const prompt = textElement("p", "challenge-question", question.prompt);
   content.append(prompt);
   if (question.image_url) {
@@ -2168,10 +2358,30 @@ function renderChallengeQuestion() {
         p_question_id: question.id,
         p_answer: selected,
       }));
-      if (Number(result.answered_count) !== challenge.index + 1) {
+      if (!result || typeof result.question_complete !== "boolean" || typeof result.is_correct !== "boolean") {
+        throw new Error("The challenge answer result is incomplete.");
+      }
+      const expectedAnswered = challenge.index + (result.question_complete ? 1 : 0);
+      if (Number(result.answered_count) !== expectedAnswered) {
         throw new Error("The challenge did not record the expected answer.");
       }
-      challenge.index += 1;
+      if (Number.isFinite(Number(result.daily_earned)) && Number.isFinite(Number(result.daily_target))) {
+        updateDailyRewardSummary(result.daily_earned, result.daily_target);
+      }
+      const attemptsUsed = Number(result.attempts_used);
+      const maxAttempts = Number(result.max_attempts);
+      if (result.is_correct) {
+        challenge.lastFeedback = Number(result.reward_earned) > 0
+          ? `Question ${challenge.index + 1}: correct - you earned ${formatCurrency(result.reward_earned)}.`
+          : `Question ${challenge.index + 1}: correct. No reward was earned for this answer.`;
+      } else if (result.can_retry) {
+        challenge.lastFeedback = `Question ${challenge.index + 1}: not quite (${attemptsUsed}/${maxAttempts}). Try again. A correct answer can earn ${formatCurrency(result.next_reward)}.`;
+      } else {
+        challenge.lastFeedback = `Question ${challenge.index + 1}: no attempts remain in this challenge. You can try it again in Review Questions or another challenge.`;
+      }
+      if (result.question_complete) {
+        challenge.index += 1;
+      }
       renderChallengeQuestion();
     } catch (error) {
       showStatus("unit-study-status", `Could not submit this challenge answer: ${error.message}`, true);
@@ -2201,6 +2411,7 @@ async function startUnitChallenge() {
       challenge_id: data.challenge_id,
       questions: questionsWithImages,
       index: 0,
+      lastFeedback: "",
     };
     document.getElementById("challenge-card").hidden = false;
     document.getElementById("challenge-result").hidden = true;
@@ -2230,6 +2441,8 @@ async function finishUnitChallenge(event) {
       result.passed
         ? (result.point_awarded ? "Challenge passed - you earned one point for this unit." : "Challenge passed. Your unit point was already earned.")
         : "You need 9 correct answers to pass. Review the explanations and try again later."));
+    summary.append(textElement("p", "challenge-feedback",
+      `Virtual cash earned in this challenge: ${formatCurrency(result.question_reward_total)}.`));
     const reviewItems = await Promise.all(result.review.map(async (item, index) => {
       const wrapper = document.createElement("article");
       wrapper.className = "challenge-result-item";
@@ -2251,6 +2464,10 @@ async function finishUnitChallenge(event) {
       const selected = item.selected_answer;
       const reviewResult = {
         is_correct: item.is_correct,
+        attempts_used: item.attempts_used,
+        max_attempts: item.max_attempts,
+        reward_amount: item.reward_amount,
+        reward_earned: item.reward_earned,
         correct_option: item.correct_option,
         accepted_answers: item.accepted_answers,
         explanation: item.explanation,
@@ -2263,7 +2480,7 @@ async function finishUnitChallenge(event) {
       }
       const feedback = document.createElement("div");
       feedback.className = `answer-feedback ${item.is_correct ? "answer-correct" : "answer-incorrect"}`;
-      renderAnswerFeedback(question, selected, reviewResult, feedback);
+      renderAnswerFeedback(question, reviewResult, feedback);
       wrapper.append(feedback);
       return wrapper;
     }));
@@ -2276,6 +2493,7 @@ async function finishUnitChallenge(event) {
     document.getElementById("start-challenge").disabled = false;
     activeChallenge = null;
     loadLeaderboard().catch(() => {});
+    loadDailyRewardSummary();
   } catch (error) {
     showStatus("unit-study-status", `Could not finish the challenge: ${error.message}`, true);
     button.disabled = false;
@@ -2315,12 +2533,22 @@ function fileFromForm(data, name) {
 }
 
 function setTeacherControls() {
+  if (!isTeacher) {
+    hiddenLeaderboardStudents = [];
+    leaderboardSelectionMode = false;
+    showingHiddenLeaderboard = false;
+    pendingLeaderboardRemoval = null;
+    selectedLeaderboardStudents.clear();
+    renderLeaderboard();
+  }
   document.getElementById("login-open").hidden = Boolean(currentUser);
   document.getElementById("user-panel").hidden = !currentUser;
   document.getElementById("leave-seat-button").hidden = !selectedSeat;
   document.getElementById("resource-form").hidden = !isTeacher || !selectedUnit;
   document.getElementById("unit-form").hidden = !isTeacher;
   document.getElementById("new-question-button").hidden = !isTeacher;
+  document.getElementById("daily-reward-form").hidden = !isTeacher;
+  document.getElementById("daily-reward-summary").hidden = isTeacher;
   document.getElementById("open-question-bank").hidden = !isTeacher;
   document.getElementById("open-student-analytics").hidden = !isTeacher;
   if (!isTeacher) document.getElementById("question-form").hidden = true;
@@ -2413,29 +2641,69 @@ async function loadUnits() {
 }
 
 let leaderboard = [];
+let hiddenLeaderboardStudents = [];
+let leaderboardSelectionMode = false;
+let showingHiddenLeaderboard = false;
+let pendingLeaderboardRemoval = null;
+const selectedLeaderboardStudents = new Set();
 let studentPerformance = [];
 let studentAnalyticsRequest = 0;
+
+function updateLeaderboardActions() {
+  const actions = document.getElementById("leaderboard-actions");
+  const selectButton = document.getElementById("leaderboard-select-students");
+  const deleteButton = document.getElementById("leaderboard-delete");
+  const restoreButton = document.getElementById("leaderboard-restore");
+  const hiddenButton = document.getElementById("leaderboard-hidden-toggle");
+  if (!actions || !selectButton || !deleteButton || !restoreButton || !hiddenButton) return;
+  actions.hidden = !isTeacher;
+  deleteButton.hidden = showingHiddenLeaderboard;
+  restoreButton.hidden = !showingHiddenLeaderboard;
+  selectButton.textContent = leaderboardSelectionMode ? "Cancel selection" : "Select students";
+  deleteButton.textContent = leaderboardSelectionMode
+    ? `Delete selected (${selectedLeaderboardStudents.size})`
+    : "Delete all";
+  deleteButton.disabled = leaderboardSelectionMode && selectedLeaderboardStudents.size === 0;
+  restoreButton.textContent = `Restore selected (${selectedLeaderboardStudents.size})`;
+  restoreButton.disabled = selectedLeaderboardStudents.size === 0;
+  hiddenButton.textContent = showingHiddenLeaderboard ? "Back to rankings" : "View hidden students";
+}
 
 function renderLeaderboard() {
   const list = document.getElementById("leaderboard-list");
   const count = document.getElementById("leaderboard-count");
   const note = document.getElementById("leaderboard-note");
+  const title = document.getElementById("leaderboard-list-title");
   if (!list || !count) return;
-  count.textContent = String(leaderboard.length);
+  const entries = showingHiddenLeaderboard ? hiddenLeaderboardStudents : leaderboard;
+  updateLeaderboardActions();
+  if (title) title.textContent = showingHiddenLeaderboard ? "Hidden students" : "Rankings";
+  count.textContent = String(entries.length);
   if (note) {
-    note.textContent = isTeacher
-      ? "Students appear by nickname; teachers can view real names."
-      : "One point per passed unit challenge.";
+    note.textContent = showingHiddenLeaderboard
+      ? "Select students removed by a teacher to restore them. Accounts inactive for 30 days return after signing in."
+      : isTeacher
+        ? "Public rankings show student nicknames. You can see real names. Removing students hides them from rankings but keeps their study records."
+        : "One point per passed unit challenge.";
   }
-  if (!leaderboard.length) {
+  const confirmation = document.getElementById("leaderboard-confirmation");
+  if (confirmation) confirmation.hidden = !pendingLeaderboardRemoval;
+  if (!entries.length) {
     list.replaceChildren();
     const empty = document.createElement("div");
     empty.className = "leaderboard-empty";
-    empty.textContent = client ? "No scores yet. Pass a unit challenge to earn a point." : "Leaderboard unavailable.";
+    empty.textContent = !client
+      ? "Leaderboard unavailable."
+      : showingHiddenLeaderboard
+        ? "No hidden students."
+        : "No scores yet. Pass a unit challenge to earn a point.";
     list.append(empty);
     return;
   }
-  list.replaceChildren(...leaderboard.map((entry, index) => {
+  if (isTeacher && leaderboardSelectionMode && !showingHiddenLeaderboard && entries.some((entry) => !entry.user_id)) {
+    showStatus("leaderboard-status", "Student selection is unavailable because the Supabase setup is out of date. Run the latest supabase-setup.sql in the SQL Editor. You do not need to enter student IDs.", true);
+  }
+  list.replaceChildren(...entries.map((entry, index) => {
     const row = document.createElement("article");
     row.className = "leaderboard-row" + (index < 3 ? " is-top" : "");
     row.style.setProperty("--i", String(index));
@@ -2444,9 +2712,37 @@ function renderLeaderboard() {
 
     const main = document.createElement("div");
     main.className = "leader-main";
-    main.append(textElement("div", "leader-name", entry.display_name || "Student"));
+    const nameRow = document.createElement("div");
+    nameRow.className = "leaderboard-name-row";
+    if (isTeacher && leaderboardSelectionMode) {
+      const restoreAllowed = !showingHiddenLeaderboard || entry.hidden_reason === "Removed by teacher";
+      const checkbox = document.createElement("input");
+      checkbox.className = "leaderboard-select-checkbox";
+      checkbox.type = "checkbox";
+      checkbox.disabled = !entry.user_id || Boolean(pendingLeaderboardRemoval) || !restoreAllowed;
+      checkbox.checked = Boolean(entry.user_id && selectedLeaderboardStudents.has(entry.user_id));
+      checkbox.setAttribute("aria-label", `Select ${entry.display_name || "student"} for ${showingHiddenLeaderboard ? "restoration" : "removal"} from leaderboard`);
+      if (!entry.user_id) checkbox.title = "Update the Supabase setup to enable account selection. No student ID entry is needed.";
+      else if (!restoreAllowed) checkbox.title = "This account returns to the leaderboard after signing in.";
+      checkbox.addEventListener("change", () => {
+        if (!entry.user_id) {
+          checkbox.checked = false;
+          showStatus("leaderboard-status", "Student selection is unavailable because the Supabase setup is out of date. Run the latest supabase-setup.sql in the SQL Editor. You do not need to enter student IDs.", true);
+          return;
+        }
+        if (checkbox.checked) selectedLeaderboardStudents.add(entry.user_id);
+        else selectedLeaderboardStudents.delete(entry.user_id);
+        updateLeaderboardActions();
+      });
+      nameRow.append(checkbox);
+    }
+    nameRow.append(textElement("div", "leader-name", entry.display_name || "Student"));
+    main.append(nameRow);
     if (isTeacher && entry.real_name) {
       main.append(textElement("div", "leader-real", `Real name: ${entry.real_name}`));
+    }
+    if (showingHiddenLeaderboard && entry.hidden_reason) {
+      main.append(textElement("div", "leader-real", `Hidden because: ${entry.hidden_reason}`));
     }
 
     const score = document.createElement("div");
@@ -2467,17 +2763,116 @@ async function loadLeaderboard() {
     leaderboard = [];
     showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
     renderLeaderboard();
-    return;
+    return false;
   }
   showStatus("leaderboard-status", "");
   try {
     const data = throwIfSupabaseError(await client.supabase.rpc("get_leaderboard"));
     leaderboard = Array.isArray(data) ? data : [];
+    const visibleStudentIds = new Set(leaderboard.map((entry) => entry.user_id).filter(Boolean));
+    selectedLeaderboardStudents.forEach((userId) => {
+      if (!visibleStudentIds.has(userId)) selectedLeaderboardStudents.delete(userId);
+    });
     renderLeaderboard();
+    return true;
   } catch (error) {
     leaderboard = [];
     showStatus("leaderboard-status", `Could not load leaderboard: ${error.message}`, true);
     renderLeaderboard();
+    return false;
+  }
+}
+
+async function loadHiddenLeaderboardStudents() {
+  if (!isTeacher) return false;
+  if (!client) {
+    showStatus("leaderboard-status", "Leaderboard unavailable. Check your Supabase setup and internet connection.", true);
+    return false;
+  }
+  showStatus("leaderboard-status", "");
+  try {
+    const data = throwIfSupabaseError(await client.supabase.rpc("get_hidden_leaderboard_students"));
+    hiddenLeaderboardStudents = Array.isArray(data) ? data : [];
+    showingHiddenLeaderboard = true;
+    leaderboardSelectionMode = false;
+    selectedLeaderboardStudents.clear();
+    pendingLeaderboardRemoval = null;
+    renderLeaderboard();
+    return true;
+  } catch (error) {
+    showStatus("leaderboard-status", `Could not load hidden students: ${error.message}`, true);
+    return false;
+  }
+}
+
+function requestLeaderboardRemoval() {
+  if (!isTeacher || showingHiddenLeaderboard) return;
+  const deletingSelected = leaderboardSelectionMode;
+  if (deletingSelected && selectedLeaderboardStudents.size === 0) return;
+  pendingLeaderboardRemoval = deletingSelected ? "selected" : "all";
+  const message = document.getElementById("leaderboard-confirmation-message");
+  if (message) {
+    message.textContent = deletingSelected
+      ? `Are you sure you want to delete ${selectedLeaderboardStudents.size} selected student${selectedLeaderboardStudents.size === 1 ? "" : "s"} from the leaderboard? Their study records will be kept.`
+      : "Are you sure you want to delete all students from the leaderboard? Their study records will be kept.";
+  }
+  renderLeaderboard();
+}
+
+function requestLeaderboardRestore() {
+  if (!isTeacher || !showingHiddenLeaderboard || selectedLeaderboardStudents.size === 0) return;
+  pendingLeaderboardRemoval = "restore";
+  const message = document.getElementById("leaderboard-confirmation-message");
+  if (message) {
+    message.textContent = `Are you sure you want to restore ${selectedLeaderboardStudents.size} selected student${selectedLeaderboardStudents.size === 1 ? "" : "s"} to the leaderboard?`;
+  }
+  renderLeaderboard();
+}
+
+async function confirmLeaderboardChange() {
+  if (!isTeacher || !pendingLeaderboardRemoval) return;
+  const restoring = pendingLeaderboardRemoval === "restore";
+  if (restoring !== showingHiddenLeaderboard || !client) return;
+  const deletingSelected = pendingLeaderboardRemoval === "selected";
+  const selectedIds = Array.from(selectedLeaderboardStudents);
+  if ((deletingSelected || restoring) && selectedIds.length === 0) return;
+
+  const deleteButton = document.getElementById("leaderboard-delete");
+  const restoreButton = document.getElementById("leaderboard-restore");
+  const confirmButton = document.getElementById("leaderboard-confirm-submit");
+  if (deleteButton) deleteButton.disabled = true;
+  if (restoreButton) restoreButton.disabled = true;
+  if (confirmButton) confirmButton.disabled = true;
+  showStatus("leaderboard-status", "");
+  try {
+    const result = restoring
+      ? throwIfSupabaseError(await client.supabase.rpc("restore_leaderboard_students", {
+          p_user_ids: selectedIds,
+        }))
+      : throwIfSupabaseError(await client.supabase.rpc("hide_leaderboard_students", {
+          p_user_ids: deletingSelected ? selectedIds : [],
+          p_hide_all: !deletingSelected,
+        }));
+    const changedCount = Number(result);
+    if (!Number.isInteger(changedCount) || changedCount < 0) {
+      throw new Error("The server returned an invalid update count.");
+    }
+    pendingLeaderboardRemoval = null;
+    leaderboardSelectionMode = false;
+    selectedLeaderboardStudents.clear();
+    const loaded = restoring
+      ? (await Promise.all([loadLeaderboard(), loadHiddenLeaderboardStudents()])).every(Boolean)
+      : await loadLeaderboard();
+    if (loaded) {
+      showStatus("leaderboard-status", restoring
+        ? `Restored ${changedCount} student${changedCount === 1 ? "" : "s"} to the leaderboard.`
+        : `Removed ${changedCount} student${changedCount === 1 ? "" : "s"} from the leaderboard. Their study records were kept.`);
+    }
+  } catch (error) {
+    showStatus("leaderboard-status", `${restoring ? "Could not restore students" : "Could not remove leaderboard students"}: ${error.message}`, true);
+  } finally {
+    if (confirmButton) confirmButton.disabled = false;
+    updateLeaderboardActions();
   }
 }
 
@@ -2881,6 +3276,9 @@ async function loadQuestions() {
         teaching_image_url: question.teaching_image_path ? await localMediaUrl(question.teaching_image_path) : null,
       };
     }));
+    questionRewardsSchemaReady = savedQuestions.every((question) => (
+      question.reward_amount != null && question.max_attempts != null
+    ));
     questions = [...codeContent.questions, ...savedQuestions];
     renderQuestions();
     renderUnitMenu();
@@ -2902,8 +3300,13 @@ function renderQuestions() {
     return;
   }
   const legacyCount = visibleQuestions.filter((question) => !isValidQuestion(question)).length;
-  showStatus("questions-status", legacyCount ? `${legacyCount} old question(s) need to be recreated before students can use them.` : "");
-  list.replaceChildren(...visibleQuestions.map(createQuestionCard));
+  const setupMessage = questionRewardsSchemaReady === false
+    ? "Supabase is missing the question reward settings. Run the updated supabase-setup.sql script, then reload the website."
+    : legacyCount
+      ? `${legacyCount} old question(s) need to be recreated before students can use them.`
+      : "";
+  showStatus("questions-status", setupMessage, questionRewardsSchemaReady === false);
+  list.replaceChildren(...visibleQuestions.map((question) => createQuestionCard(question)));
 }
 
 function isValidMcq(question) {
@@ -2934,7 +3337,7 @@ function createChoice(question, letter, groupName) {
   return label;
 }
 
-function createQuestionCard(question) {
+function createQuestionCard(question, statusId = "questions-status") {
   const card = document.createElement("article");
   card.className = "entry-card question-card";
   const header = document.createElement("div");
@@ -2952,7 +3355,10 @@ function createQuestionCard(question) {
       edit.className = "entry-action";
       edit.type = "button";
       edit.textContent = "Edit";
-      edit.addEventListener("click", () => openQuestionEditor(question));
+      edit.addEventListener("click", async () => {
+        if (pages.questions.hidden) showPage("questions");
+        await openQuestionEditor(question);
+      });
       actions.append(edit);
     }
     const remove = document.createElement("button");
@@ -2969,6 +3375,15 @@ function createQuestionCard(question) {
     return card;
   }
   card.append(textElement("p", "question-prompt", question.prompt));
+  const attemptSessionId = newId();
+  const rewardSettingsAvailable = question.reward_amount != null && question.max_attempts != null;
+  card.append(textElement(
+    "span",
+    "question-reward-badge",
+    rewardSettingsAvailable
+      ? `${formatCurrency(question.reward_amount)} when correct · ${Number(question.max_attempts)} attempts per visit`
+      : "Reward settings unavailable - update Supabase",
+  ));
   const isShortResponse = question.question_type === "short_response";
   if (question.image_url) {
     const image = document.createElement("img");
@@ -3043,10 +3458,10 @@ function createQuestionCard(question) {
       ? answerForm.querySelector(".short-response-input").value.trim()
       : answerForm.querySelector('input[type="radio"]:checked')?.value;
     if (!selected) {
-      showStatus("questions-status", isShortResponse ? "Enter your answer before checking it." : "Choose A, B, C, or D before checking your answer.", true);
+      showStatus(statusId, isShortResponse ? "Enter your answer before checking it." : "Choose A, B, C, or D before checking your answer.", true);
       return;
     }
-    checkAnswer(question, selected, card, answerForm, feedback, submit);
+    checkAnswer(question, selected, card, answerForm, feedback, submit, attemptSessionId, statusId);
   });
   return card;
 }
@@ -3055,10 +3470,10 @@ function normalizeShortAnswer(answer) {
   return String(answer || "").trim();
 }
 
-async function checkAnswer(question, selectedAnswer, card, form, feedback, submit) {
+async function checkAnswer(question, selectedAnswer, card, form, feedback, submit, attemptSessionId, statusId) {
   if (!client) return;
   submit.disabled = true;
-  showStatus("questions-status", "");
+  showStatus(statusId, "");
   try {
     const isShortResponse = question.question_type === "short_response";
     let response;
@@ -3077,60 +3492,63 @@ async function checkAnswer(question, selectedAnswer, card, form, feedback, submi
       };
     } else {
       response = isShortResponse
-        ? await client.shortAnswerCheck({ questionId: question.id, answer: selectedAnswer })
-        : await client.answerCheck({ questionId: question.id, choice: selectedAnswer });
+        ? await client.shortAnswerCheck({ questionId: question.id, answer: selectedAnswer, attemptSessionId })
+        : await client.answerCheck({ questionId: question.id, choice: selectedAnswer, attemptSessionId });
     }
     const result = response.data;
     if (!result || typeof result.is_correct !== "boolean") {
       throw new Error("The answer check did not return a valid result.");
     }
-    form.hidden = true;
-    renderAnswerFeedback(question, selectedAnswer, result, feedback);
+    const canRetry = Boolean(result.can_retry);
+    form.hidden = result.is_correct || !canRetry;
+    if (!result.is_correct && canRetry && isShortResponse) {
+      const shortAnswerInput = form.querySelector(".short-response-input");
+      shortAnswerInput.value = "";
+      shortAnswerInput.focus();
+    }
+    submit.disabled = form.hidden;
+    renderAnswerFeedback(question, result, feedback);
     feedback.hidden = false;
+    card.classList.remove("answer-correct", "answer-incorrect");
     card.classList.add(result.is_correct ? "answer-correct" : "answer-incorrect");
+    if (Number.isFinite(Number(result.daily_earned)) && Number.isFinite(Number(result.daily_target))) {
+      updateDailyRewardSummary(result.daily_earned, result.daily_target);
+    }
     if (!question.is_code_content) loadLeaderboard().catch(() => {});
   } catch (error) {
-    showStatus("questions-status", `Could not check this answer: ${error.message}`, true);
+    showStatus(statusId, `Could not check this answer: ${rewardSetupError(error)}`, true);
     submit.disabled = false;
   }
 }
 
-async function askAiExplanation(question, selectedOption, result, output, button) {
-  if (!client || !client.ai || typeof client.ai.explain !== "function") {
-    output.textContent = "AI explanation is not set up yet.";
-    output.classList.add("is-error");
-    return;
-  }
-  button.disabled = true;
-  output.classList.remove("is-error");
-  output.textContent = "Thinking...";
-  try {
-    const text = await client.ai.explain({
-      question: question.prompt || "",
-      topic: question.topic || "",
-      choice_a: question.choice_a || "",
-      choice_b: question.choice_b || "",
-      choice_c: question.choice_c || "",
-      choice_d: question.choice_d || "",
-      selected_option: selectedOption,
-      correct_option: result.correct_option,
-      teacher_explanation: result.explanation || "",
-    });
-    output.textContent = text || "No explanation was returned.";
-  } catch (error) {
-    output.textContent = `Could not get AI explanation: ${error.message}`;
-    output.classList.add("is-error");
-  } finally {
-    button.disabled = false;
-  }
-}
-
-function renderAnswerFeedback(question, selectedAnswer, result, container) {
+function renderAnswerFeedback(question, result, container) {
   const correct = Boolean(result.is_correct);
   container.replaceChildren();
   const heading = textElement("strong", correct ? "feedback-title feedback-good" : "feedback-title feedback-review",
     correct ? "Correct. Review the explanation." : "Not quite. Review this one.");
   container.append(heading);
+  if (result.max_attempts && result.attempts_used > 0) {
+    container.append(textElement("p", "correct-answer", `Attempts used: ${result.attempts_used}/${result.max_attempts}.`));
+  }
+  if (currentUser && !isTeacher) {
+    if (correct) {
+      container.append(textElement("p", "correct-answer",
+        Number(result.reward_earned) > 0
+          ? `You earned ${formatCurrency(result.reward_earned)}.`
+          : "No reward was earned for this answer."));
+    } else if (result.can_retry) {
+      container.append(textElement("p", "correct-answer",
+        `Try again. A correct answer on your next attempt can earn ${formatCurrency(result.next_reward)}.`));
+    } else if (result.max_attempts) {
+      container.append(textElement("p", "correct-answer", "No attempts remain in this visit. Leave and reopen the question to try again."));
+    }
+    if (Number.isFinite(Number(result.daily_earned)) && Number.isFinite(Number(result.daily_target))) {
+      container.append(textElement("p", "correct-answer",
+        `Today's total: ${formatCurrency(result.daily_earned)} / ${formatCurrency(result.daily_target)} goal.`));
+    }
+  } else if (!currentUser) {
+    container.append(textElement("p", "correct-answer", "Sign in to earn question rewards."));
+  }
   if (question.question_type === "short_response") {
     const correctAnswer = Array.isArray(result.accepted_answers) ? result.accepted_answers[0] : "";
     if (correctAnswer) container.append(textElement("p", "correct-answer", `Correct answer: ${correctAnswer}`));
@@ -3201,24 +3619,6 @@ function renderAnswerFeedback(question, selectedAnswer, result, container) {
       container.append(frame);
     }
   }
-  const aiBlock = document.createElement("div");
-  aiBlock.className = "ai-explain";
-  const actions = document.createElement("div");
-  actions.className = "ai-explain-actions";
-  const aiButton = document.createElement("button");
-  aiButton.className = "button button-outline button-small";
-  aiButton.type = "button";
-  aiButton.textContent = "Explain with AI";
-  const aiOutput = document.createElement("div");
-  aiOutput.className = "ai-explain-output";
-  aiOutput.hidden = true;
-  aiButton.addEventListener("click", () => {
-    aiOutput.hidden = false;
-    askAiExplanation(question, selectedAnswer, result, aiOutput, aiButton);
-  });
-  actions.append(aiButton);
-  aiBlock.append(actions, aiOutput);
-  container.append(aiBlock);
 }
 async function openQuestionEditor(question) {
   if (!isTeacher) return;
@@ -3226,6 +3626,10 @@ async function openQuestionEditor(question) {
   editingQuestion = question || null;
   form.reset();
   updateUnitSelects();
+  form.elements.reward_amount.value = question && question.reward_amount != null
+    ? Number(question.reward_amount).toFixed(2)
+    : "0.10";
+  form.elements.max_attempts.value = String(question && question.max_attempts != null ? question.max_attempts : 2);
   form.elements.unit_id.value = (question && question.unit_id)
     || (selectedUnit && selectedUnit.id)
     || "";
@@ -3264,7 +3668,9 @@ async function openQuestionEditor(question) {
         document.getElementById("explanation-video-hint").textContent = "A video is attached. Choose a new video to replace it.";
       }
     } catch (error) {
-      showStatus("question-message", `Could not load this question's answer key: ${error.message}`, true);
+      const message = `Could not load this question's answer key: ${error.message}`;
+      showStatus("question-message", message, true);
+      showStatus("questions-status", message, true);
       return;
     }
   }
@@ -3300,6 +3706,36 @@ function updateQuestionTypeFields() {
   document.getElementById("accepted-answers").required = isShortResponse;
   document.getElementById("question-hint").required = isShortResponse;
 }
+
+document.getElementById("daily-reward-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!client || !isTeacher) {
+    showStatus("daily-reward-settings-status", "Only the teacher can update the daily reward goal.", true);
+    return;
+  }
+  const form = event.currentTarget;
+  const input = document.getElementById("daily-reward-target");
+  const target = Number(input.value);
+  if (!Number.isFinite(target) || target < 0 || target > 100000) {
+    showStatus("daily-reward-settings-status", "Enter a daily goal between $0 and $100000.", true);
+    return;
+  }
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  showStatus("daily-reward-settings-status", "");
+  try {
+    const savedTarget = throwIfSupabaseError(await client.supabase.rpc("set_daily_reward_target", {
+      p_daily_target: target,
+    }));
+    if (!Number.isFinite(Number(savedTarget))) throw new Error("The server returned an invalid daily goal.");
+    input.value = Number(savedTarget).toFixed(2);
+    showStatus("daily-reward-settings-status", `Daily goal saved as ${formatCurrency(savedTarget)}.`);
+  } catch (error) {
+    showStatus("daily-reward-settings-status", `Could not save the daily goal: ${rewardSetupError(error)}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
 
 document.getElementById("question-type").addEventListener("change", updateQuestionTypeFields);
 document.getElementById("new-question-button").addEventListener("click", () => openQuestionEditor(null));
@@ -3371,6 +3807,10 @@ document.getElementById("question-form").addEventListener("submit", async (event
     showStatus("question-message", "Only the teacher can manage Regents questions.", true);
     return;
   }
+  if (questionRewardsSchemaReady === false) {
+    showStatus("question-message", "Question rewards are not set up in Supabase yet. Run the updated supabase-setup.sql script, then reload the website before saving changes.", true);
+    return;
+  }
   const form = event.currentTarget;
   const data = new FormData(form);
   const imageFile = fileFromForm(data, "image");
@@ -3387,6 +3827,16 @@ document.getElementById("question-form").addEventListener("submit", async (event
     return;
   }
   const questionType = data.get("question_type");
+  const rewardAmount = Number(data.get("reward_amount"));
+  const maxAttempts = Number(data.get("max_attempts"));
+  if (!Number.isFinite(rewardAmount) || rewardAmount < 0 || rewardAmount > 100000) {
+    showStatus("question-message", "Enter a reward between $0 and $100000.", true);
+    return;
+  }
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 10) {
+    showStatus("question-message", "Allow between 1 and 10 attempts per question.", true);
+    return;
+  }
   const acceptedAnswers = String(data.get("accepted_answers") || "").split(/\r?\n/).map((answer) => answer.trim()).filter(Boolean);
   if (questionType === "short_response" && (!acceptedAnswers.length || !String(data.get("hint") || "").trim())) {
     showStatus("question-message", "Add at least one accepted answer and a hint for short-response questions.", true);
@@ -3433,6 +3883,8 @@ document.getElementById("question-form").addEventListener("submit", async (event
       choice_b: questionType === "multiple_choice" ? data.get("choice_b").trim() : "",
       choice_c: questionType === "multiple_choice" ? data.get("choice_c").trim() : "",
       choice_d: questionType === "multiple_choice" ? data.get("choice_d").trim() : "",
+      reward_amount: rewardAmount,
+      max_attempts: maxAttempts,
       created_at: editingQuestion ? editingQuestion.created_at : new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
@@ -3680,6 +4132,8 @@ async function syncAuth(user, profileInfo) {
     renderResources();
     renderQuestions();
     loadLeaderboard().catch(() => {});
+    if (pages.unitStudy && !pages.unitStudy.hidden) loadDailyRewardSummary();
+    if (pages.questions && !pages.questions.hidden && isTeacher) loadDailyRewardSettings();
     setConnectionMessage("", false);
     return true;
   } catch (error) {
@@ -3696,6 +4150,7 @@ async function syncAuth(user, profileInfo) {
     setTeacherControls();
     renderResources();
     renderQuestions();
+    if (pages.unitStudy && !pages.unitStudy.hidden) loadDailyRewardSummary();
     setConnectionMessage(`Could not load your account: ${error.message}`);
     return Boolean(currentUser);
   }
@@ -3755,17 +4210,6 @@ async function connectSupabase() {
       storage: createSupabaseStorageAdapter(supabaseClient),
       answerCheck: checkSupabaseAnswer,
       shortAnswerCheck: checkSupabaseShortAnswer,
-      ai: {
-        async explain(payload) {
-          const result = await supabaseClient.functions.invoke("explain-answer", { body: payload });
-          if (result.error) throw result.error;
-          const data = result.data || {};
-          if (typeof data.explanation === "string") return data.explanation;
-          if (typeof data.answer === "string") return data.answer;
-          if (typeof data.text === "string") return data.text;
-          throw new Error("AI service did not return an explanation.");
-        },
-      },
     };
     supabaseClient.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
