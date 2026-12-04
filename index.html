@@ -1225,16 +1225,17 @@ body {
   height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, .48);
+  border: 1px solid var(--accent);
   border-radius: 50%;
-  background: rgba(255, 255, 255, .16);
+  background: var(--accent);
   color: #fff;
   font-size: 22px;
   font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  transition: background-color .45s ease, border-color .45s ease;
 }
-.leaderboard-row.is-top .rank-badge { background: rgba(118, 170, 163, .76); color: #fff; }
+.leaderboard-row.is-top .rank-badge { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
 .leader-name { color: #f5faf9; font-size: 17px; font-weight: 650; }
 .leaderboard-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .leaderboard-toolbar .saved-heading { flex: 1; }
