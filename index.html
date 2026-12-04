@@ -70,6 +70,24 @@ button:disabled { cursor: wait; opacity: .65; }
   object-fit: contain;
 }
 .account-controls, .user-panel { display: flex; align-items: center; gap: 10px; }
+.theme-picker {
+  position: relative;
+  min-height: 33px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, .46);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .11);
+  color: #f5faf9;
+  font-size: 11px;
+  cursor: pointer;
+}
+.theme-picker:hover { background: rgba(255, 255, 255, .2); }
+.theme-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-swatch { width: 13px; height: 13px; flex: 0 0 auto; border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%; background: var(--theme-swatch-color, #76aaa3); }
+.theme-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .user-identity { display: grid; gap: 2px; max-width: 150px; }
 .user-identity strong { overflow: hidden; color: var(--ink); font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .user-identity small { color: var(--accent); font-size: 9px; font-weight: 650; }
@@ -1211,11 +1229,14 @@ body {
   .brand-mark { top: -12px; width: 72px; height: 72px; }
   .account-controls { flex-wrap: nowrap; gap: 4px; }
   .account-controls .button { padding: 0 6px; font-size: 10px; }
+  .theme-picker { width: 31px; min-height: 30px; justify-content: center; padding: 0; }
+  .theme-picker-label { display: none; }
 }
 @media (max-width: 340px) {
-  .topbar { padding-right: 8px; padding-left: 8px; }
+  .topbar { height: auto; min-height: 72px; flex-wrap: wrap; padding-right: 8px; padding-left: 8px; }
   .brand { gap: 3px; padding-left: 64px; font-size: 15px; }
   .brand-mark { top: -6px; width: 60px; height: 60px; }
+  .account-controls { width: 100%; justify-content: flex-end; padding-bottom: 5px; }
 }
 .back-link {
   min-height: 36px;
@@ -1354,6 +1375,16 @@ body {
           <span>Chemistry Cafe</span>
         </div>
         <div class="account-controls">
+          <label class="theme-picker" title="Choose a color theme">
+            <span class="theme-picker-label">Color</span>
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <select id="theme-select" aria-label="Choose a color theme">
+              <option value="teal">Teal</option>
+              <option value="blue">Ocean blue</option>
+              <option value="purple">Lavender</option>
+              <option value="coral">Coral</option>
+            </select>
+          </label>
           <button class="button button-outline button-small" id="header-leaderboard" type="button">Leaderboard</button>
           <button class="button button-outline teacher-login" id="login-open" type="button">Sign in</button>
           <div class="user-panel" id="user-panel" hidden>
@@ -1740,6 +1771,13 @@ const STORAGE_BUCKET = "class-files";
 const IMAGE_LIMIT = 15 * 1024 * 1024;
 const RESOURCE_LIMIT = 50 * 1024 * 1024;
 const VIDEO_LIMIT = 100 * 1024 * 1024;
+const THEME_STORAGE_KEY = "chemistry-cafe-theme";
+const COLOR_THEMES = {
+  teal: { accent: "#76aaa3", dark: "#548b83", soft: "rgba(210, 235, 230, .16)" },
+  blue: { accent: "#7aa8ef", dark: "#4d7fd2", soft: "rgba(122, 168, 239, .18)" },
+  purple: { accent: "#b79ae8", dark: "#8e6cc5", soft: "rgba(183, 154, 232, .18)" },
+  coral: { accent: "#e88f78", dark: "#c96a55", soft: "rgba(232, 143, 120, .18)" },
+};
 const pages = {
   home: document.getElementById("home-page"),
   menu: document.getElementById("menu-page"),
@@ -1776,6 +1814,38 @@ function contentFileUrl(path, label) {
     throw new Error(`${label} must use a relative path, file URL, or http(s) URL.`);
   }
   return url.href;
+}
+
+function applyColorTheme(themeName, persist = false) {
+  const theme = COLOR_THEMES[themeName] ? themeName : "teal";
+  const colors = COLOR_THEMES[theme];
+  const root = document.documentElement;
+  root.style.setProperty("--accent", colors.accent);
+  root.style.setProperty("--accent-dark", colors.dark);
+  root.style.setProperty("--accent-soft", colors.soft);
+  root.style.setProperty("--theme-swatch-color", colors.accent);
+  document.querySelector('meta[name="theme-color"]').content = colors.dark;
+  document.getElementById("theme-select").value = theme;
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (error) {
+      console.warn("Could not save the color theme preference.", error);
+    }
+  }
+}
+
+function initializeColorTheme() {
+  let savedTheme = "teal";
+  try {
+    savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "teal";
+  } catch (error) {
+    console.warn("Could not load the saved color theme preference.", error);
+  }
+  applyColorTheme(savedTheme);
+  document.getElementById("theme-select").addEventListener("change", (event) => {
+    applyColorTheme(event.currentTarget.value, true);
+  });
 }
 
 function readCodeContent() {
@@ -4429,6 +4499,7 @@ document.getElementById("resource-form").hidden = true;
 document.getElementById("question-form").hidden = true;
 document.getElementById("new-question-button").hidden = true;
 document.getElementById("user-panel").hidden = true;
+initializeColorTheme();
 applySeatSelection(null);
 connectSupabase();
 
