@@ -1059,7 +1059,7 @@ body {
 .cafe-floorplan { filter: saturate(.62) contrast(.96); }
 .floorplan-canvas .seat-button {
   border-color: rgba(255, 255, 255, .9);
-  background: rgba(43, 78, 79, .76);
+  background: var(--accent-dark);
   color: #fff;
   box-shadow: 0 6px 16px rgba(14, 33, 35, .28), inset 0 1px rgba(255, 255, 255, .5);
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -1067,7 +1067,7 @@ body {
 }
 .floorplan-canvas .seat-button.is-selected {
   border-color: #fff;
-  background: rgba(89, 153, 143, .95);
+  background: var(--accent);
   box-shadow: 0 0 0 5px rgba(235, 250, 246, .2), 0 8px 20px rgba(12, 35, 36, .3);
 }
 .floorplan-canvas .seat-button.is-occupied { background: rgba(77, 89, 91, .78); color: #e6eeec; }
@@ -1123,14 +1123,15 @@ body {
   color: #f5faf9;
 }
 .button-primary, .cafe-footer .button-primary, .menu-page .button-primary {
-  border: 1px solid rgba(255, 255, 255, .62);
+  border: 1px solid var(--accent);
   border-radius: 16px;
-  background: rgba(66, 126, 119, .84);
+  background: var(--accent);
   color: #fff;
   box-shadow: 0 8px 22px rgba(22, 50, 50, .22), inset 0 1px rgba(255, 255, 255, .3);
 }
 .button-primary:hover, .cafe-footer .button-primary:hover, .menu-page .button-primary:hover {
-  background: rgba(77, 143, 134, .94);
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
 }
 .button-secondary, .button-outline {
   border-color: rgba(255, 255, 255, .44);
